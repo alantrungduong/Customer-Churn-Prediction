@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 
 # Load the dataset
-df_train = pd.read_csv('data-pipeline/data/customer_churn_dataset-training-master.csv')
+df_train = pd.read_csv(r'D:\Y4_HK2_2025_2026\CNM\final\aio2025-mlops-project01\data-pipeline\data\customer_churn_dataset-training-master.csv')
 
 # Split the dataframe into 10 parts
 splits = np.array_split(df_train, 10)
@@ -12,7 +12,7 @@ df_p1, df_p2, df_p3, df_p4, df_p5, df_p6, df_p7, df_p8, df_p9, df_p10 = splits
 
 # Export each split to a separate CSV file
 for i, df in enumerate(splits, 1):
-    df.to_csv(f'data-pipeline/data/raw/train_period_{i}.csv', index=False)
+    df.to_csv(rf'D:\Y4_HK2_2025_2026\CNM\final\aio2025-mlops-project01\data-pipeline\data\raw\train_period_{i}.csv', index=False)
 
 
 # handle missing value

@@ -13,6 +13,11 @@ def load_model(model_uri: str = "runs:/c4b92406479d490993622563a35a47f7/xgboost_
         Loaded MLflow model
     """
     MLFLOW_TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI")
+    
+    # Ensure S3 endpoint is set for MinIO
+    if "MLFLOW_S3_ENDPOINT_URL" in os.environ:
+        os.environ["AWS_ENDPOINT_URL_S3"] = os.environ["MLFLOW_S3_ENDPOINT_URL"]
+    os.environ["MLFLOW_S3_IGNORE_TLS"] = "true"
 
     # 1. Configure MLflow Tracking
     mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)

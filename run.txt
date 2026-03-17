@@ -1,0 +1,90 @@
+# 1. Tạo mạng Docker chung
+docker network create aio-network
+
+# 2. Khởi động hạ tầng
+cd infra/docker
+./run.sh start all
+
+# Bước 3: Thiết lập Data Pipeline
+cd data-pipeline
+
+conda create -n churn_mlops python=3.10 -y
+conda activate churn_mlops
+
+pip install -r requirements.txt
+
+# Kéo dữ liệu đã version với DVC (cần kết nối MinIO từ bước 2)
+dvc pull 
+
+# Khởi tạo Feast feature store
+cd churn_feature_store/churn_features/feature_repo
+feast apply
+
+# Khởi động Redis cho online feature serving
+docker run -d -p 6379:6379 --name redis-feast redis:7
+
+setup docker:
+cd infra/docker/mlflow
+docker-compose up -d
+
+# Materialize features vào Redis (chạy lệnh này để cập nhật features online)
+# Lưu ý: Trên Windows, dùng PowerShell để lấy timestamp
+for /f "delims=" %i in ('powershell -Command "Get-Date -Format yyyy-MM-ddTHH:mm:ss"') do feast materialize-incremental %i
+
+# Quay lại root và test retrieval
+cd ../..
+python scripts/sample_retrieval.py
+
+
+Bước 4 chạy mô hình
+pip install mlflow scikit-learn xgboost loguru pyyaml boto3
+
+# Training
+$env:PYTHONPATH = "D:\Y4_HK2_2025_2026\CNM\final\aio2025-mlops-project01\model_pipeline"
+
+python D:\Y4_HK2_2025_2026\CNM\final\aio2025-mlops-project01\model_pipeline\src\scripts\train.py `
+>>   --config "D:\Y4_HK2_2025_2026\CNM\final\aio2025-mlops-project01\model_pipeline\src\config\logistic_regression.yaml" `
+>>   --training-data-path "D:\Y4_HK2_2025_2026\CNM\final\aio2025-mlops-project01\data-pipeline\data\processed\df_processed.csv" `
+>>   --run-name "logistic_regression_baseline_v2"
+
+# Evaluation 
+# Chạy đánh giá mô hình
+python D:\Y4_HK2_2025_2026\CNM\final\aio2025-mlops-project01\model_pipeline\src\scripts\eval.py `
+  --config "D:\Y4_HK2_2025_2026\CNM\final\aio2025-mlops-project01\model_pipeline\src\config\logistic_regression.yaml" `
+  --run-id "3cc70d55b0e74caead30c1294efdf413" `
+  --eval-data-path "D:\Y4_HK2_2025_2026\CNM\final\aio2025-mlops-project01\data-pipeline\data\processed\df_processed.csv" `
+  --output-path-prediction "D:\Y4_HK2_2025_2026\CNM\final\aio2025-mlops-project01\model_pipeline\prediction_folder\prediction.csv" `
+  --validate-thresholds
+
+# Đăng kí model
+python D:\Y4_HK2_2025_2026\CNM\final\aio2025-mlops-project01\model_pipeline\src\scripts\register_model.py `
+  --config "D:\Y4_HK2_2025_2026\CNM\final\aio2025-mlops-project01\model_pipeline\src\config\logistic_regression.yaml" `
+  register `
+  --run-id "3cc70d55b0e74caead30c1294efdf413" `
+  --model-name "customer_churn_model" `
+  --description "Logistic Regression baseline"
+
+# Set alias
+python D:\Y4_HK2_2025_2026\CNM\final\aio2025-mlops-project01\model_pipeline\src\scripts\register_model.py `
+  --config "D:\Y4_HK2_2025_2026\CNM\final\aio2025-mlops-project01\model_pipeline\src\config\logistic_regression.yaml" `
+  set-alias `
+  --model-name "customer_churn_model" `
+  --version "1" `
+  --alias "champion"
+
+Bước 5: Phục vụ mô hình (Model Serving)
+cd serving_pipeline
+
+# Thiết lập biến môi trường
+set MODEL_URI=models:/customer_churn_model/champion
+set MLFLOW_TRACKING_URI=http://localhost:5000
+set MLFLOW_S3_ENDPOINT_URL=http://localhost:9000
+set AWS_ACCESS_KEY_ID=minioadmin
+set AWS_SECRET_ACCESS_KEY=minioadmin
+
+# Khởi động API và UI với Docker Compose
+docker-compose up -d
+
+# Truy cập:
+# - API Docs: http://localhost:8000/docs
+# - Gradio UI: http://localhost:7860

@@ -1,7 +1,7 @@
 mlflow:
   tracking_uri: "http://localhost:5000"
   experiment_name: "test_churn_prediction_logistic_v1.1"
-  artifact_location: "s3://mlflow/"
+  artifact_location: "./mlruns"
   registry_uri: "http://localhost:5000"
   tags:
     task: "churn_prediction"
@@ -27,7 +27,6 @@ model:
     random_state: 42
     solver: "lbfgs"  # lbfgs, liblinear, newton-cg, newton-cholesky, sag, saga
     max_iter: 1000
-    multi_class: "auto"  # auto, ovr, multinomial
     verbose: 1
     warm_start: false
     n_jobs: -1
@@ -39,15 +38,20 @@ evaluation:
     f1_score: 0.8
 
 features:
-  target_column: churned
+  target_column: Churn
   training_features:
-    - age
-    - gender
-    - tenure_months
-    - usage_frequency
-    - support_calls
-    - payment_delay_days
-    - subscription_type
-    - contract_length
-    - total_spend
-    - last_interaction_days
+    - Age
+    - Gender
+    - Tenure
+    - "Usage Frequency"
+    - "Support Calls"
+    - "Payment Delay"
+    - "Subscription Type"
+    - "Contract Length"
+    - "Total Spend"
+    - "Last Interaction"
+    - Tenure_Age_Ratio
+    - Spend_per_Usage
+    - Support_Calls_per_Tenure
+    - Spending_Group
+    - Tenure_Group
