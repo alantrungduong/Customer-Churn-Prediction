@@ -33,7 +33,7 @@ docker==7.1.0
 dynaconf==3.2.12
 evidently==0.4.33
 executing==2.2.1
-Faker==40.1.0
+Faker==40.69.0
 fastapi==0.128.0
 feast==0.58.0
 ffmpy==1.0.0
