@@ -1,4 +1,0 @@
-[core]
-    remote = myremote
-['remote "myremote"']
-    url = s3://customer-churn-prediction-bucket-2r1g/data/

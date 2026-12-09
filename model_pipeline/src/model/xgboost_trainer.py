@@ -6,10 +6,21 @@ import mlflow
 from mlflow.models import infer_signature
 import numpy as np
 import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.metrics import (
+    f1_score,
+    confusion_matrix,
+    ConfusionMatrixDisplay,
+    roc_curve,
+    auc,
+)
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.linear_model import LogisticRegression
+from xgboost import XGBClassifier
+from lightgbm import LGBMClassifier
+from catboost import CatBoostClassifier
 from loguru import logger
 
 from src.mlflow_utils.experiment_tracker import ExperimentTracker
@@ -70,6 +81,9 @@ class GenericBinaryClassifierTrainer:
         'random_forest': RandomForestClassifier,
         'decision_tree': DecisionTreeClassifier,
         'logistic_regression': LogisticRegression,
+        'xgboost': XGBClassifier,
+        'lightgbm': LGBMClassifier,
+        'catboost': CatBoostClassifier,
     }
     
     def __init__(
@@ -146,13 +160,36 @@ class GenericBinaryClassifierTrainer:
         if self.feature_names is None:
             raise ValueError("Please prepare the data before training")
 
-        mlflow.sklearn.autolog(log_models=False) #type:ignore
-    
+        # Disable post-training metrics and dataset logging to avoid
+        # MLflow 3.x running expensive cross-validation internally
+        mlflow.sklearn.autolog(  #type:ignore
+            log_models=False,
+            log_post_training_metrics=False,
+            log_datasets=False,
+        )
+
         model_class = self.SUPPORTED_MODELS[self.model_type]
-  
-        
         self.model = model_class(**params)
-        self.model.fit(X_train, y_train)
+
+        if self.model_type == 'catboost':
+            # Pass eval_set so od_type/od_wait/use_best_model work correctly
+            self.model.fit(X_train, y_train, eval_set=(X_test, y_test))
+        elif self.model_type == 'lightgbm':
+            # Early stopping prevents overfitting; callbacks API avoids deprecation warning
+            from lightgbm import early_stopping, log_evaluation
+            self.model.fit(
+                X_train, y_train,
+                eval_set=[(X_test, y_test)],
+                callbacks=[early_stopping(50, verbose=False), log_evaluation(period=-1)],
+            )
+        elif self.model_type == 'xgboost':
+            self.model.fit(
+                X_train, y_train,
+                eval_set=[(X_test, y_test)],
+                verbose=False,
+            )
+        else:
+            self.model.fit(X_train, y_train)
         
 
         train_score = self.model.score(X_train, y_train)
@@ -164,17 +201,22 @@ class GenericBinaryClassifierTrainer:
         
         self.tracker.log_metric("train_accuracy", train_score)
         self.tracker.log_metric("test_accuracy", test_score)
+
+        training_f1 = f1_score(y_train, self.model.predict(X_train))
+        self.tracker.log_metric("training_f1_score", training_f1)
+        logger.info(f"Training F1 score: {training_f1:.4f}")
         
 
         self._log_feature_importance()
-        
+        self._log_plots(X_test, y_test)
+
         return self.model
     
     def _log_feature_importance(self):
         """Log feature importance metrics based on model type"""
         importance_dict = {}
         
-        if self.model_type in ['random_forest', 'decision_tree']:
+        if self.model_type in ['random_forest', 'decision_tree', 'xgboost', 'lightgbm', 'catboost']:
             if hasattr(self.model, 'feature_importances_'):
                 importance_dict = dict(zip(self.feature_names, self.model.feature_importances_))#type:ignore
         elif self.model_type == 'logistic_regression':
@@ -192,6 +234,34 @@ class GenericBinaryClassifierTrainer:
                 self.tracker.log_metric(f"feature_importance/{feature}", score)  #type:ignore
             logger.info("Feature importance logged")
     
+    def _log_plots(self, X_test: pd.DataFrame, y_test: pd.Series):
+        """Generate and log confusion matrix + ROC curve to MLflow"""
+        y_pred = self.model.predict(X_test)
+        y_prob = self.model.predict_proba(X_test)[:, 1]
+
+        # Confusion matrix
+        cm_fig, ax = plt.subplots(figsize=(6, 5))
+        ConfusionMatrixDisplay(confusion_matrix(y_test, y_pred)).plot(ax=ax, colorbar=False)
+        ax.set_title(f"Confusion Matrix — {self.model_type}")
+        mlflow.log_figure(cm_fig, "plots/confusion_matrix.png")
+        plt.close(cm_fig)
+        logger.info("Confusion matrix logged")
+
+        # ROC curve
+        fpr, tpr, _ = roc_curve(y_test, y_prob)
+        roc_auc = auc(fpr, tpr)
+        roc_fig, ax = plt.subplots(figsize=(6, 5))
+        ax.plot(fpr, tpr, label=f"AUC = {roc_auc:.4f}")
+        ax.plot([0, 1], [0, 1], "k--")
+        ax.set_xlabel("False Positive Rate")
+        ax.set_ylabel("True Positive Rate")
+        ax.set_title(f"ROC Curve — {self.model_type}")
+        ax.legend()
+        mlflow.log_figure(roc_fig, "plots/roc_curve.png")
+        plt.close(roc_fig)
+        self.tracker.log_metric("roc_auc", roc_auc)
+        logger.info(f"ROC curve logged (AUC={roc_auc:.4f})")
+
     def save_model(
         self,
         model_name: str,
@@ -223,7 +293,7 @@ class GenericBinaryClassifierTrainer:
             artifact_path=model_name,
             signature=signature,
             input_example=input_example.iloc[:3],
-            # code_paths=[str(SRC_PATH / 'src')]
+            code_paths=[str(SRC_PATH / 'src')]
         )
     
     # def load_model(self, model_uri: str):

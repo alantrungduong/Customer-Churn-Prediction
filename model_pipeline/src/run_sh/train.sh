@@ -30,7 +30,7 @@ echo "PROJECT_ROOT: $PROJECT_ROOT"
 # =====================
 PYTHON_SCRIPT="$PROJECT_ROOT/src/scripts/train.py"
 CONFIG_PATH="$PROJECT_ROOT/src/config/logistic_regression.yaml"
-TRAINING_DATA_PATH="D:/Y4_HK2_2025_2026/CNM/final/aio2025-mlops-project01/data-pipeline/churn_feature_store/churn_features/feature_repo/data/processed_churn_data.parquet"
+TRAINING_DATA_PATH="/home/mlops/Repository/aio2025-mlops-project01/data-pipeline/churn_feature_store/churn_features/feature_repo/data/processed_churn_data.parquet"
 
 TIMESTAMP="$(date +"%Y%m%d_%H%M%S")"
 RUN_NAME="baseline-logistic_regression_${TIMESTAMP}"
@@ -70,6 +70,16 @@ done
 # Python path
 # =====================
 export PYTHONPATH="$PROJECT_ROOT"
+
+# =====================
+# Resolve relative paths to absolute
+# =====================
+if [[ "$CONFIG_PATH" != /* ]]; then
+  CONFIG_PATH="$PROJECT_ROOT/$CONFIG_PATH"
+fi
+if [[ "$TRAINING_DATA_PATH" != /* ]]; then
+  TRAINING_DATA_PATH="$PROJECT_ROOT/$TRAINING_DATA_PATH"
+fi
 
 # =====================
 # Echo resolved config

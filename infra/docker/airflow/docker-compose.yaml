@@ -67,6 +67,11 @@ x-airflow-common:
     # See https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/logging-monitoring/check-health.html#scheduler-health-check-server
     # yamllint enable rule:line-length
     AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
+    # Metrics — push DAG/task stats to statsd-exporter → Prometheus
+    AIRFLOW__METRICS__STATSD_ON: 'true'
+    AIRFLOW__METRICS__STATSD_HOST: 'statsd-exporter'
+    AIRFLOW__METRICS__STATSD_PORT: '8125'
+    AIRFLOW__METRICS__STATSD_PREFIX: 'airflow'
     # WARNING: Use _PIP_ADDITIONAL_REQUIREMENTS option ONLY for a quick checks
     # for other purpose (development, test and especially production usage) build/extend Airflow image.
     _PIP_ADDITIONAL_REQUIREMENTS: ${_PIP_ADDITIONAL_REQUIREMENTS:-}
@@ -77,11 +82,26 @@ x-airflow-common:
     AIRFLOW__EXECUTION_API__JWT_EXPIRATION_TIME: '600'
     # The following line can be used to set a custom config file, stored in the local config folder
     AIRFLOW_CONFIG: '/opt/airflow/config/airflow.cfg'
+    # MLflow / MinIO — use Docker service names (not localhost)
+    MLFLOW_TRACKING_URI: 'http://mlflow_server:5000'
+    MLFLOW_S3_ENDPOINT_URL: 'http://minio:9000'
+    AWS_ACCESS_KEY_ID: 'minio'
+    AWS_SECRET_ACCESS_KEY: 'minio123'
+    AWS_DEFAULT_REGION: 'us-east-1'
+    FEAST_REDIS_CONNECTION_STRING: 'redis:6379'
+    PYTHONPATH: '/opt/model_pipeline'
+    NESSIE_URI: 'http://nessie:19120/iceberg'
+    KAFKA_BROKERS: 'broker-1:9094,broker-2:9094,broker-3:9094'
+    KAFKA_TOPIC: 'churn.raw.events'
   volumes:
     - ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags
     - ${AIRFLOW_PROJ_DIR:-.}/logs:/opt/airflow/logs
     - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
     - ${AIRFLOW_PROJ_DIR:-.}/plugins:/opt/airflow/plugins
+    # Mount project source so DAG tasks can run model & data-pipeline scripts
+    - ../../../model_pipeline:/opt/model_pipeline
+    - ../../../data-pipeline:/opt/data-pipeline
+    - ../../../data-simulator:/opt/data-simulator
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on:
     &airflow-common-depends-on

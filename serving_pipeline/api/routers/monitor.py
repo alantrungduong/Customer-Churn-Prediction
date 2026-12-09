@@ -3,7 +3,6 @@ Drift monitoring endpoints - FIXED VERSION
 """
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import HTMLResponse
-from pydantic import BaseModel, Field
 from typing import Optional
 import logging
 import os
@@ -12,7 +11,7 @@ from datetime import datetime
 import sys
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 from monitoring import generate_drift_report, load_reference_data, load_current_data
-from api.schemas import DriftMetricsResponse
+from schemas import DriftMetricsResponse
 router = APIRouter(prefix="/monitor", tags=["Monitoring"])
 logger = logging.getLogger(__name__)
 
@@ -35,19 +34,22 @@ async def check_drift(
     
     Note: Classification performance metrics require ground truth labels in production data.
     """
+    _default_ref  = os.getenv("REFERENCE_DATA_PATH", "/app/api/data/reference_data.csv")
+    _default_curr = os.getenv("CURRENT_DATA_PATH",   "/app/api/data/production.csv")
+
     try:
         # Set default paths
-        ref_path = reference_path or "/home/mlops/Repository/aio2025-mlops-project01/serving_pipeline/original_data/reference_data.csv"
-        curr_path = current_path or "/home/mlops/Repository/aio2025-mlops-project01/serving_pipeline/original_data/current_data.csv"
-        
+        ref_path  = reference_path  or _default_ref
+        curr_path = current_path    or _default_curr
+
         logger.info(f"Loading reference data from: {ref_path}")
         logger.info(f"Loading current data from: {curr_path} (last {days} days)")
-        
+
         # Load data
         try:
             reference_df = load_reference_data(ref_path)
             current_df = load_current_data(curr_path, days=days)
-            print(reference_df.head())
+            logger.info(f"Reference data head:\n{reference_df.head()}")
         except FileNotFoundError as e:
             raise HTTPException(status_code=404, detail=str(e))
         except ValueError as e:
@@ -58,9 +60,9 @@ async def check_drift(
         
         # Define feature columns for drift monitoring
         feature_columns = [
-            'Age', 'Gender', 'Tenure', 'Usage_Frequency', 'Support_Calls',
-            'Payment_Delay', 'Subscription_Type', 'Contract_Length',
-            'Total_Spend', 'Last_Interaction'
+            'age', 'gender', 'tenure_months', 'usage_frequency', 'support_calls',
+            'payment_delay_days', 'subscription_type', 'contract_length',
+            'total_spend', 'last_interaction_days'
         ]
         
         # Filter to only existing columns
@@ -83,17 +85,17 @@ async def check_drift(
         
         # Check if we can do classification metrics
         #  need BOTH target AND prediction in BOTH datasets
-        has_ref_target = 'Churn' in reference_df.columns
+        has_ref_target = 'churned' in reference_df.columns
         has_ref_prediction = 'prediction' in reference_df.columns
-        has_curr_target = 'Churn' in current_df.columns  
+        has_curr_target = 'churned' in current_df.columns
         has_curr_prediction = 'prediction' in current_df.columns
-        
+
         if has_ref_target and has_ref_prediction and has_curr_target and has_curr_prediction:
             # Both datasets have ground truth and predictions
             logger.info("Classification metrics available: Both datasets have target and prediction")
-            ref_data['target'] = reference_df['Churn']
+            ref_data['target'] = reference_df['churned']
             ref_data['prediction'] = reference_df['prediction']
-            curr_data['target'] = current_df['Churn']
+            curr_data['target'] = current_df['churned']
             curr_data['prediction'] = current_df['prediction']
             include_classification = True
             
