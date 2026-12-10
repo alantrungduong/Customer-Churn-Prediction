@@ -1,0 +1,899 @@
+number,cve,severity,rule_type,category,path,package,installed,fixed,location_class,fix_available
+1327,CVE-2026-24049,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,wheel,0.45.1,0.46.2,repo-manifest (fs scan),True
+1326,CVE-2026-12372,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.0,repo-manifest (fs scan),True
+1325,CVE-2026-81727,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.3,repo-manifest (fs scan),True
+1324,CVE-2026-81725,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.3,repo-manifest (fs scan),True
+1323,CVE-2026-81724,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.3,repo-manifest (fs scan),True
+1322,CVE-2026-81723,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.3,repo-manifest (fs scan),True
+1321,CVE-2026-81722,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.3,repo-manifest (fs scan),True
+1320,CVE-2026-66393,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.9.4,repo-manifest (fs scan),True
+1319,CVE-2026-65915,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.0,repo-manifest (fs scan),True
+1318,CVE-2026-63311,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.0,repo-manifest (fs scan),True
+1317,CVE-2026-33230,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.9.4,repo-manifest (fs scan),True
+1316,CVE-2026-129232,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1315,CVE-2026-129231,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1314,CVE-2026-129230,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1313,CVE-2026-129228,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1312,CVE-2026-129227,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1311,CVE-2026-129226,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1310,CVE-2026-129225,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1309,CVE-2026-129224,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1308,CVE-2026-129221,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1307,CVE-2026-12876,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.3,repo-manifest (fs scan),True
+1306,CVE-2026-128140,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1305,CVE-2026-126301,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1304,CVE-2026-126300,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1303,CVE-2026-126296,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1302,CVE-2026-12261,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.0,repo-manifest (fs scan),True
+1301,CVE-2026-12259,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.9.3,repo-manifest (fs scan),True
+1300,GHSA-j456-xh4h-cpf2,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1299,CVE-2026-81726,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1298,CVE-2026-80206,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.3,repo-manifest (fs scan),True
+1297,CVE-2026-80205,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.0,repo-manifest (fs scan),True
+1296,CVE-2026-79676,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.3,repo-manifest (fs scan),True
+1295,CVE-2026-79674,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.3,repo-manifest (fs scan),True
+1294,CVE-2026-78682,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.3,repo-manifest (fs scan),True
+1293,CVE-2026-78681,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.3,repo-manifest (fs scan),True
+1292,CVE-2026-78680,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.3,repo-manifest (fs scan),True
+1291,CVE-2026-72818,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.1,repo-manifest (fs scan),True
+1290,CVE-2026-70626,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.9.4,repo-manifest (fs scan),True
+1289,CVE-2026-63312,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.0,repo-manifest (fs scan),True
+1288,CVE-2026-62388,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.0,repo-manifest (fs scan),True
+1287,CVE-2026-62385,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.0,repo-manifest (fs scan),True
+1286,CVE-2026-54293,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.0,repo-manifest (fs scan),True
+1285,CVE-2026-33236,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.9.4,repo-manifest (fs scan),True
+1284,CVE-2026-33231,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.9.4,repo-manifest (fs scan),True
+1283,CVE-2026-129234,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1282,CVE-2026-129223,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1281,CVE-2026-129222,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1280,CVE-2026-128139,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1279,CVE-2026-128134,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1278,CVE-2026-126303,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1277,CVE-2026-126299,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1276,CVE-2026-126298,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1275,CVE-2026-126297,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.4,repo-manifest (fs scan),True
+1274,CVE-2026-12252,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.9.4,repo-manifest (fs scan),True
+1273,CVE-2026-12075,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.0,repo-manifest (fs scan),True
+1272,CVE-2026-12074,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.0,repo-manifest (fs scan),True
+1271,CVE-2026-12072,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.0,repo-manifest (fs scan),True
+1270,CVE-2026-12061,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.0,repo-manifest (fs scan),True
+1269,CVE-2026-0847,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.9.3,repo-manifest (fs scan),True
+1268,CVE-2026-0846,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.9.3,repo-manifest (fs scan),True
+1267,CVE-2025-71408,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.9.3,repo-manifest (fs scan),True
+1266,CVE-2026-79675,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.3,repo-manifest (fs scan),True
+1265,CVE-2026-79657,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.3,repo-manifest (fs scan),True
+1264,CVE-2026-78683,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.10.0,repo-manifest (fs scan),True
+1263,CVE-2025-14009,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,nltk,3.9.2,3.9.3,repo-manifest (fs scan),True
+1262,CVE-2026-27199,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,Werkzeug,3.1.4,3.1.6,repo-manifest (fs scan),True
+1261,CVE-2026-21860,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,Werkzeug,3.1.4,3.1.5,repo-manifest (fs scan),True
+1260,CVE-2026-102598,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,Werkzeug,3.1.4,3.1.9,repo-manifest (fs scan),True
+914,CVE-2026-135901,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,passwd,1:4.17.4-2,1:4.17.4-2+deb13u1,image: OS package / other,True
+913,CVE-2026-88823,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+912,CVE-2026-88822,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+911,CVE-2026-84785,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+910,CVE-2026-120666,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+909,CVE-2026-107493,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+908,CVE-2026-95692,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+907,CVE-2026-95691,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+906,CVE-2026-84786,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+905,CVE-2026-35190,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+904,CVE-2026-121482,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+903,CVE-2026-107496,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+902,CVE-2026-124709,high,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+901,CVE-2026-107494,high,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+900,CVE-2026-88823,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+899,CVE-2026-88822,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+898,CVE-2026-84785,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+897,CVE-2026-120666,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+896,CVE-2026-107493,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+895,CVE-2026-95692,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+894,CVE-2026-95691,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+893,CVE-2026-84786,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+892,CVE-2026-35190,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+891,CVE-2026-121482,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+890,CVE-2026-107496,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+889,CVE-2026-124709,high,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+888,CVE-2026-107494,high,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+887,CVE-2026-135901,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,login.defs,1:4.17.4-2,1:4.17.4-2+deb13u1,image: OS package / other,True
+886,CVE-2026-124851,high,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,libzstd1,1.5.7+dfsg-1,1.5.7+dfsg-1+deb13u1,image: OS package / other,True
+885,CVE-2026-88823,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+884,CVE-2026-88822,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+883,CVE-2026-84785,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+882,CVE-2026-120666,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+881,CVE-2026-107493,low,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+880,CVE-2026-95692,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+879,CVE-2026-95691,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+878,CVE-2026-84786,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+877,CVE-2026-35190,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+876,CVE-2026-121482,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+875,CVE-2026-107496,medium,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+874,CVE-2026-124709,high,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+873,CVE-2026-107494,high,OsPackageVulnerability,trivy-image-serving-api,library/churn-serving-api,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+872,CVE-2026-24049,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/wheel-0.45.1.dist-info/METADATA,wheel,0.45.1,0.46.2,image: python site-packages,True
+871,CVE-2026-97688,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/urllib3-2.6.2.dist-info/METADATA,urllib3,2.6.2,2.8.0,image: python site-packages,True
+870,CVE-2026-97689,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/urllib3-2.6.2.dist-info/METADATA,urllib3,2.6.2,2.8.0,image: python site-packages,True
+869,CVE-2026-97687,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/urllib3-2.6.2.dist-info/METADATA,urllib3,2.6.2,2.8.0,image: python site-packages,True
+868,CVE-2026-44432,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/urllib3-2.6.2.dist-info/METADATA,urllib3,2.6.2,2.7.0,image: python site-packages,True
+867,CVE-2026-44431,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/urllib3-2.6.2.dist-info/METADATA,urllib3,2.6.2,2.7.0,image: python site-packages,True
+866,CVE-2026-21441,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/urllib3-2.6.2.dist-info/METADATA,urllib3,2.6.2,2.6.3,image: python site-packages,True
+865,CVE-2026-54911,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/ujson-5.11.0.dist-info/METADATA,ujson,5.11.0,5.13.0,image: python site-packages,True
+864,CVE-2026-44660,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/ujson-5.11.0.dist-info/METADATA,ujson,5.11.0,5.12.1,image: python site-packages,True
+863,CVE-2026-32875,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/ujson-5.11.0.dist-info/METADATA,ujson,5.11.0,5.12.0,image: python site-packages,True
+862,CVE-2026-32874,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/ujson-5.11.0.dist-info/METADATA,ujson,5.11.0,5.12.0,image: python site-packages,True
+861,CVE-2026-49854,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.5.6,image: python site-packages,True
+860,CVE-2026-126347,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.6.1,image: python site-packages,True
+859,CVE-2026-116578,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.6,image: python site-packages,True
+858,GHSA-pw6j-qg29-8w7f,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.5.7,image: python site-packages,True
+857,GHSA-8423-8fgw-73vq,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.5.8,image: python site-packages,True
+856,GHSA-78cv-mqj4-43f7,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.5.5,image: python site-packages,True
+855,GHSA-3hv7-mjh2-fv65,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.5.9,image: python site-packages,True
+854,CVE-2026-116577,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.6,image: python site-packages,True
+853,CVE-2026-115927,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.6,image: python site-packages,True
+852,GHSA-chx6-46f5-w4vp,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.5.9,image: python site-packages,True
+851,GHSA-c2m8-h5v5-343r,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.5.9,image: python site-packages,True
+850,CVE-2026-82397,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.5.8,image: python site-packages,True
+849,CVE-2026-49855,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.5.6,image: python site-packages,True
+848,CVE-2026-49853,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.5.6,image: python site-packages,True
+847,CVE-2026-35536,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.5.5,image: python site-packages,True
+846,CVE-2026-31958,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/tornado-6.5.4.dist-info/METADATA,tornado,6.5.4,6.5.5,image: python site-packages,True
+845,CVE-2026-54282,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/starlette-0.50.0.dist-info/METADATA,starlette,0.50.0,1.3.0,image: python site-packages,True
+844,CVE-2026-48817,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/starlette-0.50.0.dist-info/METADATA,starlette,0.50.0,1.1.0,image: python site-packages,True
+843,CVE-2026-48710,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/starlette-0.50.0.dist-info/METADATA,starlette,0.50.0,1.0.1,image: python site-packages,True
+842,CVE-2026-54283,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/starlette-0.50.0.dist-info/METADATA,starlette,0.50.0,1.3.1,image: python site-packages,True
+841,CVE-2026-48818,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/starlette-0.50.0.dist-info/METADATA,starlette,0.50.0,1.1.0,image: python site-packages,True
+840,CVE-2026-84305,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/sqlparse-0.5.5.dist-info/METADATA,sqlparse,0.5.5,0.6.0,image: python site-packages,True
+839,CVE-2026-59894,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/sqlparse-0.5.5.dist-info/METADATA,sqlparse,0.5.5,0.6.0,image: python site-packages,True
+838,CVE-2026-71491,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/sqlparse-0.5.5.dist-info/METADATA,sqlparse,0.5.5,0.6.0,image: python site-packages,True
+837,CVE-2026-59893,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/sqlparse-0.5.5.dist-info/METADATA,sqlparse,0.5.5,0.6.0,image: python site-packages,True
+836,CVE-2026-54284,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/sqlparse-0.5.5.dist-info/METADATA,sqlparse,0.5.5,0.6.0,image: python site-packages,True
+835,GHSA-xmj3-9gf7-h52w,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/setuptools-80.9.0.dist-info/METADATA,setuptools,80.9.0,84.1.0,image: python site-packages,True
+834,CVE-2026-59890,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/setuptools-80.9.0.dist-info/METADATA,setuptools,80.9.0,83.0.0,image: python site-packages,True
+833,CVE-2026-25645,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/requests-2.32.5.dist-info/METADATA,requests,2.32.5,2.33.0,image: python site-packages,True
+832,CVE-2026-53540,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/python_multipart-0.0.21.dist-info/METADATA,python-multipart,0.0.21,0.0.31,image: python site-packages,True
+831,CVE-2026-53538,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/python_multipart-0.0.21.dist-info/METADATA,python-multipart,0.0.21,0.0.30,image: python site-packages,True
+830,CVE-2026-53537,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/python_multipart-0.0.21.dist-info/METADATA,python-multipart,0.0.21,0.0.30,image: python site-packages,True
+829,CVE-2026-40347,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/python_multipart-0.0.21.dist-info/METADATA,python-multipart,0.0.21,0.0.26,image: python site-packages,True
+828,CVE-2026-53539,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/python_multipart-0.0.21.dist-info/METADATA,python-multipart,0.0.21,0.0.30,image: python site-packages,True
+827,CVE-2026-42561,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/python_multipart-0.0.21.dist-info/METADATA,python-multipart,0.0.21,0.0.27,image: python site-packages,True
+826,CVE-2026-24486,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/python_multipart-0.0.21.dist-info/METADATA,python-multipart,0.0.21,0.0.22,image: python site-packages,True
+825,CVE-2026-28684,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/python_dotenv-1.2.1.dist-info/METADATA,python-dotenv,1.2.1,1.2.2,image: python site-packages,True
+824,CVE-2025-71176,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pytest-9.0.2.dist-info/METADATA,pytest,9.0.2,9.0.3,image: python site-packages,True
+823,CVE-2026-59886,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pyasn1-0.6.1.dist-info/METADATA,pyasn1,0.6.1,0.6.4,image: python site-packages,True
+822,CVE-2026-59885,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pyasn1-0.6.1.dist-info/METADATA,pyasn1,0.6.1,0.6.4,image: python site-packages,True
+821,CVE-2026-59884,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pyasn1-0.6.1.dist-info/METADATA,pyasn1,0.6.1,0.6.4,image: python site-packages,True
+820,CVE-2026-30922,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pyasn1-0.6.1.dist-info/METADATA,pyasn1,0.6.1,0.6.3,image: python site-packages,True
+819,CVE-2026-23490,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pyasn1-0.6.1.dist-info/METADATA,pyasn1,0.6.1,0.6.2,image: python site-packages,True
+818,CVE-2026-119197,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pyasn1-0.6.1.dist-info/METADATA,pyasn1,0.6.1,0.6.5,image: python site-packages,True
+817,CVE-2026-119196,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pyasn1-0.6.1.dist-info/METADATA,pyasn1,0.6.1,0.6.5,image: python site-packages,True
+816,CVE-2026-119195,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pyasn1-0.6.1.dist-info/METADATA,pyasn1,0.6.1,0.6.5,image: python site-packages,True
+815,CVE-2026-119194,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pyasn1-0.6.1.dist-info/METADATA,pyasn1,0.6.1,0.6.5,image: python site-packages,True
+814,CVE-2026-25087,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pyarrow-21.0.0.dist-info/METADATA,pyarrow,21.0.0,23.0.1,image: python site-packages,True
+813,CVE-2026-0994,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/protobuf-6.33.2.dist-info/METADATA,protobuf,6.33.2,"6.33.5, 5.29.6",image: python site-packages,True
+812,CVE-2026-1703,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pip-25.3.dist-info/METADATA,pip,25.3,26.0,image: python site-packages,True
+811,CVE-2026-8643,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pip-25.3.dist-info/METADATA,pip,25.3,26.1.2,image: python site-packages,True
+810,CVE-2026-6357,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pip-25.3.dist-info/METADATA,pip,25.3,26.1,image: python site-packages,True
+809,CVE-2026-3219,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pip-25.3.dist-info/METADATA,pip,25.3,26.1,image: python site-packages,True
+808,CVE-2026-13346,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pip-25.3.dist-info/METADATA,pip,25.3,26.2.0,image: python site-packages,True
+807,CVE-2026-96641,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+806,CVE-2026-96638,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+805,CVE-2026-96636,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+804,CVE-2026-59203,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.3.0,image: python site-packages,True
+803,CVE-2026-59198,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.3.0,image: python site-packages,True
+802,CVE-2026-55798,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.3.0,image: python site-packages,True
+801,CVE-2026-42310,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.2.0,image: python site-packages,True
+800,CVE-2026-42309,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.2.0,image: python site-packages,True
+799,CVE-2026-42308,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.2.0,image: python site-packages,True
+798,CVE-2026-128066,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+797,CVE-2026-114501,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+796,CVE-2026-112901,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+795,CVE-2026-112899,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+794,CVE-2026-112898,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+793,CVE-2026-112891,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+792,CVE-2026-112401,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+791,CVE-2026-112396,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+790,CVE-2026-112395,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+789,CVE-2026-112394,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+788,CVE-2026-112391,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+787,GHSA-78g4-xqwv-q3g8,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+786,CVE-2026-96778,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+785,CVE-2026-96644,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+784,CVE-2026-96643,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+783,CVE-2026-96642,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+782,CVE-2026-96640,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+781,CVE-2026-96637,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+780,CVE-2026-59205,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.3.0,image: python site-packages,True
+779,CVE-2026-59204,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.3.0,image: python site-packages,True
+778,CVE-2026-59200,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.3.0,image: python site-packages,True
+777,CVE-2026-59199,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.3.0,image: python site-packages,True
+776,CVE-2026-59197,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.3.0,image: python site-packages,True
+775,CVE-2026-55380,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.3.0,image: python site-packages,True
+774,CVE-2026-55379,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.3.0,image: python site-packages,True
+773,CVE-2026-54060,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.3.0,image: python site-packages,True
+772,CVE-2026-54059,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.3.0,image: python site-packages,True
+771,CVE-2026-54058,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.3.0,image: python site-packages,True
+770,CVE-2026-42311,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.2.0,image: python site-packages,True
+769,CVE-2026-40192,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.2.0,image: python site-packages,True
+768,CVE-2026-25990,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,12.1.1,image: python site-packages,True
+767,CVE-2026-128067,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+766,CVE-2026-112902,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+765,CVE-2026-112897,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+764,CVE-2026-112896,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+763,CVE-2026-112895,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+762,CVE-2026-112894,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+761,CVE-2026-112893,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+760,CVE-2026-112892,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+759,CVE-2026-112406,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+758,CVE-2026-112405,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+757,CVE-2026-112404,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+756,CVE-2026-112402,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+755,CVE-2026-112400,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+754,CVE-2026-112399,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+753,CVE-2026-112397,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+752,CVE-2026-112392,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+751,CVE-2026-112390,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+750,CVE-2026-96639,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+749,CVE-2026-112900,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+748,CVE-2026-112403,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+747,CVE-2026-112398,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+746,CVE-2026-112393,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pillow-12.0.0.dist-info/METADATA,pillow,12.0.0,13.0.0,image: python site-packages,True
+745,CVE-2025-67221,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/orjson-3.11.5.dist-info/METADATA,orjson,3.11.5,3.11.6,image: python site-packages,True
+744,CVE-2026-12372,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.0,image: python site-packages,True
+743,CVE-2026-81727,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.3,image: python site-packages,True
+742,CVE-2026-81725,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.3,image: python site-packages,True
+741,CVE-2026-81724,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.3,image: python site-packages,True
+740,CVE-2026-81723,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.3,image: python site-packages,True
+739,CVE-2026-81722,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.3,image: python site-packages,True
+738,CVE-2026-66393,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.9.4,image: python site-packages,True
+737,CVE-2026-65915,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.0,image: python site-packages,True
+736,CVE-2026-63311,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.0,image: python site-packages,True
+735,CVE-2026-33230,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.9.4,image: python site-packages,True
+734,CVE-2026-129232,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+733,CVE-2026-129231,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+732,CVE-2026-129230,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+731,CVE-2026-129228,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+730,CVE-2026-129227,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+729,CVE-2026-129226,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+728,CVE-2026-129225,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+727,CVE-2026-129224,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+726,CVE-2026-129221,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+725,CVE-2026-12876,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.3,image: python site-packages,True
+724,CVE-2026-128140,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+723,CVE-2026-126301,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+722,CVE-2026-126300,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+721,CVE-2026-126296,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+720,CVE-2026-12261,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.0,image: python site-packages,True
+719,CVE-2026-12259,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.9.3,image: python site-packages,True
+718,GHSA-j456-xh4h-cpf2,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+717,CVE-2026-81726,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+716,CVE-2026-80206,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.3,image: python site-packages,True
+715,CVE-2026-80205,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.0,image: python site-packages,True
+714,CVE-2026-79676,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.3,image: python site-packages,True
+713,CVE-2026-79674,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.3,image: python site-packages,True
+712,CVE-2026-78682,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.3,image: python site-packages,True
+711,CVE-2026-78681,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.3,image: python site-packages,True
+710,CVE-2026-78680,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.3,image: python site-packages,True
+709,CVE-2026-72818,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.1,image: python site-packages,True
+708,CVE-2026-70626,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.9.4,image: python site-packages,True
+707,CVE-2026-63312,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.0,image: python site-packages,True
+706,CVE-2026-62388,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.0,image: python site-packages,True
+705,CVE-2026-62385,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.0,image: python site-packages,True
+704,CVE-2026-54293,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.0,image: python site-packages,True
+703,CVE-2026-33236,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.9.4,image: python site-packages,True
+702,CVE-2026-33231,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.9.4,image: python site-packages,True
+701,CVE-2026-129234,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+700,CVE-2026-129223,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+699,CVE-2026-129222,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+698,CVE-2026-128139,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+697,CVE-2026-128134,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+696,CVE-2026-126303,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+695,CVE-2026-126299,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+694,CVE-2026-126298,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+693,CVE-2026-126297,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.4,image: python site-packages,True
+692,CVE-2026-12252,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.9.4,image: python site-packages,True
+691,CVE-2026-12075,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.0,image: python site-packages,True
+690,CVE-2026-12074,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.0,image: python site-packages,True
+689,CVE-2026-12072,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.0,image: python site-packages,True
+688,CVE-2026-12061,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.0,image: python site-packages,True
+687,CVE-2026-0847,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.9.3,image: python site-packages,True
+686,CVE-2026-0846,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.9.3,image: python site-packages,True
+685,CVE-2025-71408,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.9.3,image: python site-packages,True
+684,CVE-2026-79675,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.3,image: python site-packages,True
+683,CVE-2026-79657,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.3,image: python site-packages,True
+682,CVE-2026-78683,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.10.0,image: python site-packages,True
+681,CVE-2025-14009,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/nltk-3.9.2.dist-info/METADATA,nltk,3.9.2,3.9.3,image: python site-packages,True
+680,CVE-2026-28356,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/multipart-1.3.0.dist-info/METADATA,multipart,1.3.0,"1.3.1, 1.2.2",image: python site-packages,True
+679,CVE-2026-104874,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/multidict-6.7.0.dist-info/METADATA,multidict,6.7.0,6.9.1,image: python site-packages,True
+678,CVE-2026-10803,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.10.1,image: python site-packages,True
+677,CVE-2026-33866,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.11.0rc0,image: python site-packages,True
+676,CVE-2026-33865,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.11.1,image: python site-packages,True
+675,CVE-2026-3198,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.11.0rc0,image: python site-packages,True
+674,CVE-2026-2734,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.10.0,image: python site-packages,True
+673,CVE-2026-116691,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.17.0,image: python site-packages,True
+672,GHSA-gqvg-gmmx-x4hm,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.15.0,image: python site-packages,True
+671,CVE-2026-8147,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.13.0rc0,image: python site-packages,True
+670,CVE-2026-53995,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.18.0,image: python site-packages,True
+669,CVE-2026-4137,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.11.0,image: python site-packages,True
+668,CVE-2026-2652,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.11.0,image: python site-packages,True
+667,CVE-2026-2614,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.10.0,image: python site-packages,True
+666,CVE-2026-2393,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.9.0,image: python site-packages,True
+665,CVE-2025-15031,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.9.0rc0,image: python site-packages,True
+664,CVE-2026-4035,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.11.0,image: python site-packages,True
+663,CVE-2026-2651,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.10.0,image: python site-packages,True
+662,CVE-2026-0596,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.9.0,image: python site-packages,True
+661,CVE-2025-15036,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mlflow-3.8.1.dist-info/METADATA,mlflow,3.8.1,3.9.0rc0,image: python site-packages,True
+660,CVE-2026-48061,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/litestar-2.19.0.dist-info/METADATA,litestar,2.19.0,2.22.0,image: python site-packages,True
+659,CVE-2026-25480,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/litestar-2.19.0.dist-info/METADATA,litestar,2.19.0,2.20.0,image: python site-packages,True
+658,CVE-2026-25479,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/litestar-2.19.0.dist-info/METADATA,litestar,2.19.0,2.20.0,image: python site-packages,True
+657,CVE-2026-48060,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/litestar-2.19.0.dist-info/METADATA,litestar,2.19.0,2.22.0,image: python site-packages,True
+656,CVE-2026-25478,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/litestar-2.19.0.dist-info/METADATA,litestar,2.19.0,2.20.0,image: python site-packages,True
+655,CVE-2026-45409,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/idna-3.11.dist-info/METADATA,idna,3.11,3.15,image: python site-packages,True
+654,CVE-2026-75508,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/graphql_core-3.2.7.dist-info/METADATA,graphql-core,3.2.7,"3.2.12, 3.3.0rc1",image: python site-packages,True
+653,CVE-2026-75507,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/graphql_core-3.2.7.dist-info/METADATA,graphql-core,3.2.7,"3.2.12, 3.3.0rc1",image: python site-packages,True
+652,CVE-2026-27167,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gradio-6.2.0.dist-info/METADATA,gradio,6.2.0,6.6.0,image: python site-packages,True
+651,CVE-2026-10783,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gradio-6.2.0.dist-info/METADATA,gradio,6.2.0,6.15.1,image: python site-packages,True
+650,CVE-2026-28415,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gradio-6.2.0.dist-info/METADATA,gradio,6.2.0,6.6.0,image: python site-packages,True
+649,CVE-2026-49119,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gradio-6.2.0.dist-info/METADATA,gradio,6.2.0,6.16.0,image: python site-packages,True
+648,CVE-2026-48545,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gradio-6.2.0.dist-info/METADATA,gradio,6.2.0,6.15.0,image: python site-packages,True
+647,CVE-2026-28416,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gradio-6.2.0.dist-info/METADATA,gradio,6.2.0,6.6.0,image: python site-packages,True
+646,CVE-2026-28414,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gradio-6.2.0.dist-info/METADATA,gradio,6.2.0,6.7.0,image: python site-packages,True
+645,CVE-2026-104851,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/fsspec-2025.12.0.dist-info/METADATA,fsspec,2025.12.0,2026.6.0,image: python site-packages,True
+644,CVE-2026-144405,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.2.12,image: python site-packages,True
+643,CVE-2026-144404,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+642,CVE-2026-144403,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+641,CVE-2026-144394,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+640,CVE-2026-144393,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+639,CVE-2026-144392,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+638,CVE-2026-144391,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+637,CVE-2026-144389,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+636,CVE-2026-144388,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+635,CVE-2026-144387,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+634,CVE-2026-144386,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+633,CVE-2026-144385,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+632,CVE-2026-144384,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+631,CVE-2026-144383,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+630,CVE-2026-144382,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+629,CVE-2026-144381,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+628,CVE-2026-144353,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+627,CVE-2026-144352,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+626,CVE-2026-144342,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+625,CVE-2026-144339,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+624,CVE-2026-144338,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+623,CVE-2026-144336,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+622,CVE-2026-144333,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+621,CVE-2026-22701,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,3.20.3,image: python site-packages,True
+620,CVE-2026-144395,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+619,CVE-2026-144340,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+618,CVE-2026-144335,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+617,CVE-2026-144334,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.3.0,image: python site-packages,True
+616,CVE-2026-112910,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.2.1,image: python site-packages,True
+615,CVE-2026-112909,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/filelock-3.20.2.dist-info/METADATA,filelock,3.20.2,4.2.1,image: python site-packages,True
+614,CVE-2026-56121,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/feast-0.58.0.dist-info/METADATA,feast,0.58.0,0.63.0,image: python site-packages,True
+613,CVE-2026-18948,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/feast-0.58.0.dist-info/METADATA,feast,0.58.0,0.67.0,image: python site-packages,True
+612,CVE-2026-33154,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/dynaconf-3.2.12.dist-info/METADATA,dynaconf,3.2.12,3.2.13,image: python site-packages,True
+611,CVE-2026-34073,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/cryptography-46.0.3.dist-info/METADATA,cryptography,46.0.3,46.0.6,image: python site-packages,True
+610,CVE-2026-69248,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/cryptography-46.0.3.dist-info/METADATA,cryptography,46.0.3,49.0.0,image: python site-packages,True
+609,CVE-2026-39892,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/cryptography-46.0.3.dist-info/METADATA,cryptography,46.0.3,46.0.7,image: python site-packages,True
+608,GHSA-537c-gmf6-5ccf,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/cryptography-46.0.3.dist-info/METADATA,cryptography,46.0.3,48.0.1,image: python site-packages,True
+607,CVE-2026-69249,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/cryptography-46.0.3.dist-info/METADATA,cryptography,46.0.3,49.0.0,image: python site-packages,True
+606,CVE-2026-69247,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/cryptography-46.0.3.dist-info/METADATA,cryptography,46.0.3,50.0.0,image: python site-packages,True
+605,CVE-2026-26007,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/cryptography-46.0.3.dist-info/METADATA,cryptography,46.0.3,46.0.5,image: python site-packages,True
+604,CVE-2026-144304,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/certifi-2025.11.12.dist-info/METADATA,certifi,2025.11.12,2026.10.18,image: python site-packages,True
+603,CVE-2026-111497,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/brotli-1.2.0.dist-info/METADATA,brotli,1.2.0,1.2.1,image: python site-packages,True
+602,CVE-2026-64847,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/anyio-4.12.0.dist-info/METADATA,anyio,4.12.0,4.14.2,image: python site-packages,True
+601,CVE-2026-63374,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/anyio-4.12.0.dist-info/METADATA,anyio,4.12.0,4.14.2,image: python site-packages,True
+600,CVE-2026-27199,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/werkzeug-3.1.4.dist-info/METADATA,Werkzeug,3.1.4,3.1.6,image: python site-packages,True
+599,CVE-2026-21860,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/werkzeug-3.1.4.dist-info/METADATA,Werkzeug,3.1.4,3.1.5,image: python site-packages,True
+598,CVE-2026-102598,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/werkzeug-3.1.4.dist-info/METADATA,Werkzeug,3.1.4,3.1.9,image: python site-packages,True
+597,CVE-2026-4539,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/pygments-2.19.2.dist-info/METADATA,Pygments,2.19.2,2.20.0,image: python site-packages,True
+596,CVE-2026-48524,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.13.0,image: python site-packages,True
+595,CVE-2026-48525,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.13.0,image: python site-packages,True
+594,CVE-2026-48523,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.13.0,image: python site-packages,True
+593,CVE-2026-48522,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.13.0,image: python site-packages,True
+592,CVE-2026-102275,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.15.0,image: python site-packages,True
+591,CVE-2026-102274,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.14.0,image: python site-packages,True
+590,CVE-2026-102270,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.14.0,image: python site-packages,True
+589,CVE-2026-102269,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.14.0,image: python site-packages,True
+588,CVE-2026-101918,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.15.0,image: python site-packages,True
+587,CVE-2026-101917,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.14.0,image: python site-packages,True
+586,GHSA-pxh4-856f-4h89,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.14.0,image: python site-packages,True
+585,CVE-2026-48526,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.13.0,image: python site-packages,True
+584,CVE-2026-32597,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.12.0,image: python site-packages,True
+583,CVE-2026-102271,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.14.0,image: python site-packages,True
+582,CVE-2026-102267,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.14.0,image: python site-packages,True
+581,CVE-2026-102268,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/PyJWT-2.10.1.dist-info/METADATA,PyJWT,2.10.1,2.14.0,image: python site-packages,True
+580,CVE-2026-102991,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mako-1.3.10.dist-info/METADATA,Mako,1.3.10,1.4.2,image: python site-packages,True
+579,CVE-2026-44307,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mako-1.3.10.dist-info/METADATA,Mako,1.3.10,1.3.12,image: python site-packages,True
+578,CVE-2026-41205,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/mako-1.3.10.dist-info/METADATA,Mako,1.3.10,1.3.11,image: python site-packages,True
+577,GHSA-p538-c434-8v24,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.56,image: python site-packages,True
+576,GHSA-gq48-pqfc-9p58,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.2.0,image: python site-packages,True
+575,GHSA-fx3j-rwgx-fr94,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.2.0,image: python site-packages,True
+574,GHSA-59cr-6r3x-644w,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.62,image: python site-packages,True
+573,GHSA-539m-9xh6-q6rr,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.57,image: python site-packages,True
+572,CVE-2026-78679,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.59,image: python site-packages,True
+571,CVE-2026-78678,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.59,image: python site-packages,True
+570,CVE-2026-76217,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.58,image: python site-packages,True
+569,GHSA-w8jc-g24h-crhw,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.2.0,image: python site-packages,True
+568,GHSA-r9mr-m37c-5fr3,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.54,image: python site-packages,True
+567,GHSA-mv93-w799-cj2w,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.50,image: python site-packages,True
+566,GHSA-m64x-33q8-m5h7,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.2.0,image: python site-packages,True
+565,GHSA-jm78-9fvv-mhgr,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.58,image: python site-packages,True
+564,GHSA-fjr4-x663-mwxc,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.54,image: python site-packages,True
+563,GHSA-f9j4-qggq-h239,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.2.0,image: python site-packages,True
+562,GHSA-94p4-4cq8-9g67,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.55,image: python site-packages,True
+561,GHSA-6p8h-3wgx-97gf,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.54,image: python site-packages,True
+560,GHSA-3f7w-8rr8-f37f,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.57,image: python site-packages,True
+559,GHSA-23mf-xhv8-69c2,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.2.0,image: python site-packages,True
+558,CVE-2026-87819,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.60,image: python site-packages,True
+557,CVE-2026-87817,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.60,image: python site-packages,True
+556,CVE-2026-78677,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.59,image: python site-packages,True
+555,CVE-2026-78675,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.59,image: python site-packages,True
+554,CVE-2026-76222,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.58,image: python site-packages,True
+553,CVE-2026-76220,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.58,image: python site-packages,True
+552,CVE-2026-76219,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.58,image: python site-packages,True
+551,CVE-2026-76218,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.58,image: python site-packages,True
+550,CVE-2026-69097,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.53,image: python site-packages,True
+549,CVE-2026-67325,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.51,image: python site-packages,True
+548,CVE-2026-67323,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.51,image: python site-packages,True
+547,CVE-2026-67322,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.52,image: python site-packages,True
+546,CVE-2026-44244,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.49,image: python site-packages,True
+545,CVE-2026-44243,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.48,image: python site-packages,True
+544,CVE-2026-42284,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.47,image: python site-packages,True
+543,CVE-2026-42215,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.47,image: python site-packages,True
+542,CVE-2026-114145,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.2.1,image: python site-packages,True
+541,CVE-2026-78676,critical,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/gitpython-3.1.45.dist-info/METADATA,GitPython,3.1.45,3.1.59,image: python site-packages,True
+540,CVE-2026-27205,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/flask-3.1.2.dist-info/METADATA,Flask,3.1.2,3.1.3,image: python site-packages,True
+539,CVE-2026-135901,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,passwd,1:4.17.4-2,1:4.17.4-2+deb13u1,image: OS package / other,True
+538,CVE-2026-88823,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+537,CVE-2026-88822,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+536,CVE-2026-84785,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+535,CVE-2026-120666,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+534,CVE-2026-107493,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+533,CVE-2026-95692,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+532,CVE-2026-95691,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+531,CVE-2026-84786,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+530,CVE-2026-35190,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+529,CVE-2026-121482,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+528,CVE-2026-107496,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+527,CVE-2026-124709,high,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+526,CVE-2026-107494,high,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+525,CVE-2026-88823,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+524,CVE-2026-88822,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+523,CVE-2026-84785,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+522,CVE-2026-120666,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+521,CVE-2026-107493,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+520,CVE-2026-95692,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+519,CVE-2026-95691,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+518,CVE-2026-84786,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+517,CVE-2026-35190,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+516,CVE-2026-121482,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+515,CVE-2026-107496,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+514,CVE-2026-124709,high,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+513,CVE-2026-107494,high,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+512,CVE-2026-135901,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,login.defs,1:4.17.4-2,1:4.17.4-2+deb13u1,image: OS package / other,True
+511,CVE-2026-124851,high,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,libzstd1,1.5.7+dfsg-1,1.5.7+dfsg-1+deb13u1,image: OS package / other,True
+510,CVE-2026-88823,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+509,CVE-2026-88822,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+508,CVE-2026-84785,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+507,CVE-2026-120666,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+506,CVE-2026-107493,low,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+505,CVE-2026-95692,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+504,CVE-2026-95691,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+503,CVE-2026-84786,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+502,CVE-2026-35190,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+501,CVE-2026-121482,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+500,CVE-2026-107496,medium,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+499,CVE-2026-124709,high,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+498,CVE-2026-107494,high,OsPackageVulnerability,trivy-image-serving-ui,library/churn-serving-ui,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+481,CVE-2026-24049,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.45.1.dist-info/METADATA,wheel,0.45.1,0.46.2,image: python site-packages,True
+480,GHSA-xmj3-9gf7-h52w,low,LanguageSpecificPackageVulnerability,trivy-image-data-simulator,usr/local/lib/python3.11/site-packages/setuptools-79.0.1.dist-info/METADATA,setuptools,79.0.1,84.1.0,image: python site-packages,True
+479,CVE-2026-59890,medium,LanguageSpecificPackageVulnerability,trivy-image-data-simulator,usr/local/lib/python3.11/site-packages/setuptools-79.0.1.dist-info/METADATA,setuptools,79.0.1,83.0.0,image: python site-packages,True
+478,CVE-2026-1703,low,LanguageSpecificPackageVulnerability,trivy-image-data-simulator,usr/local/lib/python3.11/site-packages/pip-24.0.dist-info/METADATA,pip,24.0,26.0,image: python site-packages,True
+477,CVE-2026-8643,high,LanguageSpecificPackageVulnerability,trivy-image-data-simulator,usr/local/lib/python3.11/site-packages/pip-24.0.dist-info/METADATA,pip,24.0,26.1.2,image: python site-packages,True
+476,CVE-2026-6357,medium,LanguageSpecificPackageVulnerability,trivy-image-data-simulator,usr/local/lib/python3.11/site-packages/pip-24.0.dist-info/METADATA,pip,24.0,26.1,image: python site-packages,True
+475,CVE-2026-3219,medium,LanguageSpecificPackageVulnerability,trivy-image-data-simulator,usr/local/lib/python3.11/site-packages/pip-24.0.dist-info/METADATA,pip,24.0,26.1,image: python site-packages,True
+474,CVE-2026-13346,medium,LanguageSpecificPackageVulnerability,trivy-image-data-simulator,usr/local/lib/python3.11/site-packages/pip-24.0.dist-info/METADATA,pip,24.0,26.2.0,image: python site-packages,True
+473,CVE-2025-8869,medium,LanguageSpecificPackageVulnerability,trivy-image-data-simulator,usr/local/lib/python3.11/site-packages/pip-24.0.dist-info/METADATA,pip,24.0,25.3,image: python site-packages,True
+472,CVE-2026-23949,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,usr/local/lib/python3.11/site-packages/setuptools/_vendor/jaraco.context-5.3.0.dist-info/METADATA,jaraco.context,5.3.0,6.1.0,image: python site-packages,True
+471,CVE-2026-135901,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,passwd,1:4.17.4-2,1:4.17.4-2+deb13u1,image: OS package / other,True
+470,CVE-2026-88823,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+469,CVE-2026-88822,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+468,CVE-2026-84785,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+467,CVE-2026-120666,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+466,CVE-2026-107493,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+465,CVE-2026-95692,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+464,CVE-2026-95691,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+463,CVE-2026-84786,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+462,CVE-2026-35190,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+461,CVE-2026-121482,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+460,CVE-2026-107496,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+459,CVE-2026-124709,high,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+458,CVE-2026-107494,high,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl-provider-legacy,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+457,CVE-2026-88823,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+456,CVE-2026-88822,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+455,CVE-2026-84785,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+454,CVE-2026-120666,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+453,CVE-2026-107493,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+452,CVE-2026-95692,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+451,CVE-2026-95691,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+450,CVE-2026-84786,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+449,CVE-2026-35190,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+448,CVE-2026-121482,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+447,CVE-2026-107496,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+446,CVE-2026-124709,high,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+445,CVE-2026-107494,high,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,openssl,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+444,CVE-2026-135901,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,login.defs,1:4.17.4-2,1:4.17.4-2+deb13u1,image: OS package / other,True
+443,CVE-2026-124851,high,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libzstd1,1.5.7+dfsg-1,1.5.7+dfsg-1+deb13u1,image: OS package / other,True
+442,CVE-2026-88823,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+441,CVE-2026-88822,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+440,CVE-2026-84785,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+439,CVE-2026-120666,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+438,CVE-2026-107493,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+437,CVE-2026-95692,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+436,CVE-2026-95691,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+435,CVE-2026-84786,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+434,CVE-2026-35190,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+433,CVE-2026-121482,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+432,CVE-2026-107496,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+431,CVE-2026-124709,high,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+430,CVE-2026-107494,high,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libssl3t64,3.5.9-1~deb13u1,3.5.10-1~deb13u1,image: OS package / other,True
+429,CVE-2026-126765,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc6,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+428,CVE-2026-100290,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc6,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+427,CVE-2026-84243,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc6,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+426,CVE-2026-124024,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc6,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+425,CVE-2026-121758,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc6,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+424,CVE-2026-121757,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc6,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+423,CVE-2026-115819,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc6,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+422,CVE-2026-136270,high,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc6,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+421,CVE-2026-126765,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc-bin,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+420,CVE-2026-100290,low,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc-bin,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+419,CVE-2026-84243,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc-bin,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+418,CVE-2026-124024,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc-bin,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+417,CVE-2026-121758,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc-bin,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+416,CVE-2026-121757,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc-bin,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+415,CVE-2026-115819,medium,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc-bin,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+414,CVE-2026-136270,high,OsPackageVulnerability,trivy-image-data-simulator,library/churn-data-simulator,libc-bin,2.41-12+deb13u5,2.41-12+deb13u6,image: OS package / other,True
+412,CVE-2026-97688,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,urllib3,2.6.2,2.8.0,repo-manifest (fs scan),True
+411,CVE-2026-97689,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,urllib3,2.6.2,2.8.0,repo-manifest (fs scan),True
+410,CVE-2026-97687,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,urllib3,2.6.2,2.8.0,repo-manifest (fs scan),True
+409,CVE-2026-44432,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,urllib3,2.6.2,2.7.0,repo-manifest (fs scan),True
+408,CVE-2026-44431,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,urllib3,2.6.2,2.7.0,repo-manifest (fs scan),True
+407,CVE-2026-21441,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,urllib3,2.6.2,2.6.3,repo-manifest (fs scan),True
+406,CVE-2026-54911,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,ujson,5.11.0,5.13.0,repo-manifest (fs scan),True
+405,CVE-2026-44660,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,ujson,5.11.0,5.12.1,repo-manifest (fs scan),True
+404,CVE-2026-32875,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,ujson,5.11.0,5.12.0,repo-manifest (fs scan),True
+403,CVE-2026-32874,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,ujson,5.11.0,5.12.0,repo-manifest (fs scan),True
+402,CVE-2026-49854,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.5.6,repo-manifest (fs scan),True
+401,CVE-2026-126347,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.6.1,repo-manifest (fs scan),True
+400,CVE-2026-116578,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.6,repo-manifest (fs scan),True
+399,GHSA-pw6j-qg29-8w7f,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.5.7,repo-manifest (fs scan),True
+398,GHSA-8423-8fgw-73vq,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.5.8,repo-manifest (fs scan),True
+397,GHSA-78cv-mqj4-43f7,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.5.5,repo-manifest (fs scan),True
+396,GHSA-3hv7-mjh2-fv65,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.5.9,repo-manifest (fs scan),True
+395,CVE-2026-116577,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.6,repo-manifest (fs scan),True
+394,CVE-2026-115927,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.6,repo-manifest (fs scan),True
+393,GHSA-chx6-46f5-w4vp,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.5.9,repo-manifest (fs scan),True
+392,GHSA-c2m8-h5v5-343r,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.5.9,repo-manifest (fs scan),True
+391,CVE-2026-82397,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.5.8,repo-manifest (fs scan),True
+390,CVE-2026-49855,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.5.6,repo-manifest (fs scan),True
+389,CVE-2026-49853,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.5.6,repo-manifest (fs scan),True
+388,CVE-2026-35536,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.5.5,repo-manifest (fs scan),True
+387,CVE-2026-31958,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,tornado,6.5.4,6.5.5,repo-manifest (fs scan),True
+386,CVE-2026-54282,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,starlette,0.50.0,1.3.0,repo-manifest (fs scan),True
+385,CVE-2026-48817,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,starlette,0.50.0,1.1.0,repo-manifest (fs scan),True
+384,CVE-2026-48710,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,starlette,0.50.0,1.0.1,repo-manifest (fs scan),True
+383,CVE-2026-54283,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,starlette,0.50.0,1.3.1,repo-manifest (fs scan),True
+382,CVE-2026-48818,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,starlette,0.50.0,1.1.0,repo-manifest (fs scan),True
+381,CVE-2026-84305,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,sqlparse,0.5.5,0.6.0,repo-manifest (fs scan),True
+380,CVE-2026-59894,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,sqlparse,0.5.5,0.6.0,repo-manifest (fs scan),True
+379,CVE-2026-71491,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,sqlparse,0.5.5,0.6.0,repo-manifest (fs scan),True
+378,CVE-2026-59893,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,sqlparse,0.5.5,0.6.0,repo-manifest (fs scan),True
+377,CVE-2026-54284,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,sqlparse,0.5.5,0.6.0,repo-manifest (fs scan),True
+376,GHSA-xmj3-9gf7-h52w,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,setuptools,80.9.0,84.1.0,repo-manifest (fs scan),True
+375,CVE-2026-59890,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,setuptools,80.9.0,83.0.0,repo-manifest (fs scan),True
+374,CVE-2026-25645,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,requests,2.32.5,2.33.0,repo-manifest (fs scan),True
+373,CVE-2026-53540,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,python-multipart,0.0.21,0.0.31,repo-manifest (fs scan),True
+372,CVE-2026-53538,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,python-multipart,0.0.21,0.0.30,repo-manifest (fs scan),True
+371,CVE-2026-53537,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,python-multipart,0.0.21,0.0.30,repo-manifest (fs scan),True
+370,CVE-2026-40347,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,python-multipart,0.0.21,0.0.26,repo-manifest (fs scan),True
+369,CVE-2026-53539,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,python-multipart,0.0.21,0.0.30,repo-manifest (fs scan),True
+368,CVE-2026-42561,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,python-multipart,0.0.21,0.0.27,repo-manifest (fs scan),True
+367,CVE-2026-24486,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,python-multipart,0.0.21,0.0.22,repo-manifest (fs scan),True
+366,CVE-2026-28684,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,python-dotenv,1.2.1,1.2.2,repo-manifest (fs scan),True
+365,CVE-2025-71176,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pytest,9.0.2,9.0.3,repo-manifest (fs scan),True
+364,CVE-2026-59886,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pyasn1,0.6.1,0.6.4,repo-manifest (fs scan),True
+363,CVE-2026-59885,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pyasn1,0.6.1,0.6.4,repo-manifest (fs scan),True
+362,CVE-2026-59884,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pyasn1,0.6.1,0.6.4,repo-manifest (fs scan),True
+361,CVE-2026-30922,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pyasn1,0.6.1,0.6.3,repo-manifest (fs scan),True
+360,CVE-2026-23490,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pyasn1,0.6.1,0.6.2,repo-manifest (fs scan),True
+359,CVE-2026-119197,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pyasn1,0.6.1,0.6.5,repo-manifest (fs scan),True
+358,CVE-2026-119196,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pyasn1,0.6.1,0.6.5,repo-manifest (fs scan),True
+357,CVE-2026-119195,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pyasn1,0.6.1,0.6.5,repo-manifest (fs scan),True
+356,CVE-2026-119194,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pyasn1,0.6.1,0.6.5,repo-manifest (fs scan),True
+355,CVE-2026-25087,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pyarrow,21.0.0,23.0.1,repo-manifest (fs scan),True
+354,CVE-2026-0994,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,protobuf,6.33.2,"6.33.5, 5.29.6",repo-manifest (fs scan),True
+353,CVE-2026-1703,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pip,25.3,26.0,repo-manifest (fs scan),True
+352,CVE-2026-8643,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pip,25.3,26.1.2,repo-manifest (fs scan),True
+351,CVE-2026-6357,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pip,25.3,26.1,repo-manifest (fs scan),True
+350,CVE-2026-3219,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pip,25.3,26.1,repo-manifest (fs scan),True
+349,CVE-2026-13346,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pip,25.3,26.2.0,repo-manifest (fs scan),True
+348,CVE-2026-96641,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+347,CVE-2026-96638,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+346,CVE-2026-96636,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+345,CVE-2026-59203,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.3.0,repo-manifest (fs scan),True
+344,CVE-2026-59198,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.3.0,repo-manifest (fs scan),True
+343,CVE-2026-55798,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.3.0,repo-manifest (fs scan),True
+342,CVE-2026-42310,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.2.0,repo-manifest (fs scan),True
+341,CVE-2026-42309,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.2.0,repo-manifest (fs scan),True
+340,CVE-2026-42308,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.2.0,repo-manifest (fs scan),True
+339,CVE-2026-128066,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+338,CVE-2026-114501,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+337,CVE-2026-112901,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+336,CVE-2026-112899,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+335,CVE-2026-112898,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+334,CVE-2026-112891,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+333,CVE-2026-112401,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+332,CVE-2026-112396,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+331,CVE-2026-112395,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+330,CVE-2026-112394,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+329,CVE-2026-112391,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+328,GHSA-78g4-xqwv-q3g8,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+327,CVE-2026-96778,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+326,CVE-2026-96644,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+325,CVE-2026-96643,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+324,CVE-2026-96642,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+323,CVE-2026-96640,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+322,CVE-2026-96637,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+321,CVE-2026-59205,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.3.0,repo-manifest (fs scan),True
+320,CVE-2026-59204,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.3.0,repo-manifest (fs scan),True
+319,CVE-2026-59200,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.3.0,repo-manifest (fs scan),True
+318,CVE-2026-59199,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.3.0,repo-manifest (fs scan),True
+317,CVE-2026-59197,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.3.0,repo-manifest (fs scan),True
+316,CVE-2026-55380,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.3.0,repo-manifest (fs scan),True
+315,CVE-2026-55379,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.3.0,repo-manifest (fs scan),True
+314,CVE-2026-54060,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.3.0,repo-manifest (fs scan),True
+313,CVE-2026-54059,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.3.0,repo-manifest (fs scan),True
+312,CVE-2026-54058,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.3.0,repo-manifest (fs scan),True
+311,CVE-2026-42311,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.2.0,repo-manifest (fs scan),True
+310,CVE-2026-40192,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.2.0,repo-manifest (fs scan),True
+309,CVE-2026-25990,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,12.1.1,repo-manifest (fs scan),True
+308,CVE-2026-128067,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+307,CVE-2026-112902,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+306,CVE-2026-112897,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+305,CVE-2026-112896,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+304,CVE-2026-112895,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+303,CVE-2026-112894,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+302,CVE-2026-112893,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+301,CVE-2026-112892,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+300,CVE-2026-112406,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+299,CVE-2026-112405,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+298,CVE-2026-112404,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+297,CVE-2026-112402,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+296,CVE-2026-112400,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+295,CVE-2026-112399,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+294,CVE-2026-112397,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+293,CVE-2026-112392,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+292,CVE-2026-112390,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+291,CVE-2026-96639,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+290,CVE-2026-112900,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+289,CVE-2026-112403,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+288,CVE-2026-112398,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+287,CVE-2026-112393,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,pillow,12.0.0,13.0.0,repo-manifest (fs scan),True
+286,CVE-2025-67221,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,orjson,3.11.5,3.11.6,repo-manifest (fs scan),True
+221,CVE-2026-28356,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,multipart,1.3.0,"1.3.1, 1.2.2",repo-manifest (fs scan),True
+220,CVE-2026-104874,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,multidict,6.7.0,6.9.1,repo-manifest (fs scan),True
+219,CVE-2026-10803,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.10.1,repo-manifest (fs scan),True
+218,CVE-2026-33866,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.11.0rc0,repo-manifest (fs scan),True
+217,CVE-2026-33865,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.11.1,repo-manifest (fs scan),True
+216,CVE-2026-3198,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.11.0rc0,repo-manifest (fs scan),True
+215,CVE-2026-2734,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.10.0,repo-manifest (fs scan),True
+214,CVE-2026-116691,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.17.0,repo-manifest (fs scan),True
+213,GHSA-gqvg-gmmx-x4hm,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.15.0,repo-manifest (fs scan),True
+212,CVE-2026-8147,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.13.0rc0,repo-manifest (fs scan),True
+211,CVE-2026-53995,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.18.0,repo-manifest (fs scan),True
+210,CVE-2026-4137,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.11.0,repo-manifest (fs scan),True
+209,CVE-2026-2652,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.11.0,repo-manifest (fs scan),True
+208,CVE-2026-2614,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.10.0,repo-manifest (fs scan),True
+207,CVE-2026-2393,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.9.0,repo-manifest (fs scan),True
+206,CVE-2025-15031,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.9.0rc0,repo-manifest (fs scan),True
+205,CVE-2026-4035,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.11.0,repo-manifest (fs scan),True
+204,CVE-2026-2651,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.10.0,repo-manifest (fs scan),True
+203,CVE-2026-0596,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.9.0,repo-manifest (fs scan),True
+202,CVE-2025-15036,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,mlflow,3.8.1,3.9.0rc0,repo-manifest (fs scan),True
+201,CVE-2026-48061,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,litestar,2.19.0,2.22.0,repo-manifest (fs scan),True
+200,CVE-2026-25480,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,litestar,2.19.0,2.20.0,repo-manifest (fs scan),True
+199,CVE-2026-25479,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,litestar,2.19.0,2.20.0,repo-manifest (fs scan),True
+198,CVE-2026-48060,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,litestar,2.19.0,2.22.0,repo-manifest (fs scan),True
+197,CVE-2026-25478,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,litestar,2.19.0,2.20.0,repo-manifest (fs scan),True
+196,CVE-2026-45409,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,idna,3.11,3.15,repo-manifest (fs scan),True
+195,CVE-2026-75508,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,graphql-core,3.2.7,"3.2.12, 3.3.0rc1",repo-manifest (fs scan),True
+194,CVE-2026-75507,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,graphql-core,3.2.7,"3.2.12, 3.3.0rc1",repo-manifest (fs scan),True
+193,CVE-2026-27167,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,gradio,6.2.0,6.6.0,repo-manifest (fs scan),True
+192,CVE-2026-10783,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,gradio,6.2.0,6.15.1,repo-manifest (fs scan),True
+191,CVE-2026-28415,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,gradio,6.2.0,6.6.0,repo-manifest (fs scan),True
+190,CVE-2026-49119,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,gradio,6.2.0,6.16.0,repo-manifest (fs scan),True
+189,CVE-2026-48545,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,gradio,6.2.0,6.15.0,repo-manifest (fs scan),True
+188,CVE-2026-28416,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,gradio,6.2.0,6.6.0,repo-manifest (fs scan),True
+187,CVE-2026-28414,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,gradio,6.2.0,6.7.0,repo-manifest (fs scan),True
+186,CVE-2026-104851,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,fsspec,2025.12.0,2026.6.0,repo-manifest (fs scan),True
+185,CVE-2026-144405,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.2.12,repo-manifest (fs scan),True
+184,CVE-2026-144404,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+183,CVE-2026-144403,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+182,CVE-2026-144394,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+181,CVE-2026-144393,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+180,CVE-2026-144392,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+179,CVE-2026-144391,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+178,CVE-2026-144389,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+177,CVE-2026-144388,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+176,CVE-2026-144387,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+175,CVE-2026-144386,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+174,CVE-2026-144385,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+173,CVE-2026-144384,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+172,CVE-2026-144383,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+171,CVE-2026-144382,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+170,CVE-2026-144381,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+169,CVE-2026-144353,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+168,CVE-2026-144352,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+167,CVE-2026-144342,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+166,CVE-2026-144339,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+165,CVE-2026-144338,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+164,CVE-2026-144336,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+163,CVE-2026-144333,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+162,CVE-2026-22701,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,3.20.3,repo-manifest (fs scan),True
+161,CVE-2026-144395,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+160,CVE-2026-144340,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+159,CVE-2026-144335,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+158,CVE-2026-144334,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.3.0,repo-manifest (fs scan),True
+157,CVE-2026-112910,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.2.1,repo-manifest (fs scan),True
+156,CVE-2026-112909,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,filelock,3.20.2,4.2.1,repo-manifest (fs scan),True
+155,CVE-2026-56121,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,feast,0.58.0,0.63.0,repo-manifest (fs scan),True
+154,CVE-2026-18948,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,feast,0.58.0,0.67.0,repo-manifest (fs scan),True
+153,CVE-2026-33154,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,dynaconf,3.2.12,3.2.13,repo-manifest (fs scan),True
+152,CVE-2026-34073,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,cryptography,46.0.3,46.0.6,repo-manifest (fs scan),True
+151,CVE-2026-69248,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,cryptography,46.0.3,49.0.0,repo-manifest (fs scan),True
+150,CVE-2026-39892,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,cryptography,46.0.3,46.0.7,repo-manifest (fs scan),True
+149,GHSA-537c-gmf6-5ccf,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,cryptography,46.0.3,48.0.1,repo-manifest (fs scan),True
+148,CVE-2026-69249,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,cryptography,46.0.3,49.0.0,repo-manifest (fs scan),True
+147,CVE-2026-69247,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,cryptography,46.0.3,50.0.0,repo-manifest (fs scan),True
+146,CVE-2026-26007,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,cryptography,46.0.3,46.0.5,repo-manifest (fs scan),True
+145,CVE-2026-144304,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,certifi,2025.11.12,2026.10.18,repo-manifest (fs scan),True
+144,CVE-2026-111497,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,brotli,1.2.0,1.2.1,repo-manifest (fs scan),True
+143,CVE-2026-64847,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,anyio,4.12.0,4.14.2,repo-manifest (fs scan),True
+142,CVE-2026-63374,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,anyio,4.12.0,4.14.2,repo-manifest (fs scan),True
+138,CVE-2026-4539,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,Pygments,2.19.2,2.20.0,repo-manifest (fs scan),True
+137,CVE-2026-48524,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.13.0,repo-manifest (fs scan),True
+136,CVE-2026-48525,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.13.0,repo-manifest (fs scan),True
+135,CVE-2026-48523,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.13.0,repo-manifest (fs scan),True
+134,CVE-2026-48522,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.13.0,repo-manifest (fs scan),True
+133,CVE-2026-102275,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.15.0,repo-manifest (fs scan),True
+132,CVE-2026-102274,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.14.0,repo-manifest (fs scan),True
+131,CVE-2026-102270,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.14.0,repo-manifest (fs scan),True
+130,CVE-2026-102269,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.14.0,repo-manifest (fs scan),True
+129,CVE-2026-101918,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.15.0,repo-manifest (fs scan),True
+128,CVE-2026-101917,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.14.0,repo-manifest (fs scan),True
+127,GHSA-pxh4-856f-4h89,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.14.0,repo-manifest (fs scan),True
+126,CVE-2026-48526,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.13.0,repo-manifest (fs scan),True
+125,CVE-2026-32597,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.12.0,repo-manifest (fs scan),True
+124,CVE-2026-102271,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.14.0,repo-manifest (fs scan),True
+123,CVE-2026-102267,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.14.0,repo-manifest (fs scan),True
+122,CVE-2026-102268,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,PyJWT,2.10.1,2.14.0,repo-manifest (fs scan),True
+121,CVE-2026-102991,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,Mako,1.3.10,1.4.2,repo-manifest (fs scan),True
+120,CVE-2026-44307,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,Mako,1.3.10,1.3.12,repo-manifest (fs scan),True
+119,CVE-2026-41205,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,Mako,1.3.10,1.3.11,repo-manifest (fs scan),True
+118,GHSA-p538-c434-8v24,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.56,repo-manifest (fs scan),True
+117,GHSA-gq48-pqfc-9p58,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.2.0,repo-manifest (fs scan),True
+116,GHSA-fx3j-rwgx-fr94,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.2.0,repo-manifest (fs scan),True
+115,GHSA-59cr-6r3x-644w,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.62,repo-manifest (fs scan),True
+114,GHSA-539m-9xh6-q6rr,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.57,repo-manifest (fs scan),True
+113,CVE-2026-78679,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.59,repo-manifest (fs scan),True
+112,CVE-2026-78678,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.59,repo-manifest (fs scan),True
+111,CVE-2026-76217,medium,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.58,repo-manifest (fs scan),True
+110,GHSA-w8jc-g24h-crhw,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.2.0,repo-manifest (fs scan),True
+109,GHSA-r9mr-m37c-5fr3,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.54,repo-manifest (fs scan),True
+108,GHSA-mv93-w799-cj2w,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.50,repo-manifest (fs scan),True
+107,GHSA-m64x-33q8-m5h7,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.2.0,repo-manifest (fs scan),True
+106,GHSA-jm78-9fvv-mhgr,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.58,repo-manifest (fs scan),True
+105,GHSA-fjr4-x663-mwxc,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.54,repo-manifest (fs scan),True
+104,GHSA-f9j4-qggq-h239,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.2.0,repo-manifest (fs scan),True
+103,GHSA-94p4-4cq8-9g67,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.55,repo-manifest (fs scan),True
+102,GHSA-6p8h-3wgx-97gf,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.54,repo-manifest (fs scan),True
+101,GHSA-3f7w-8rr8-f37f,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.57,repo-manifest (fs scan),True
+100,GHSA-23mf-xhv8-69c2,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.2.0,repo-manifest (fs scan),True
+99,CVE-2026-87819,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.60,repo-manifest (fs scan),True
+98,CVE-2026-87817,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.60,repo-manifest (fs scan),True
+97,CVE-2026-78677,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.59,repo-manifest (fs scan),True
+96,CVE-2026-78675,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.59,repo-manifest (fs scan),True
+95,CVE-2026-76222,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.58,repo-manifest (fs scan),True
+94,CVE-2026-76220,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.58,repo-manifest (fs scan),True
+93,CVE-2026-76219,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.58,repo-manifest (fs scan),True
+92,CVE-2026-76218,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.58,repo-manifest (fs scan),True
+91,CVE-2026-69097,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.53,repo-manifest (fs scan),True
+90,CVE-2026-67325,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.51,repo-manifest (fs scan),True
+89,CVE-2026-67323,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.51,repo-manifest (fs scan),True
+88,CVE-2026-67322,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.52,repo-manifest (fs scan),True
+87,CVE-2026-44244,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.49,repo-manifest (fs scan),True
+86,CVE-2026-44243,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.48,repo-manifest (fs scan),True
+85,CVE-2026-42284,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.47,repo-manifest (fs scan),True
+84,CVE-2026-42215,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.47,repo-manifest (fs scan),True
+83,CVE-2026-114145,high,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.2.1,repo-manifest (fs scan),True
+82,CVE-2026-78676,critical,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,GitPython,3.1.45,3.1.59,repo-manifest (fs scan),True
+81,CVE-2026-27205,low,LanguageSpecificPackageVulnerability,trivy-fs,serving_pipeline/requirements.txt,Flask,3.1.2,3.1.3,repo-manifest (fs scan),True
+80,CVE-2025-55039,low,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,pyspark,3.5.0,"3.4.4, 3.5.2",repo-manifest (fs scan),True
+79,CVE-2026-32773,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,pyspark,3.5.0,3.5.8,repo-manifest (fs scan),True
+78,CVE-2026-10143,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,kafka-python,2.0.2,2.3.2,repo-manifest (fs scan),True
+77,CVE-2026-10142,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,kafka-python,2.0.2,2.3.2,repo-manifest (fs scan),True
+76,CVE-2025-11157,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,feast,0.39.1,0.54.0,repo-manifest (fs scan),True
+75,CVE-2026-56121,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,feast,0.39.1,0.63.0,repo-manifest (fs scan),True
+74,CVE-2026-18948,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,feast,0.39.1,0.67.0,repo-manifest (fs scan),True
+73,CVE-2026-45426,low,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+72,CVE-2026-40963,low,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+71,CVE-2026-32690,low,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.0,repo-manifest (fs scan),True
+70,CVE-2026-68971,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+69,CVE-2026-68970,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+68,CVE-2026-68969,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+67,CVE-2026-68076,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+66,CVE-2026-59244,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+65,CVE-2026-59242,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+64,CVE-2026-54183,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+63,CVE-2026-49487,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.0,repo-manifest (fs scan),True
+62,CVE-2026-49296,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.0,repo-manifest (fs scan),True
+61,CVE-2026-49267,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+60,CVE-2026-48892,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.0,repo-manifest (fs scan),True
+59,CVE-2026-48891,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.0,repo-manifest (fs scan),True
+58,CVE-2026-48828,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.0,repo-manifest (fs scan),True
+57,CVE-2026-48726,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+56,CVE-2026-46764,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+55,CVE-2026-45192,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+54,CVE-2026-42360,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+53,CVE-2026-42358,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+52,CVE-2026-41017,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+51,CVE-2026-40861,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+50,CVE-2026-40690,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.1rc1,repo-manifest (fs scan),True
+49,CVE-2026-38743,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.1rc1,repo-manifest (fs scan),True
+48,CVE-2026-34538,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.0,repo-manifest (fs scan),True
+47,CVE-2026-31987,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.0,repo-manifest (fs scan),True
+46,CVE-2026-28563,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.8,repo-manifest (fs scan),True
+45,CVE-2026-25219,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.8,repo-manifest (fs scan),True
+44,CVE-2026-24098,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.7,repo-manifest (fs scan),True
+43,CVE-2026-22922,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.7,repo-manifest (fs scan),True
+42,CVE-2025-66236,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.0,repo-manifest (fs scan),True
+41,CVE-2026-68968,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+40,CVE-2026-40961,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+39,CVE-2026-30911,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.8,repo-manifest (fs scan),True
+38,CVE-2026-28779,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.8,repo-manifest (fs scan),True
+37,CVE-2026-26929,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.8,repo-manifest (fs scan),True
+36,CVE-2025-68675,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,"3.1.6, 2.11.1",repo-manifest (fs scan),True
+35,CVE-2025-68438,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.6,repo-manifest (fs scan),True
+34,CVE-2026-42252,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+33,CVE-2026-33264,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.0,repo-manifest (fs scan),True
+32,CVE-2025-57735,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.0,repo-manifest (fs scan),True
+31,CVE-2026-10803,low,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.10.1,repo-manifest (fs scan),True
+30,CVE-2026-33866,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.11.0rc0,repo-manifest (fs scan),True
+29,CVE-2026-33865,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.11.1,repo-manifest (fs scan),True
+28,CVE-2026-3198,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.11.0rc0,repo-manifest (fs scan),True
+27,CVE-2026-2734,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.10.0,repo-manifest (fs scan),True
+26,CVE-2026-116691,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.17.0,repo-manifest (fs scan),True
+25,GHSA-gqvg-gmmx-x4hm,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.15.0,repo-manifest (fs scan),True
+24,CVE-2026-8147,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.13.0rc0,repo-manifest (fs scan),True
+23,CVE-2026-53995,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.18.0,repo-manifest (fs scan),True
+22,CVE-2026-4137,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.11.0,repo-manifest (fs scan),True
+21,CVE-2026-2652,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.11.0,repo-manifest (fs scan),True
+20,CVE-2026-2614,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.10.0,repo-manifest (fs scan),True
+19,CVE-2026-2393,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.9.0,repo-manifest (fs scan),True
+18,CVE-2026-2033,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.8.0rc0,repo-manifest (fs scan),True
+17,CVE-2025-15031,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.9.0rc0,repo-manifest (fs scan),True
+16,CVE-2025-14287,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.8.0rc0,repo-manifest (fs scan),True
+15,CVE-2026-4035,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.11.0,repo-manifest (fs scan),True
+14,CVE-2026-2651,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.10.0,repo-manifest (fs scan),True
+13,CVE-2026-2635,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.8.0rc0,repo-manifest (fs scan),True
+12,CVE-2026-0596,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.9.0,repo-manifest (fs scan),True
+11,CVE-2025-15379,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.8.1,repo-manifest (fs scan),True
+10,CVE-2025-15036,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,mlflow,3.5.0,3.9.0rc0,repo-manifest (fs scan),True
+9,CVE-2026-34073,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,cryptography,46.0.3,46.0.6,repo-manifest (fs scan),True
+8,CVE-2026-69248,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,cryptography,46.0.3,49.0.0,repo-manifest (fs scan),True
+7,CVE-2026-39892,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,cryptography,46.0.3,46.0.7,repo-manifest (fs scan),True
+6,GHSA-537c-gmf6-5ccf,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,cryptography,46.0.3,48.0.1,repo-manifest (fs scan),True
+5,CVE-2026-69249,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,cryptography,46.0.3,49.0.0,repo-manifest (fs scan),True
+4,CVE-2026-69247,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,cryptography,46.0.3,50.0.0,repo-manifest (fs scan),True
+3,CVE-2026-26007,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/mlflow/mlflow/requirements.txt,cryptography,46.0.3,46.0.5,repo-manifest (fs scan),True
+2,CVE-2026-56121,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/airflow/requirements.txt,feast,0.58.0,0.63.0,repo-manifest (fs scan),True
+1,CVE-2026-18948,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/docker/airflow/requirements.txt,feast,0.58.0,0.67.0,repo-manifest (fs scan),True

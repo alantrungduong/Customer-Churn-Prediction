@@ -1,0 +1,53 @@
+# Direct runtime dependencies of the serving API image (security remediation).
+# The previous file was a 206-line `pip freeze` that shipped many packages the
+# API never imports (nltk, litestar, tornado, dynaconf, ...). Transitive pins
+# are generated into requirements.txt with:
+#   uv pip compile requirements.in --python-version 3.11 \
+#     --python-platform x86_64-manylinux_2_28 -o requirements.txt
+#
+# Model-serialization compatibility: the ML libraries are pinned to the exact
+# versions the churn_v2 bundles were trained with (churn_v2/requirements-lock.txt).
+# Do not change them without retraining and re-validating the bundles.
+scikit-learn==1.6.1
+imbalanced-learn==0.14.2
+xgboost==2.1.4
+lightgbm==4.7.0
+catboost==1.2.10
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.17.1
+joblib==1.6.0
+pyarrow>=23.0.1
+
+# Web / API
+fastapi>=0.166.0
+starlette>=1.3.1
+uvicorn>=0.56.0
+pydantic>=2.14
+python-multipart>=0.0.30
+python-dotenv>=1.2.4
+prometheus-client>=0.20.0  # feast 0.69 caps <0.25; API uses only Counter/Histogram/make_asgi_app
+requests>=2.34.2
+urllib3>=2.8.0
+certifi>=2026.10.18
+
+# MLflow fallback loader (client only; the tracking server is a separate image).
+# Kept on the same minor line as infra/docker/mlflow (server) for API compatibility.
+mlflow-skinny==3.18.1
+
+# Feast online lookups for /predict/by-customer-id. Must match the Feast version
+# used by the Airflow materialization image (infra/docker/airflow/requirements.txt).
+feast[redis]==0.69.0
+
+# Transitive packages with known CVEs, constrained to fixed versions
+pillow>=13.0.0
+cryptography>=50.0.0
+pyjwt>=2.14.0
+gitpython>=3.2.1
+anyio>=4.14.2
+protobuf>=6.33.5
+pyasn1>=0.6.5
+sqlparse>=0.6.0
+fsspec>=2026.6.0
+idna>=3.15
+pygments>=2.20.0
