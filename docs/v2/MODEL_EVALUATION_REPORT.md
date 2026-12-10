@@ -22,7 +22,7 @@
 | @ threshold 0.21: precision / recall / specificity / F1 / MCC | 0.565 / 0.999 / 0.013 / 0.721 / 0.076 | 0.564 / 0.999 / 0.011 / 0.721 / 0.064 | F1 0.721 |
 | @ 0.5: accuracy / F1 | 0.635 / 0.701 | 0.628 / 0.698 | — |
 
-The model is statistically indistinguishable from the theoretical optimum: test AUC 0.6668 vs 0.6674, Brier 0.2254 vs 0.2251. Its probabilities are within 1.3 percentage points of the true churn probability on average. Low accuracy and F1 here are a property of the noisy data-generating process, not a modelling failure.
+The model is statistically indistinguishable from the Bayes reference on the same rows: test AUC 0.6668 vs 0.6674; paired bootstrap difference −0.0007, 95% CI [−0.0015, +0.0002]; Brier 0.2254 vs 0.2251. The Bayes reference is a **finite-sample** quantity with its own CI ([0.659, 0.676]), not an absolute bound. The model exceeds it in 4.8% of bootstrap resamples, and the population-level value is ≈ 0.670. The measured ECE of 0.009 should be read against the ECE noise floor of the perfectly calibrated `p_true` on the same rows (0.0072, quantile-10 bins). ECE also varies from 0.0055 to 0.0134 with the binning scheme (`results/metric_verification.json`). Its probabilities are within 1.3 percentage points of the true churn probability on average. Low accuracy and F1 here are a property of the noisy data-generating process, not a modelling failure.
 
 ### Kaggle track — selected model: XGBoost (uncalibrated), operating threshold 0.47
 

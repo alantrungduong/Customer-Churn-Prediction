@@ -11,13 +11,13 @@
 | **Data** | (1) Public Kaggle *customer-churn-data* (SHA-256 verified, not redistributed). (2) A project simulator with a **known true churn probability**. The two are evaluated separately. |
 | **Key data finding** | The Kaggle training file is labelled by deterministic rules (e.g. Monthly contract, support calls > 5, age > 50 ⇒ 100% churn), and the testing file follows different rules. In-distribution AUC ≈ 1.0 is therefore an artefact; the testing file is used as an **external distribution-shift test**. |
 | **Protocol** | 60/15/10/15 train / validation / calibration / locked test with hash manifests. CV, HPO and feature selection on train only; selection, early stopping, calibration choice and threshold on validation; test opened once through `TestSetGuard`. ([protocol](docs/v2/EXPERIMENTAL_PROTOCOL.md)) |
-| **Tests** | 104 automated tests pass (churn_v2 45, serving 29, legacy model pipeline 30). |
+| **Tests** | 112 automated tests pass (churn_v2 53, serving 29, legacy model pipeline 30); CI on PR #16 green except the pre-existing dependency-vulnerability check (see release report). |
 
 ## Verified results
 
 | Result | Value | Source |
 |---|---|---|
-| Simulated track, locked test (Logistic Regression) | ROC-AUC **0.6668** [0.658, 0.675] vs Bayes-optimal 0.6674; Brier 0.2254 vs 0.2251; ECE 0.009; mean \|p̂ − p_true\| **0.013** | `docs/v2/results/simulated/final_results.json` |
+| Simulated track, locked test (Logistic Regression) | ROC-AUC **0.6668** [0.658, 0.675] vs finite-sample Bayes reference 0.6674 (paired difference −0.0007, not significant); Brier 0.2254 vs 0.2251; ECE 0.009; mean \|p̂ − p_true\| **0.013** | `docs/v2/results/simulated/final_results.json` |
 | Feature selection vs ground truth | L1-logistic selects exactly the 5 true signal features in every fold (Jaccard 1.00) at no AUC cost; MI selection is unstable (0.54) | `docs/v2/results/simulated/stage_features.csv` |
 | Statistical tests vs ground truth | Mann–Whitney / χ² with Holm correction: 10/10 correct signal/noise decisions | `docs/v2/STATISTICAL_ANALYSIS_REPORT.md` |
 | External shift (Kaggle model on the testing file) | AUC 1.000 internal → **0.658** external; ECE 0.0001 → **0.495**; mean predicted 0.969 vs observed 0.474 | `docs/v2/results/kaggle/final_results.json` |
@@ -48,16 +48,45 @@
 | Architecture, serving, tests | [SYSTEM_ARCHITECTURE_V2](docs/v2/SYSTEM_ARCHITECTURE_V2.md) · [SERVING_VALIDATION_AND_SECURITY_REPORT](docs/v2/SERVING_VALIDATION_AND_SECURITY_REPORT.md) · [TEST_AND_VALIDATION_REPORT](docs/v2/TEST_AND_VALIDATION_REPORT.md) |
 | Summary & limits | [FINAL_EXPERIMENTAL_REPORT](docs/v2/FINAL_EXPERIMENTAL_REPORT.md) · [KNOWN_LIMITATIONS](docs/v2/KNOWN_LIMITATIONS.md) · [CHANGELOG_V2](docs/v2/CHANGELOG_V2.md) |
 
-## Reproduce
+## Reproduce — three execution profiles
+
+Commands below were executed on Windows 11 with Git Bash and Python 3.11 (on Linux/macOS use `.venv/bin/python`). The "Tested" column states exactly how each was verified.
+
+### Profile A — Quick Start (≈ 20 s install from cache, ≈ 2 s run; no downloads, no Docker)
 
 ```bash
-uv venv .venv --python 3.11 && uv pip install --python .venv/Scripts/python.exe -e "churn_v2[dev,spark,tracking]"
-CHURN_V2_ALLOW_DOWNLOAD=1 python -m churn_v2.pipelines.prepare_data      # downloads + verifies the Kaggle files
-python -m churn_v2.pipelines.run_eda
-for t in simulated kaggle; do python -m churn_v2.pipelines.experiments --track $t --stage all; python -m churn_v2.pipelines.post_model --track $t --stage all; python -m churn_v2.governance.mlflow_adapter --track $t; done
-cd churn_v2 && python -m pytest tests
+uv venv .venv --python 3.11
+uv pip install --python .venv/Scripts/python.exe -r churn_v2/requirements-lock.txt
+uv pip install --python .venv/Scripts/python.exe --no-deps -e churn_v2
+.venv/Scripts/python.exe -m churn_v2.pipelines.quickstart          # simulated data -> bundle -> demo predictions
+cd churn_v2 && ../.venv/Scripts/python.exe -m pytest tests/unit -q   # 49 unit tests
 ```
-Full guide: [REPRODUCIBILITY_GUIDE](docs/v2/REPRODUCIBILITY_GUIDE.md).
+*Tested:* in a fresh clone and fresh venv created from `requirements-lock.txt` (2026-12-10). Install took 17 s with a warm uv cache, quickstart 1.4 s, 49 unit tests passed. Quickstart metrics are on a small controlled **simulated** dataset; they are not the campaign results.
+
+### Profile B — Data Science Reproduction (≈ 1.5–2.5 h on a 6-core laptop)
+
+```bash
+# Kaggle files: placed in the kagglehub cache via kagglehub.dataset_download("mohamed444ashraf/customer-churn-data"),
+# or point CHURN_V2_KAGGLE_DIR at a folder with the two CSVs. SHA-256 is enforced by the loader.
+python -m churn_v2.pipelines.prepare_data            # versioned datasets + split manifests
+python -m churn_v2.pipelines.run_eda                 # EDA + statistical tests
+for t in simulated kaggle; do
+  python -m churn_v2.pipelines.experiments --track $t --stage all     # baseline, features, imbalance, hpo, select, calibrate, threshold, final
+  python -m churn_v2.pipelines.post_model  --track $t --stage all     # explain, stability, stress, temporal, figures
+  python -m churn_v2.governance.mlflow_adapter     --track $t          # MLflow lineage (local file store)
+  python -m churn_v2.governance.deployment_review  --track $t          # Gates A-F eligibility review
+done
+python -m churn_v2.pipelines.metric_verification     # Bayes reference / ECE / bootstrap checks
+PYSPARK_PYTHON=$(which python) python churn_v2/spark/spark_pipeline.py   # needs Java 17
+cd churn_v2 && python -m pytest tests                # 53 tests incl. Spark parity
+```
+*Tested:* every command was run in this repository's environment on 2026-12-10, producing the files in `docs/v2/results/`. The experiment stages were run individually (`--stage baseline`, `features`, …), which is equivalent to `--stage all`. Note: `--stage final` opens the locked test; re-running it appends a second `final_evaluation` entry to the access log.
+
+### Profile C — Full MLOps stack (Docker) — **NOT TESTED for V2**
+
+The container stack (Kafka, Airflow, MinIO / Iceberg / Nessie / Trino, MLflow, Feast / Redis, FastAPI, Prometheus / Grafana / Loki) is started with the repository's existing scripts, `infra/docker/run.sh` (or `run.ps1`), and `serving_pipeline/docker-compose.yml`. **These were not executed during V2**, because the Docker daemon was not running on the development machine. See `docs/v2/FINAL_RELEASE_VALIDATION_REPORT.md` §D for the prerequisites and the smoke-test plan. The serving image and the simulator image **were built successfully in GitHub Actions** (build only, no push) on PR #16.
+
+Details: [REPRODUCIBILITY_GUIDE](docs/v2/REPRODUCIBILITY_GUIDE.md). Dataset licence: not verified, so the data is not redistributed. Exact dependency versions: `churn_v2/requirements-lock.txt`.
 
 ## Serving API (V2 response)
 

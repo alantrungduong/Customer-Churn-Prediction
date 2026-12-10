@@ -41,5 +41,5 @@ Latency here is in-process `predict_proba` on one row. Model size is the seriali
 
 ## 4. Reading these results
 
-- **Simulated:** every non-trivial model is within 0.016 AUC of the Bayes ceiling (about 0.67–0.68). The additive data-generating process favours Logistic Regression.
+- **Simulated:** every non-trivial model is within 0.016 AUC of the finite-sample Bayes reference (about 0.67–0.68 on validation). The additive data-generating process favours Logistic Regression.
 - **Kaggle:** tree ensembles reach AUC ≈ 1.0 because the labels are deterministic rules (TDL-003). This is *not* evidence of real-world predictive skill. LR is lower (0.960) because it cannot represent hard thresholds on raw features.

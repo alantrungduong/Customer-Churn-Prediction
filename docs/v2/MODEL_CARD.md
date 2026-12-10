@@ -51,6 +51,16 @@ No legal compliance is claimed.
 - Monitor **score PSI and feature CSI weekly** against the stored reference bins (`reference_bins.json`). Warning at 0.10, alert at 0.25 (heuristics).
 - When labels arrive, monitor AUC, ECE and observed vs predicted churn rate. Calibration is the first quantity to degrade (simulated stream: ECE 0.013 → 0.083 over 30 days, with AUC stable).
 
+## Deployment eligibility (policy v2, Gates A–F)
+
+| Scope | Simulated-track model | Kaggle-track model |
+|---|---|---|
+| In-distribution | PENDING_HUMAN_APPROVAL | PENDING_HUMAN_APPROVAL |
+| Shifted population with evidence | stream day 30: **BLOCKED** | Kaggle external file: **BLOCKED** |
+| Population without a sample | NOT_VERIFIED | NOT_VERIFIED |
+
+Neither bundle is currently a champion: the demo approvals were revoked (`MODEL_APPROVAL_POLICY.md` §4). The Bayes AUC quoted above is a finite-sample reference on the same rows (95% CI 0.659–0.676); the population-level value is ≈ 0.670.
+
 ## Retraining policy
 - **Triggers:** an alert from monitoring, or scheduled retraining.
 - **Process:** a challenger is retrained on a recent window. A rolling window kept ECE at 0.024 vs 0.063 for a frozen model in the simulation-based backtest. The challenger must pass the blocking gate (`MODEL_APPROVAL_POLICY.md`) and receive a named human approval before becoming champion.

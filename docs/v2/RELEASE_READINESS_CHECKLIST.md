@@ -4,15 +4,15 @@
 |---|---|---|---|
 | 1 | All CRITICAL / HIGH audit findings resolved | ✅ (0 CRITICAL; F-01 HIGH fixed) | `FINAL_INDEPENDENT_AUDIT.md` (remediation section) |
 | 2 | MEDIUM findings fixed or disclosed | ✅ | same |
-| 3 | Test suites pass locally | ✅ 104 passed, 0 failed, 0 skipped | `TEST_AND_VALIDATION_REPORT.md` |
+| 3 | Test suites pass locally | ✅ 112 passed, 0 failed, 0 skipped | `TEST_AND_VALIDATION_REPORT.md` |
 | 4 | No secrets / tokens / private keys added | ✅ (audit scan); legacy dev defaults remain and are disclosed (L12) | audit F-17 |
 | 5 | No datasets committed | ✅ `churn_v2/data/`, `churn_v2/artifacts/`, `churn_v2/mlruns/`, `*.joblib` git-ignored | `.gitignore` |
 | 6 | No absolute local paths in V2 files | ✅ (pre-existing `/home/mlops` paths in legacy `train.sh`, `eval.sh`, `preprocess.ipynb` are unchanged V1 content) | audit §8 |
 | 7 | Licence and attribution preserved | ✅ Apache-2.0 `LICENSE`; history intact (no rewrite, no force push) | `git log v1-baseline-audit..HEAD` |
 | 8 | Every published metric is traceable to a committed result file | ✅ | `docs/v2/results/` (CSVs now tracked) |
 | 9 | Over-claims removed (infra not executed, simulated volumes, in-process latency, not credit scoring, Kaggle AUC artefact, AI assistance) | ✅ | README V2 section, `KNOWN_LIMITATIONS.md`, CV files |
-| 10 | Docker images build | ⚠️ Not verified (Docker daemon unavailable) | L3 |
-| 11 | GitHub Actions pass | ⚠️ Not verified (no push yet); CI pins differ from local versions (audit F-14) | L6 |
+| 10 | Docker images build | ✅ in GitHub Actions on PR #16: serving-api, serving-ui and data-simulator built (no push); ⚠️ not run locally (Docker daemon unavailable); full stack not executed | PR #16 checks |
+| 11 | GitHub Actions pass | ✅ 11/12 checks pass (tests, lint, builds, Trivy image and filesystem scans); ❌ GitHub code-scanning "Trivy" check reports dependency CVEs that are **pre-existing on `main`** (identical alert counts), not introduced by this PR | PR #16; `FINAL_RELEASE_VALIDATION_REPORT.md` §E |
 | 12 | Image publishing requires manual dispatch or a `v*` tag | ✅ in YAML | `.github/workflows/docker-build.yml` |
 | 13 | Owner has reproduced and can explain each CV claim | ☐ Owner action | `CONTRIBUTION_AND_AI_ASSISTANCE_LOG.md` §3 |
 

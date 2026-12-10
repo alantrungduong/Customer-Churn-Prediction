@@ -33,9 +33,9 @@
 ## 2. Probability
 
 **Q4. What is the Bayes-optimal AUC and how did you get it?**
-- *Expected answer:* The AUC achieved by scoring with the true conditional probability P(y = 1 | x). No model using the same features can beat it in expectation.
+- *Expected answer:* The AUC achieved by scoring with the true conditional probability P(y = 1 | x). No model using the same features can beat it **in expectation** (population AUC ≈ 0.670, estimated on 1M simulated rows). On a finite test set, the AUC of `p_true` is itself an estimate with a CI (0.659–0.676 here), and a fitted model can exceed it by chance (4.8% of bootstrap resamples; `results/metric_verification.json`).
 - *In this project:* The simulator stores `p_true` (`churn_v2/data/sources.py::true_churn_probability`). Scoring the locked test set with `p_true` gives AUC 0.6674; the selected logistic regression gives 0.6668 (`docs/v2/results/simulated/final_results.json`, `bayes_reference`).
-- *Weakness to be ready for:* "So your model is useless at 0.667?" No: the outcome is Bernoulli noise around probabilities between 0.05 and 0.95, so 0.667 is the ceiling. On real data you don't know the ceiling, which is exactly why the simulator was used.
+- *Weakness to be ready for:* "So your model is useless at 0.667?" No: the outcome is Bernoulli noise around probabilities between 0.05 and 0.95, so ≈ 0.67 is the population ceiling in expectation; 0.6674 is its finite-sample estimate on this test set. On real data you don't know the ceiling, which is exactly why the simulator was used.
 
 **Q5. How is the simulated label generated?**
 - *Expected answer (project-specific):* `p_true = clip(0.18 + 0.30·calls/10 + 0.20·delay/30 + 0.15·(1 − usage/30) + contract_bonus + 0.10·(1 − min(tenure,36)/36), 0.05, 0.95)`, then `churned ~ Bernoulli(p_true)`.
@@ -455,7 +455,7 @@
 - *Weakness to be ready for:* "Then how do I know you understand it?" Offer to walk through any module and re-derive any number live — and only make that offer after completing the checklist.
 
 **Q-U6. The simulated AUC is 0.667. Isn't that a weak model?**
-- *Expected answer:* It equals the Bayes-optimal 0.6674 for that generator; the 95% CI (0.6582–0.6754) contains it. The meaningful result is "at the ceiling, and calibrated to the truth (MAE 0.0132)".
+- *Expected answer:* It is statistically indistinguishable from the finite-sample Bayes reference on the same rows (paired difference −0.0007, 95% CI [−0.0015, +0.0002]). The meaningful result is "at the reference, and calibrated to the truth (MAE 0.0132)". The measured ECE of 0.009 sits close to the ECE noise floor of the perfectly calibrated `p_true` (0.0072).
 - *Weakness to be ready for:* "What would you get on real data?" Unknown; no real data was used.
 
 **Q-U7. Docker, Kafka, Airflow and Trino are on your stack list. Did you run them?**
@@ -465,3 +465,13 @@
 **Q-U8. "5,000 events/day" and "1,000 records per request" — production numbers?**
 - *Expected answer:* No. 5,000/day is the configured volume of a simulated 30-day stream (150,000 rows); 1,000 is the configured `MAX_BATCH_SIZE`. Measured latency is in-process TestClient.
 - *Weakness to be ready for:* "What throughput can it handle?" Not measured with network or multiple workers; the in-process batch rate (≈ 11,057 records/s for the LR bundle) is an upper-bound-style indicator, not a capacity figure.
+
+## Addendum — release hardening
+
+**Q81. All six Kaggle candidates passed your gate, yet the chosen model failed externally. What did you change?**
+- *Expected answer:* I separated *selection eligibility* (which candidate is best on validation: Gates B and C) from *deployment eligibility*, which is scope-specific and requires Gates A–F: data quality, discrimination, calibration, stability/robustness against a sample of the target population, deployment reliability and named human approval. A scope without a target sample is NOT_VERIFIED, and a scope with evidence of shift is BLOCKED.
+- *In this project:* `churn_v2/src/churn_v2/governance/policy.py`, `deployment_review.py`. Kaggle external scope: BLOCKED by Gate D (score PSI 1.21, AUC 0.658, ECE 0.495). In-distribution scopes: PENDING_HUMAN_APPROVAL. The demo champions were revoked because their "approval" was a placeholder (`docs/v2/results/*/deployment_review.json`, `tests/unit/test_deployment_policy.py`).
+- *Weakness to be ready for:* "Didn't you just use the external data to design the gate?" The external result motivated the *policy structure*; the thresholds are generic policy constants. No model, feature, calibration or threshold was re-tuned on external or test data, and external eligibility stays BLOCKED until new independent data exists.
+
+**Q82. Is ECE = 0.009 good?**
+- *Expected answer:* It must be compared with the estimator's noise floor. On the same 15,001 rows, the perfectly calibrated `p_true` has ECE 0.0072 (quantile-10 bins). ECE also moves between 0.0055 and 0.0134 with the binning scheme. So the model's miscalibration is small and mostly estimator noise; the exact value should not be over-interpreted (`results/metric_verification.json`).

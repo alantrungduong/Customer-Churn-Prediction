@@ -39,3 +39,15 @@ Git can show who committed code, but it cannot show who understands and can defe
 | SQL / PySpark parity | ☐ | ☐ | | |
 
 Until this table is filled in, the CV documents describe V2 work as **project-level work built with AI assistance**, not as solo authorship.
+
+## 4. Five categories that must not be conflated (release-hardening update)
+
+| Category | What belongs here | Evidence | Status |
+|---|---|---|---|
+| Original team project (V1) | Upstream skeleton (ThuanNaN); streaming, lakehouse, DAGs, CI and report (team member bappine); 2 small commits by HiTranh2504 | git history up to `fa4de5b` | Factual (from git) |
+| V2 AI-assisted development under the owner's direction | All of `churn_v2/`, `docs/v2/`, legacy fixes, governance policy v2, CI hardening | commits on `feature/advanced-data-science-v2` with the `Co-Authored-By: Claude` trailer | Factual (from git) |
+| Project-level achievements | Results in `docs/v2/results/` (e.g. synthetic AUC 0.667, external-shift detection with PSI 1.21) | result files + tests | Verified as project results |
+| Verified individual contributions | Only what git attributes to the owner's account (2 V1 commits). Directing the V2 work is documented by this conversation-driven process, not by authorship | git log | **Not extended by this project** |
+| Knowledge and skills personally demonstrated | To be shown by the owner, e.g. explaining methods in interviews or reproducing results from `REPRODUCIBILITY_GUIDE.md` | owner's own records | **Not self-certified here** |
+
+Reproducing and explaining a module demonstrates understanding. It does **not** prove that the owner wrote that module. The CV files therefore use "Directed / Defined / Led" and print the AI-assistance line.

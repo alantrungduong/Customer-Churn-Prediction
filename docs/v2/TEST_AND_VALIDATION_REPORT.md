@@ -6,10 +6,10 @@
 
 | Suite | Command | Passed | Failed | Skipped | Time |
 |---|---|---|---|---|---|
-| churn_v2 unit + integration | `cd churn_v2 && pytest tests` | **45** (41 unit + 4 integration) | 0 | 0 | 39.6 s |
+| churn_v2 unit + integration | `cd churn_v2 && pytest tests` | **53** (49 unit + 4 integration) | 0 | 0 | 53.0 s |
 | serving_pipeline | `pytest serving_pipeline/tests` | **29** | 0 | 0 | 1.8 s |
 | model_pipeline unit + integration | `cd model_pipeline && PYTHONPATH=. pytest src/tests` | **30** | 0 | 0 | 13.1 s |
-| **Total** | | **104** | **0** | **0** | |
+| **Total** | | **112** | **0** | **0** | |
 
 Before V2, the model_pipeline integration suite stopped at collection with 2 errors (it imported a non-existent `XGBoostTrainer`), and the GitHub integration workflow failed. V1 had 6 unit tests in total, covering only the MLflow tracker wrapper.
 

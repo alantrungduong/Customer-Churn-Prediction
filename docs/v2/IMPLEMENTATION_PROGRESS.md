@@ -8,7 +8,7 @@
 | 3 Experimental design | `20050f6` | leakage tests | 60/15/10/15 protocol; guard | — |
 | 4–5 Features & selection | `a0bba1b`, `49ecece` | selection tests | L1 recovers the true signal set | — |
 | 6 Imbalance & threshold | `49ecece` | threshold tests | no resampling benefit; cost threshold 0.21 / 0.47 | — |
-| 7 Modelling & HPO | `49ecece` | e2e test | simulated LR at the Bayes ceiling | — |
+| 7 Modelling & HPO | `49ecece` | e2e test | simulated LR statistically indistinguishable from the finite-sample Bayes reference | — |
 | 8–9 Evaluation & calibration | `49ecece` | metric / calibration tests | external ECE 0.495 | — |
 | 10–11 XAI & fairness | `49ecece` | — | SHAP recovers the generating formula | — |
 | 12–13 Stability, drift, stress, temporal | `49ecece`, `76499c0` | PSI tests | PSI 1.21 on external; stream alert on day 6 | — |
