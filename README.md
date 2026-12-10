@@ -47,10 +47,17 @@
 | Governance | [MODEL_CARD](docs/v2/MODEL_CARD.md) · [MODEL_VALIDATION_REPORT](docs/v2/MODEL_VALIDATION_REPORT.md) · [MODEL_APPROVAL_POLICY](docs/v2/MODEL_APPROVAL_POLICY.md) · [MODEL_RISK_REGISTER](docs/v2/MODEL_RISK_REGISTER.md) · [MODEL_LIMITATIONS](docs/v2/MODEL_LIMITATIONS.md) |
 | Architecture, serving, tests | [SYSTEM_ARCHITECTURE_V2](docs/v2/SYSTEM_ARCHITECTURE_V2.md) · [SERVING_VALIDATION_AND_SECURITY_REPORT](docs/v2/SERVING_VALIDATION_AND_SECURITY_REPORT.md) · [TEST_AND_VALIDATION_REPORT](docs/v2/TEST_AND_VALIDATION_REPORT.md) |
 | Summary & limits | [FINAL_EXPERIMENTAL_REPORT](docs/v2/FINAL_EXPERIMENTAL_REPORT.md) · [KNOWN_LIMITATIONS](docs/v2/KNOWN_LIMITATIONS.md) · [CHANGELOG_V2](docs/v2/CHANGELOG_V2.md) |
+| Release & security | [FINAL_PROJECT_CLOSURE_REPORT](docs/v2/FINAL_PROJECT_CLOSURE_REPORT.md) · [FINAL_RELEASE_VALIDATION_REPORT](docs/v2/FINAL_RELEASE_VALIDATION_REPORT.md) · dependency remediation in PR #17 (`DEPENDENCY_SECURITY_REMEDIATION_REPORT.md` on branch `security/dependency-remediation`) |
 
 ## Reproduce — three execution profiles
 
 Commands below were executed on Windows 11 with Git Bash and Python 3.11 (on Linux/macOS use `.venv/bin/python`). The "Tested" column states exactly how each was verified.
+
+| Profile | Prerequisites | Resources (measured unless marked) | Expected output |
+|---|---|---|---|
+| A — Quick Start | Python 3.11, `uv` | venv ≈ 1.8 GB disk; < 1 GB RAM; ≈ 2 s run | `quickstart_summary.json` (simulated AUC ≈ 0.65, ECE, demo predictions) and `quickstart_bundle.joblib` in the temp dir |
+| B — Data Science | A + the Kaggle files (user download) + Java 17 for Spark | data 29 MB, artifacts 35 MB, venv 1.8 GB; ≈ 1.5–2.5 h on a 6-core / 23 GB laptop | regenerates `docs/v2/results/**` (e.g. simulated `final_results.json` test AUC 0.6668, Kaggle external AUC 0.658) |
+| C — Full stack | Docker Desktop (WSL2), Compose v2.17+ | **estimate, not measured:** ≥ 12–16 GB free RAM, ≥ 20 GB free disk for images and volumes | running services (see `docs/v2/FINAL_PROJECT_CLOSURE_REPORT.md` §D) |
 
 ### Profile A — Quick Start (≈ 20 s install from cache, ≈ 2 s run; no downloads, no Docker)
 
@@ -116,9 +123,9 @@ Original MLOps system: upstream `aio2025-mlops-project01` (ThuanNaN) and the CNM
 [![Feast](https://img.shields.io/badge/Feast-0.58-red.svg)](https://feast.dev/)
 [![Kafka](https://img.shields.io/badge/Kafka-KRaft-231F20.svg)](https://kafka.apache.org/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED.svg)](https://www.docker.com/)
-[![CI](https://github.com/ngohongthong1832004/CNM_CHURN_RETURN/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
-[![Docker Build](https://github.com/ngohongthong1832004/CNM_CHURN_RETURN/actions/workflows/docker-build.yml/badge.svg)](.github/workflows/docker-build.yml)
-[![Security](https://github.com/ngohongthong1832004/CNM_CHURN_RETURN/actions/workflows/security-scan.yml/badge.svg)](.github/workflows/security-scan.yml)
+[![CI](https://github.com/alantrungduong/customer-churn-prediction/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![Docker Build](https://github.com/alantrungduong/customer-churn-prediction/actions/workflows/docker-build.yml/badge.svg)](.github/workflows/docker-build.yml)
+[![Security](https://github.com/alantrungduong/customer-churn-prediction/actions/workflows/security-scan.yml/badge.svg)](.github/workflows/security-scan.yml)
 
 He thong MLOps end-to-end du doan customer churn, bao gom toan bo vong doi: sinh du lieu, lakehouse, feature store, huan luyen lai mo hinh va serving.
 
