@@ -6,7 +6,7 @@ WORKDIR /app
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade "pip>=26.1.2" \
+RUN pip install --no-cache-dir --upgrade "pip>=26.1.2" "setuptools>=84.1.0" "wheel>=0.46.2" \
  && pip install --no-cache-dir -r requirements.txt
 
 COPY simulate.py .

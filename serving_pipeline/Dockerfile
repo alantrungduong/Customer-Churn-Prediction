@@ -17,7 +17,7 @@ WORKDIR /app
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade "pip>=26.1.2" \
+RUN pip install --no-cache-dir --upgrade "pip>=26.1.2" "setuptools>=84.1.0" "wheel>=0.46.2" \
  && pip install --no-cache-dir -r requirements.txt
 
 # churn_v2 pins (scikit-learn<1.7, numpy<2.3, xgboost==2.1.4) must match the
