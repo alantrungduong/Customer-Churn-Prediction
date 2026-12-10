@@ -212,3 +212,12 @@ temp/
 actions-runner/
 *.db
 trash/
+# ---- churn_v2 (V2) ----
+# Datasets are never committed (license/redistribution not verified); only
+# manifests/checksums are. Large model/prediction artifacts stay local.
+churn_v2/data/
+churn_v2/artifacts/
+churn_v2/mlruns/
+*.joblib
+# Small, reviewed result tables are committed
+!docs/v2/results/*.csv
