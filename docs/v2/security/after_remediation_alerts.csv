@@ -1,0 +1,46 @@
+number,cve,severity,rule_type,category,path,package,installed,fixed,location_class,fix_available
+1428,CVE-2026-45426,low,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+1427,CVE-2026-40963,low,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+1426,CVE-2026-32690,low,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.0,repo-manifest (fs scan),True
+1425,CVE-2026-68971,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+1424,CVE-2026-68970,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+1423,CVE-2026-68969,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+1422,CVE-2026-68076,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+1421,CVE-2026-59244,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+1420,CVE-2026-59242,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+1419,CVE-2026-54183,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+1418,CVE-2026-49487,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.0,repo-manifest (fs scan),True
+1417,CVE-2026-49296,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.0,repo-manifest (fs scan),True
+1416,CVE-2026-49267,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+1415,CVE-2026-48892,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.0,repo-manifest (fs scan),True
+1414,CVE-2026-48891,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.0,repo-manifest (fs scan),True
+1413,CVE-2026-48828,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.0,repo-manifest (fs scan),True
+1412,CVE-2026-48726,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+1411,CVE-2026-46764,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+1410,CVE-2026-45192,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+1409,CVE-2026-42360,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+1408,CVE-2026-42358,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+1407,CVE-2026-41017,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+1406,CVE-2026-40861,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+1405,CVE-2026-40690,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.1rc1,repo-manifest (fs scan),True
+1404,CVE-2026-38743,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.1rc1,repo-manifest (fs scan),True
+1403,CVE-2026-34538,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.0,repo-manifest (fs scan),True
+1402,CVE-2026-31987,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.0,repo-manifest (fs scan),True
+1401,CVE-2026-28563,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.8,repo-manifest (fs scan),True
+1400,CVE-2026-25219,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.8,repo-manifest (fs scan),True
+1399,CVE-2026-24098,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.7,repo-manifest (fs scan),True
+1398,CVE-2026-22922,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.7,repo-manifest (fs scan),True
+1397,CVE-2025-66236,medium,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.0,repo-manifest (fs scan),True
+1396,CVE-2026-68968,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.1,repo-manifest (fs scan),True
+1395,CVE-2026-40961,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+1394,CVE-2026-30911,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.8,repo-manifest (fs scan),True
+1393,CVE-2026-28779,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.8,repo-manifest (fs scan),True
+1392,CVE-2026-26929,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.8,repo-manifest (fs scan),True
+1391,CVE-2025-68675,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,"3.1.6, 2.11.1",repo-manifest (fs scan),True
+1390,CVE-2025-68438,high,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.1.6,repo-manifest (fs scan),True
+1389,CVE-2026-42252,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.2,repo-manifest (fs scan),True
+1388,CVE-2026-33264,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.3.0,repo-manifest (fs scan),True
+1387,CVE-2025-57735,critical,LanguageSpecificPackageVulnerability,trivy-fs,infra/k8s/airflow/requirements.txt,apache-airflow,3.1.5,3.2.0,repo-manifest (fs scan),True
+486,GHSA-xmj3-9gf7-h52w,low,LanguageSpecificPackageVulnerability,trivy-image-serving-api,Python,setuptools,70.3.0,84.1.0,image: OS package / other,True
+485,CVE-2026-59890,medium,LanguageSpecificPackageVulnerability,trivy-image-serving-api,Python,setuptools,70.3.0,83.0.0,image: OS package / other,True
+484,CVE-2025-47273,high,LanguageSpecificPackageVulnerability,trivy-image-serving-api,Python,setuptools,70.3.0,78.1.1,image: OS package / other,True
