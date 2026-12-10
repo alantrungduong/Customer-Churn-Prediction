@@ -8,7 +8,7 @@
 
 | Suite | Command | Result |
 |---|---|---|
-| churn_v2 | `cd churn_v2 && pytest tests` | 41 unit + 4 integration tests pass |
+| churn_v2 | `cd churn_v2 && pytest tests` | 49 unit + 4 integration tests pass |
 | serving API | `pytest serving_pipeline/tests` | 29 tests pass |
 | legacy model pipeline | `cd model_pipeline && PYTHONPATH=. pytest src/tests` | 30 tests pass |
 

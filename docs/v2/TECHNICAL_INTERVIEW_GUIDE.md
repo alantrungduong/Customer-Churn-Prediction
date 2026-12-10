@@ -368,7 +368,7 @@
 
 **Q62. What does your CI do?**
 - *Expected answer:* Run tests on every push / PR; restrict publishing.
-- *In this project:* `.github/workflows/ci.yml` runs churn_v2 and serving tests and model-pipeline tests; Docker push only on manual dispatch or `v*` tags (B20). Locally: churn_v2 41 unit + 4 integration, serving 29, model pipeline 30 tests pass.
+- *In this project:* `.github/workflows/ci.yml` runs churn_v2 and serving tests and model-pipeline tests; Docker push only on manual dispatch or `v*` tags (B20). Locally: churn_v2 49 unit + 4 integration, serving 29, model pipeline 30 tests pass.
 - *Weakness to be ready for:* "Did CI pass on GitHub?" The workflows were reviewed and parsed but not run on GitHub.
 
 ## 25. Governance

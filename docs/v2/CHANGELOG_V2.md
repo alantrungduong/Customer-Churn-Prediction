@@ -12,7 +12,7 @@
   - blocking promotion gate, approval states, audit trail, rollback, MLflow lineage adapter
   - EDA / statistics module and executed notebooks; DuckDB SQL analytics (Trino-compatible); PySpark Bronze→Gold pipeline with parity checks
   - experiment campaign (`experiments.py`, `post_model.py`)
-  - 41 unit + 4 integration tests
+  - 49 unit + 4 integration tests
 - `docs/v2/`: protocol, dataset card, data dictionary, reports for every phase, model card, risk register, approval policy, limitations, CV evidence, interview guide, audit.
 - `serving_pipeline/`: `service_config.py`, `benchmark_serving.py`, `tests/` (29 tests).
 - `model_pipeline/src/tests/unit/test_register_model.py`, `test_retraining_dag.py`.
@@ -30,3 +30,10 @@
 
 ## Not changed
 - Git history, upstream licence (Apache-2.0), infrastructure manifests (except the serving build context), V1 report.
+
+## Release hardening (2026-12-10)
+- Governance policy v2 (Gates A–F), scope-specific deployment eligibility, champion revocation with preserved history, and 8 regression tests.
+- Metric re-verification: Bayes reference reframed as a finite-sample reference; ECE noise floor; MAE CI; bootstrap stability.
+- Profile A quick start tested in a clean environment; README execution profiles A / B / C.
+- Image publishing via `workflow_dispatch` requires `publish=true`.
+- PR #16 opened on the owner's repository after a tree-preserving merge with its unrelated `main` history.
