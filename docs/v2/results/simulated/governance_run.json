@@ -1,5 +1,5 @@
 {
-  "tracking_uri": "file:///D:/IUH/Y4_HK2_2025_2026/CNM/final/CNM_CHURN_RETURN/churn_v2/mlruns",
+  "tracking_uri": "local file store: churn_v2/mlruns",
   "policy": {
     "min_roc_auc": 0.6,
     "max_ece": 0.05,

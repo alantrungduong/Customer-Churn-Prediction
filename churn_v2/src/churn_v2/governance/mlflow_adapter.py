@@ -97,7 +97,8 @@ def main(track: str):
             reg.promote(other)
             demo["rolled_back_to"] = reg.rollback()
         demo["final_champion"] = reg.champion()["version"]
-    save_json({"tracking_uri": uri, "policy": policy.__dict__, "decisions": decisions, "approval_demo": demo, "audit_events": [e["event"] for e in reg.audit.entries()]}, out_dir(track) / "governance_run.json")
+    uri_public = uri if os.environ.get("MLFLOW_TRACKING_URI") else "local file store: churn_v2/mlruns"  # no absolute local paths in results
+    save_json({"tracking_uri": uri_public, "policy": policy.__dict__, "decisions": decisions, "approval_demo": demo, "audit_events": [e["event"] for e in reg.audit.entries()]}, out_dir(track) / "governance_run.json")
 
 
 if __name__ == "__main__":
