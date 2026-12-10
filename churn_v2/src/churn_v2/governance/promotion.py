@@ -153,6 +153,18 @@ class LocalModelRegistry:
         self.audit.record("rolled_back", to=last["previous"], from_=last["champion"])
         return last["previous"]
 
+    def revoke_champion(self, reason: str, new_state: str = "approval_revoked") -> str | None:
+        """Remove the champion alias without deleting any history (e.g. when a
+        stricter policy finds the approval or evidence insufficient)."""
+        v = self.state["aliases"].pop("champion", None)
+        if v is None:
+            return None
+        self.state["versions"][v]["state"] = new_state
+        self.state["history"].append({"champion": None, "previous": v, "ts": time.time(), "revoked": True})
+        self._save()
+        self.audit.record("champion_revoked", version=v, reason=reason, new_state=new_state)
+        return v
+
     def champion(self) -> dict | None:
         v = self.state["aliases"].get("champion")
         return {"version": v, **self.state["versions"][v]} if v else None
