@@ -58,7 +58,7 @@ Verbs such as "Designed", "Built", "Validated" or "Implemented" may be used on a
 | "API latency 23 ms in production" | In-process TestClient, single process, no network | "23.4 ms p50 in-process (TestClient) benchmark" |
 | "Deployed with Docker/Kubernetes/Airflow/Kafka/Trino" | Not executed in V2 (Docker daemon unavailable) | "Configuration updated; container stack not executed" |
 | "Ran Trino SQL" | SQL ran on DuckDB | "Trino-compatible SQL executed on DuckDB" |
-| "Built a feature store" | Feast repo is team V1 code; not executed in V2 | Omit, or "worked with an existing Feast definition (not executed)" |
+| "Built a feature store" | Feast repo is team V1 code; V2 only reviewed it statically (`FEATURE_STORE_VALIDATION_REPORT.md`) | Omit, or "statically reviewed an existing Feast definition (not executed)" |
 | "Big-data Spark pipeline / Spark sped up processing" | Local mode; Spark was 20–40× slower than pandas at 0.5M rows | "PySpark (local mode) implementation verified equal to pandas" |
 | "MLflow model registry in production" | Local file store only | "MLflow tracking and registry exercised with a local file store" |
 | "Fairness compliant" / "bias-free" | Descriptive diagnostics only (`MODEL_LIMITATIONS.md` item 5) | "Reported segment metrics with CIs" |

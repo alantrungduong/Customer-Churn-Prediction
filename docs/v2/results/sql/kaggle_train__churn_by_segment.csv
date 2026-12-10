@@ -1,0 +1,10 @@
+contract_length,subscription_type,n,churners,churn_rate,ci_low,ci_high,share_of_all_churners
+Monthly,Standard,17518,17518.0,1.0,1.0,1.0,0.1168
+Monthly,Premium,17584,17584.0,1.0,1.0,1.0,0.1172
+Monthly,Basic,17360,17360.0,1.0,1.0,1.0,0.1157
+Quarterly,Basic,33979,16227.0,0.4776,0.4722,0.4829,0.1082
+Annual,Basic,34297,16248.0,0.4737,0.4685,0.479,0.1083
+Quarterly,Standard,35957,16358.0,0.4549,0.4498,0.4601,0.1091
+Annual,Standard,36140,16402.0,0.4538,0.4487,0.459,0.1093
+Annual,Premium,36032,16314.0,0.4528,0.4476,0.4579,0.1088
+Quarterly,Premium,35632,15988.0,0.4487,0.4435,0.4539,0.1066

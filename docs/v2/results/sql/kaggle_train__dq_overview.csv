@@ -1,0 +1,2 @@
+n_rows,n_distinct_ids,duplicate_ids,rows_with_key_nulls,age_out_of_domain,negative_spend,invalid_contract,invalid_target
+264499,264499,0,0.0,0.0,0.0,0.0,0.0
