@@ -37,24 +37,7 @@ def predict_single(age, gender, tenure, usage_freq, support_calls,
         response.raise_for_status()
         result = response.json()
         
-        # Safely get churn value
-        churn = result.get('churn', 0)
-        
-        # Format output with clear indication
-        if churn == 1:
-            output = """
-## Prediction: **CHURN**
-
-This customer is predicted to churn.
-            """
-        else:
-            output = """
-## Prediction: **ACTIVE**
-
-This customer is predicted to stay active.
-            """
-        
-        return output.strip()
+        return _format_prediction(result)
         
     except requests.exceptions.RequestException as e:
         error_detail = str(e)
@@ -68,6 +51,20 @@ This customer is predicted to stay active.
         return f"**Error:** Missing field in API response: {str(e)}"
     except Exception as e:
         return f"**Error:** {str(e)}"
+
+
+def _format_prediction(result: dict, customer_id: str | None = None) -> str:
+    """Render the structured API response (probability_churn, predicted_class, ...)."""
+    label = "CHURN" if result["predicted_class"] == 1 else "ACTIVE"
+    lines = [f"## Prediction: **{label}**", ""]
+    if customer_id:
+        lines.append(f"**Customer ID:** {customer_id}")
+    lines += [
+        f"**P(churn):** {result['probability_churn']:.1%} (decision threshold {result['threshold']:.2f})",
+        f"**Confidence in predicted class:** {result['confidence']:.1%}",
+        f"**Model:** {result['model_source']} / {result['model_version']}",
+    ]
+    return "\n".join(lines)
 
 
 def predict_batch(file) -> Tuple[pd.DataFrame, str]:
@@ -107,24 +104,31 @@ def predict_batch(file) -> Tuple[pd.DataFrame, str]:
         response.raise_for_status()
         results = response.json()
         
-        # Add predictions to dataframe with readable format
-        # Safely get churn value from each result
-        df['Prediction'] = [r.get('churn', 0) for r in results]
-        df['Status'] = df['Prediction'].map({1: 'CHURN', 0: 'ACTIVE'})
-        
-        # Calculate statistics
-        total = len(df)
-        churned = sum(df['Prediction'])
-        active = total - churned
-        churn_rate = churned / total * 100 if total > 0 else 0
-        
+        # Record-level results: failed records keep an error message and get
+        # no prediction (never a substituted "ACTIVE").
+        records_out = results["results"]
+        df['Probability_Churn'] = [r.get('probability_churn') for r in records_out]
+        df['Prediction'] = [r.get('predicted_class') for r in records_out]
+        df['Status'] = [
+            ('CHURN' if r['predicted_class'] == 1 else 'ACTIVE') if r['status'] == 'ok' else 'ERROR'
+            for r in records_out
+        ]
+        df['Error'] = [r.get('error') or '' for r in records_out]
+
+        summary_api = results["summary"]
+        total = summary_api["total"]
+        scored = summary_api["succeeded"]
+        churned = int(sum(1 for r in records_out if r['status'] == 'ok' and r['predicted_class'] == 1))
+        churn_rate = churned / scored * 100 if scored > 0 else 0
+
         summary = f"""
 ## Batch Prediction Complete!
 
 ### Summary Statistics
-- **Total Customers:** {total}
-- **Predicted Churn:** {churned} ({churn_rate:.1f}%)
-- **Predicted Active:** {active} ({100-churn_rate:.1f}%)
+- **Total Records:** {total}
+- **Scored:** {scored} | **Failed:** {summary_api["failed"]}
+- **Predicted Churn:** {churned} ({churn_rate:.1f}% of scored)
+- **Predicted Active:** {scored - churned}
         """
         
         return df, summary.strip()
@@ -155,16 +159,8 @@ def search_customer_data(customer_id: str) -> str:
         response.raise_for_status()
         result = response.json()
 
-        churn = result.get("churn", 0)
-        prediction_text = "CHURN" if churn == 1 else "ACTIVE"
-        logger.info(f"Prediction for customer {customer_id}: {prediction_text}")
-
-        return f"""
-**Prediction Complete**
-
-**Customer ID:** {customer_id}
-**Prediction:** {prediction_text}
-        """.strip()
+        logger.info(f"Prediction for customer {customer_id}: class={result['predicted_class']}")
+        return _format_prediction(result, customer_id)
 
     except requests.exceptions.HTTPError as e:
         status = e.response.status_code if e.response is not None else "?"

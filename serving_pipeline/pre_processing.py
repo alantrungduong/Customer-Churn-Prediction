@@ -1,211 +1,227 @@
+"""Input normalisation, validation and production logging for the serving API.
+
+Single source of truth
+----------------------
+* Feature names, numeric domains and category domains come from
+  ``churn_v2.config`` so the API, the training pipeline and the drift monitor
+  share one schema.
+* Category casing is normalised ONLY in :func:`normalise_category`. Both the
+  request schema (``api/schemas.py``) and the Feast path call it, so values
+  such as ``'male'`` become ``'Male'`` before they reach any encoder, and an
+  unknown value raises ``ValueError`` (surfaced as HTTP 422), never a crash.
+* Out-of-domain numbers are rejected, never clipped.
+"""
+from __future__ import annotations
+
+import csv
+import logging
+import os
+import threading
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, Iterable, Optional
+
 import pandas as pd
-import numpy as np
-from typing import Dict, Any
 
-# Mapping dictionaries
-GENDER_MAPPING = {'Male': 1, 'Female': 0}
-SUBSCRIPTION_MAPPING = {'Basic': 0, 'Standard': 1, 'Premium': 2}
-CONTRACT_MAPPING = {'Monthly': 0, 'Quarterly': 1, 'Annual': 2}
+from churn_v2 import config as churn_config
 
-# Feature groups with NEW column names
-NUMERICAL_FEATURES = [
-    'age', 'tenure_months', 'usage_frequency', 'support_calls',
-    'payment_delay_days', 'total_spend', 'last_interaction_days'
+logger = logging.getLogger(__name__)
+
+NUMERIC_FEATURES = list(churn_config.NUMERIC_FEATURES)
+CATEGORICAL_FEATURES = list(churn_config.CATEGORICAL_FEATURES)
+CANONICAL_FEATURES = list(churn_config.RAW_FEATURES)
+NUMERIC_DOMAINS = dict(churn_config.NUMERIC_DOMAINS)
+CATEGORY_DOMAINS = {k: list(v) for k, v in churn_config.CATEGORY_DOMAINS.items()}
+
+# Public request field name -> canonical feature name.
+SCHEMA_TO_CANONICAL = {
+    "Age": "age",
+    "Tenure": "tenure_months",
+    "Usage_Frequency": "usage_frequency",
+    "Support_Calls": "support_calls",
+    "Payment_Delay": "payment_delay_days",
+    "Total_Spend": "total_spend",
+    "Last_Interaction": "last_interaction_days",
+    "Gender": "gender",
+    "Subscription_Type": "subscription_type",
+    "Contract_Length": "contract_length",
+}
+
+# Column order of the production log (header written once).
+PRODUCTION_LOG_COLUMNS = [
+    "timestamp",
+    "customer_id",
+    "endpoint",
+    *CANONICAL_FEATURES,
+    "probability_churn",
+    "predicted_class",
+    "threshold",
+    "model_source",
+    "model_version",
 ]
 
-CATEGORICAL_FEATURES = ['gender', 'subscription_type', 'contract_length']
 
-# Engineered features (matching model requirements)
-ENGINEERED_FEATURES = [
-    'spend_per_usage', 
-    'support_calls_per_tenure',
-    'avg_monthly_spend'
-]
+# --------------------------------------------------------------------------- categories
+def normalise_category(feature: str, value: Any) -> str:
+    """Return the canonical spelling of a categorical value.
+
+    Matching is case- and whitespace-insensitive. Raises ``ValueError`` with
+    the allowed values when the value is not in the domain.
+    """
+    allowed = CATEGORY_DOMAINS[feature]
+    if not isinstance(value, str):
+        raise ValueError(f"{feature} must be a string, one of {allowed}")
+    key = value.strip().lower()
+    for canonical in allowed:
+        if canonical.lower() == key:
+            return canonical
+    raise ValueError(f"{feature}={value!r} is not a known category; allowed values: {allowed}")
+
+
+def check_numeric(feature: str, value: Any) -> float:
+    """Return ``value`` as float if inside the documented domain, else raise."""
+    if value is None or isinstance(value, bool):
+        raise ValueError(f"{feature} is required and must be a number")
+    try:
+        num = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{feature} must be a number, got {value!r}") from exc
+    if num != num:  # NaN
+        raise ValueError(f"{feature} must not be NaN")
+    lo, hi = NUMERIC_DOMAINS[feature]
+    if not (lo <= num <= hi):
+        raise ValueError(f"{feature}={num} is outside the allowed range [{lo}, {hi}]")
+    return num
 
 
 def map_schema_to_preprocessing(data: Dict[str, Any]) -> Dict[str, Any]:
+    """Map public field names (``Age``, ``Tenure`` ...) to canonical names.
+
+    Keys that are already canonical are passed through. Unknown keys are dropped.
     """
-    Map schema field names to preprocessing field names
-    
-    Args:
-        data: Dictionary with schema field names (Age, Tenure, etc.)
-        
-    Returns:
-        Dictionary with preprocessing field names (age, tenure_months, etc.)
-    """
-    mapping = {
-        'Age': 'age',
-        'Tenure': 'tenure_months',
-        'Usage_Frequency': 'usage_frequency',
-        'Support_Calls': 'support_calls',
-        'Payment_Delay': 'payment_delay_days',
-        'Total_Spend': 'total_spend',
-        'Last_Interaction': 'last_interaction_days',
-        'Gender': 'gender',
-        'Subscription_Type': 'subscription_type',
-        'Contract_Length': 'contract_length'
-    }
-    
-    # Convert to lowercase keys for case-insensitive matching
-    data_lower = {k.lower(): v for k, v in data.items()}
-    mapped_data = {}
-    
-    for schema_key, preprocess_key in mapping.items():
-        # Try exact match first, then case-insensitive
+    lower = {str(k).lower(): v for k, v in data.items()}
+    mapped: Dict[str, Any] = {}
+    for schema_key, canonical in SCHEMA_TO_CANONICAL.items():
         if schema_key in data:
-            mapped_data[preprocess_key] = data[schema_key]
-        elif schema_key.lower() in data_lower:
-            mapped_data[preprocess_key] = data_lower[schema_key.lower()]
-        elif preprocess_key in data:
-            # Already in correct format
-            mapped_data[preprocess_key] = data[preprocess_key]
-    
-    return mapped_data
-def validate_input(data: Dict[str, Any]) -> tuple[bool, str]:
+            mapped[canonical] = data[schema_key]
+        elif schema_key.lower() in lower:
+            mapped[canonical] = lower[schema_key.lower()]
+        elif canonical in data:
+            mapped[canonical] = data[canonical]
+    return mapped
+
+
+def validate_and_normalise(mapped: Dict[str, Any]) -> Dict[str, Any]:
+    """Validate a canonical-name record and return a normalised copy.
+
+    Raises ``ValueError`` listing every problem found.
     """
-    Validate input data (supports both schema and preprocessing formats)
-    
-    Args:
-        data: Dictionary with customer features (schema or preprocessing format)
-        
-    Returns:
-        (is_valid, error_message)
-    """
-    # Map schema to preprocessing format for validation
-    if any(key[0].isupper() for key in data.keys()):  # Schema format detected
-        data = map_schema_to_preprocessing(data)
-    
-    # Required fields (using preprocessing column names)
-    required_fields = [
-        'age', 'gender', 'tenure_months', 'usage_frequency',
-        'support_calls', 'payment_delay_days', 'subscription_type',
-        'contract_length', 'total_spend', 'last_interaction_days'
-    ]
-    
-    # Check missing fields
-    missing_fields = [f for f in required_fields if f not in data]
-    if missing_fields:
-        return False, f"Missing required fields: {', '.join(missing_fields)}"
-    
-    # Validate ranges
-    validations = [
-        ('age', 18, 100),
-        ('tenure_months', 0, 72),
-        ('usage_frequency', 0, 30),
-        ('support_calls', 0, 20),
-        ('payment_delay_days', 0, 60),
-        ('total_spend', 0, 10000),
-        ('last_interaction_days', 0, 365)
-    ]
-    
-    for field, min_val, max_val in validations:
-        value = data.get(field)
-        if value is None:
+    errors = []
+    out: Dict[str, Any] = {}
+    missing = [f for f in CANONICAL_FEATURES if f not in mapped or mapped[f] is None]
+    if missing:
+        errors.append(f"missing required fields: {missing}")
+    for f in NUMERIC_FEATURES:
+        if f in missing:
             continue
-        if not isinstance(value, (int, float)):
-            return False, f"{field} must be a number"
-        if not (min_val <= value <= max_val):
-            return False, f"{field} must be between {min_val} and {max_val}"
-    
-    # Validate categorical fields
-    gender = data.get('gender')
-    if gender not in ['Male', 'Female', 'male', 'female']:
-        return False, "gender must be 'Male' or 'Female'"
-    
-    subscription_type = data.get('subscription_type')
-    if subscription_type not in ['Basic', 'Standard', 'Premium', 'basic', 'standard', 'premium']:
-        return False, "subscription_type must be 'Basic', 'Standard', or 'Premium'"
-    
-    contract_length = data.get('contract_length')
-    if contract_length not in ['Monthly', 'Quarterly', 'Annual', 'monthly', 'quarterly', 'annual']:
-        return False, "contract_length must be 'Monthly', 'Quarterly', or 'Annual'"
-    
+        try:
+            out[f] = check_numeric(f, mapped[f])
+        except ValueError as exc:
+            errors.append(str(exc))
+    for f in CATEGORICAL_FEATURES:
+        if f in missing:
+            continue
+        try:
+            out[f] = normalise_category(f, mapped[f])
+        except ValueError as exc:
+            errors.append(str(exc))
+    if errors:
+        raise ValueError("; ".join(errors))
+    return out
+
+
+def validate_input(data: Dict[str, Any]) -> tuple[bool, str]:
+    """Backward-compatible wrapper returning ``(is_valid, error_message)``."""
+    try:
+        validate_and_normalise(map_schema_to_preprocessing(data))
+    except ValueError as exc:
+        return False, str(exc)
     return True, ""
 
-def save_production_data(data: Dict[str, Any], prediction: int, 
-                        production_file: str = None):
-    """
-    Save prediction to production dataset for drift monitoring
-    
-    Args:
-        data: Input data dictionary
-        prediction: Model prediction (0 or 1)
-        production_file: Path to save production data 
-    """
-    import os
-    
-    # Set default path relative to serving_pipeline directory
-    if production_file is None:
-        # Get the directory where this file is located
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        production_file = os.path.join(current_dir, "data_model", "production", "production.csv")
-    
-    # Add metadata
-    record = data.copy()
-    record['prediction'] = prediction
-    
-    # Create DataFrame
-    df_new = pd.DataFrame([record])
-    
-    # Append to file
-    if os.path.exists(production_file):
-        df_existing = pd.read_csv(production_file)
-        df_combined = pd.concat([df_existing, df_new], ignore_index=True)
-    else:
-        df_combined = df_new
-    
-    # Save
-    os.makedirs(os.path.dirname(production_file), exist_ok=True)
-    df_combined.to_csv(production_file, index=False)
-    
-    # Log for debugging
-    import logging
-    logger = logging.getLogger(__name__)
-    logger.info(f"Saved production data to: {production_file} (Total records: {len(df_combined)})")
-    
-    return len(df_combined)
+
+# --------------------------------------------------------------------------- logging
+_LOG_LOCK = threading.Lock()
 
 
-def get_feature_names() -> list:
+def _ensure_log_file(path: Path) -> None:
+    """Create the log with a header, or rotate a file with a different header.
+
+    Older versions of this service wrote a different column layout (schema
+    names, no timestamp). Appending new rows to such a file would silently
+    misalign columns, so an incompatible file is renamed aside first.
     """
-    Get final feature names for model training
-    
-    Returns:
-        List of feature names
-    """
-    return (
-        NUMERICAL_FEATURES + 
-        ['gender_male', 'subscription_type_encoded', 'contract_length_encoded'] +
-        ENGINEERED_FEATURES
-    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() and path.stat().st_size > 0:
+        with path.open("r", newline="", encoding="utf-8") as fh:
+            header = next(csv.reader(fh), [])
+        if header == PRODUCTION_LOG_COLUMNS:
+            return
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        legacy = path.with_name(f"{path.stem}.legacy-{stamp}{path.suffix}")
+        os.replace(path, legacy)
+        logger.warning("Production log %s had an incompatible header; moved to %s", path, legacy.name)
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerow(PRODUCTION_LOG_COLUMNS)
 
 
-# Example usage and testing
-if __name__ == "__main__":
-    # Test with sample data
-    sample_data = {
-        'age': 35,
-        'gender': 'Male',
-        'tenure_months': 24,
-        'usage_frequency': 15,
-        'support_calls': 3,
-        'payment_delay_days': 5,
-        'subscription_type': 'Premium',
-        'contract_length': 'Annual',
-        'total_spend': 500,
-        'last_interaction_days': 7
-    }
-    
-    # Validate
-    is_valid, error_msg = validate_input(sample_data)
-    print(f"Validation: {is_valid}")
-    if not is_valid:
-        print(f"Error: {error_msg}")
-    
-    # Preprocess
-    df_processed = preprocess_input(sample_data)
-    print(f"\nProcessed features: {df_processed.columns.tolist()}")
-    print(f"\nProcessed data:\n{df_processed}")
-    
-    # Get feature names
-    print(f"\nExpected features for model: {get_feature_names()}")
+def log_predictions(
+    features: pd.DataFrame,
+    predictions: pd.DataFrame,
+    *,
+    model_source: str,
+    model_version: str,
+    endpoint: str,
+    path: Path,
+    customer_ids: Optional[Iterable[Optional[str]]] = None,
+) -> int:
+    """Append one row per scored record to the production log.
+
+    ``features`` holds canonical feature columns and ``predictions`` the
+    output of ``ModelAdapter.predict_frame`` for the same rows (same order).
+    Uses append mode and writes the header only when the file is new, so the
+    cost is O(rows written), not O(file size). The in-process lock prevents
+    interleaved writes between threads; with several worker *processes* use
+    one log file per worker or an external sink.
+    """
+    if len(features) != len(predictions):
+        raise ValueError("features and predictions must have the same number of rows")
+    if len(features) == 0:
+        return 0
+    timestamp = datetime.now(timezone.utc).isoformat()
+    ids = list(customer_ids) if customer_ids is not None else [None] * len(features)
+    rows = pd.DataFrame(
+        {
+            "timestamp": timestamp,
+            "customer_id": ids,
+            "endpoint": endpoint,
+            **{f: features[f].to_numpy() for f in CANONICAL_FEATURES},
+            "probability_churn": predictions["probability_churn"].to_numpy(),
+            "predicted_class": predictions["predicted_class"].to_numpy(),
+            "threshold": predictions["threshold"].to_numpy(),
+            "model_source": model_source,
+            "model_version": model_version,
+        }
+    )[PRODUCTION_LOG_COLUMNS]
+    with _LOG_LOCK:
+        _ensure_log_file(path)
+        rows.to_csv(path, mode="a", header=False, index=False)
+    logger.info("Appended %d prediction rows to %s", len(rows), path)
+    return len(rows)
+
+
+def safe_log_predictions(*args, **kwargs) -> None:
+    """Background-task wrapper: a logging failure must never fail a prediction."""
+    try:
+        log_predictions(*args, **kwargs)
+    except Exception:  # pragma: no cover - defensive
+        logger.exception("Failed to write production log")

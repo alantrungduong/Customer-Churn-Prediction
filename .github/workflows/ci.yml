@@ -1,4 +1,4 @@
-name: CI - Lint & Unit Tests
+name: CI - Lint & Tests
 
 on:
   push:
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   lint:
-    name: Lint (ruff + black)
+    name: Lint (ruff + black, non-blocking)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,6 +29,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install ruff==0.6.9 black==24.10.0
 
+      # Informational only until the existing code base passes them.
       - name: Run ruff
         run: ruff check model_pipeline serving_pipeline data-pipeline data-simulator --output-format=github
         continue-on-error: true
@@ -37,20 +38,43 @@ jobs:
         run: black --check --diff model_pipeline serving_pipeline data-pipeline data-simulator
         continue-on-error: true
 
-  unit-tests:
-    name: Unit tests (Python ${{ matrix.python-version }})
+  churn-v2-and-serving-tests:
+    name: churn_v2 + serving API tests
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.11"]
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python ${{ matrix.python-version }}
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: "3.11"
+          cache: pip
+
+      # churn_v2/pyproject.toml pins the model stack (xgboost==2.1.4,
+      # scikit-learn<1.7, numpy<2.3); the serving tests use the same stack
+      # because the API unpickles churn_v2 ModelBundles.
+      - name: Install churn_v2 and serving test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "churn_v2[dev]"
+          pip install fastapi httpx pydantic python-dotenv prometheus-client
+
+      - name: Run churn_v2 tests
+        run: pytest churn_v2/tests -q
+
+      - name: Run serving_pipeline tests
+        run: pytest serving_pipeline/tests -q
+
+  model-pipeline-tests:
+    name: model_pipeline unit + integration tests (offline)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
           cache: pip
 
       - name: Install dependencies
@@ -59,10 +83,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install pytest pytest-cov pytest-mock
           pip install mlflow==3.8.1 scikit-learn==1.8.0 xgboost==3.1.2 \
-                      pandas==2.3.3 numpy==2.3.5 pyyaml==6.0.3 \
-                      lightgbm catboost loguru pydantic
+                      pandas==2.3.3 numpy==2.3.5 pyyaml==6.0.3 pyarrow \
+                      lightgbm catboost loguru pydantic matplotlib
 
-      - name: Run unit tests
+      # MLflow is mocked or uses a local file store: no tracking server or
+      # MinIO is required. The env vars below only stop scripts from falling
+      # back to developer defaults.
+      - name: Run unit + integration tests
         working-directory: model_pipeline
         env:
           AWS_ACCESS_KEY_ID: test_key
@@ -71,19 +98,19 @@ jobs:
           MLFLOW_TRACKING_URI: http://localhost:5000
           PYTHONPATH: ${{ github.workspace }}/model_pipeline
         run: |
-          pytest src/tests/unit \
+          pytest src/tests \
             --cov=src \
             --cov-report=xml \
             --cov-report=term \
-            --junitxml=junit-unit.xml \
+            --junitxml=junit-model-pipeline.xml \
             -v
 
       - name: Upload coverage to artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: coverage-unit-${{ matrix.python-version }}
+          name: coverage-model-pipeline
           path: |
             model_pipeline/coverage.xml
-            model_pipeline/junit-unit.xml
+            model_pipeline/junit-model-pipeline.xml
           retention-days: 14
