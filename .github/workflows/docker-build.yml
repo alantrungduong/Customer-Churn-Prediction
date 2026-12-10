@@ -23,11 +23,16 @@ on:
       - "data-simulator/**"
       - ".github/workflows/docker-build.yml"
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Push images to GHCR (requires explicit owner decision)"
+        type: boolean
+        default: false
 
 env:
   REGISTRY: ghcr.io
   IMAGE_OWNER: ${{ github.repository_owner }}
-  PUSH_IMAGES: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v') }}
+  PUSH_IMAGES: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish == true) || startsWith(github.ref, 'refs/tags/v') }}
 
 concurrency:
   group: docker-${{ github.ref }}
