@@ -45,6 +45,9 @@ def main(track: str):
     policy = TRACK_POLICY[track]
     reg = LocalModelRegistry(art_dir(track) / "registry")
     decisions = []
+    from churn_v2.data.validation import validate_frame
+
+    dq_passed = bool(validate_frame(tr).passed and validate_frame(va).passed)
     ref_score_all = {}
     for m in ["logistic_regression", "decision_tree", "random_forest", "xgboost", "lightgbm", "catboost"]:
         pipe = joblib.load(art_dir(track) / f"candidate_{m}.joblib")
@@ -61,7 +64,9 @@ def main(track: str):
         metrics = full_report(XY(va)[1].to_numpy(), p_va, 0.5)
         mon = StabilityMonitor([]).fit(tr, p_tr)
         score_psi = float(mon.report(va, p_va).query("index == 'PSI (score)'")["value"].iloc[0])
-        decision = evaluate_gate(f"{track}:{m}", metrics, policy, data_validation_passed=True, score_psi=score_psi)
+        champ = reg.champion()
+        champ_metrics = {"roc_auc": champ["metadata"]["val_auc"]} if champ else None
+        decision = evaluate_gate(f"{track}:{m}", metrics, policy, data_validation_passed=dq_passed, score_psi=score_psi, champion_metrics=champ_metrics)
         with mlflow.start_run(run_name=f"{m}") as run:
             mlflow.set_tags({
                 "track": track, "model_family": m, "git_commit": lineage["git"]["commit"], "git_dirty": str(lineage["git"]["dirty"]),

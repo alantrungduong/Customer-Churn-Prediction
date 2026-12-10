@@ -46,17 +46,39 @@ def test_onehot_handles_unknown_categories_and_no_label_encoding(sim_split):
     assert (out[sub_cols].to_numpy() == 0).all()
 
 
-def test_selector_and_sampler_fit_on_training_fold_only(sim_split):
-    tr = sim_split["train"]
-    spec = ExperimentSpec("logistic_regression", engineered=True, selector="mutual_info", imbalance="random_under")
-    pipe = build_pipeline(spec.model, engineered=True, selector="mutual_info", imbalance="random_under")
+def test_selector_and_sampler_fit_on_training_fold_only(sim_split, monkeypatch):
+    """Spy on the rows each fitted step receives: the sampler sees exactly the
+    training rows, the selector sees exactly the resampled training rows, and
+    predicting on validation rows never refits or resamples."""
+    from imblearn.under_sampling import RandomUnderSampler
+    from sklearn.feature_selection import SelectKBest
+
+    seen = {}
+    orig_sampler = RandomUnderSampler.fit_resample
+    orig_select = SelectKBest.fit
+
+    def spy_sampler(self, X_, y_):
+        seen.setdefault("sampler_rows", []).append(len(X_))
+        out = orig_sampler(self, X_, y_)
+        seen.setdefault("resampled_rows", []).append(len(out[0]))
+        return out
+
+    def spy_select(self, X_, y_=None, **kw):
+        seen.setdefault("selector_rows", []).append(len(X_))
+        return orig_select(self, X_, y_, **kw)
+
+    monkeypatch.setattr(RandomUnderSampler, "fit_resample", spy_sampler)
+    monkeypatch.setattr(SelectKBest, "fit", spy_select)
+    tr, va = sim_split["train"], sim_split["validation"]
+    pipe = build_pipeline("logistic_regression", engineered=True, selector="mutual_info", imbalance="random_under")
     pipe.fit(X(tr), tr[config.TARGET])
-    # predict does not resample: output length equals input length
-    va = sim_split["validation"]
-    assert len(pipe.predict_proba(X(va))) == len(va)
-    # the selector saw exactly the (resampled) training rows, not validation rows
-    n_seen = pipe.named_steps["select"].scores_.shape[0]
-    assert n_seen == pipe.named_steps["ct"].get_feature_names_out().shape[0]
+    assert seen["sampler_rows"] == [len(tr)]
+    n_minority = int(min(tr[config.TARGET].sum(), (1 - tr[config.TARGET]).sum()))
+    assert seen["resampled_rows"] == [2 * n_minority]
+    assert seen["selector_rows"] == seen["resampled_rows"]
+    out = pipe.predict_proba(X(va))
+    assert len(out) == len(va)
+    assert seen["sampler_rows"] == [len(tr)] and seen["selector_rows"] == [2 * n_minority]  # no refit at predict
 
 
 def test_early_stopping_uses_validation_not_test(sim_split, monkeypatch):

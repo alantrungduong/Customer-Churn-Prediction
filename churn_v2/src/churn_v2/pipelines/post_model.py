@@ -20,7 +20,7 @@ from sklearn.inspection import partial_dependence, permutation_importance
 from sklearn.metrics import average_precision_score, precision_recall_curve, roc_auc_score, roc_curve
 
 from churn_v2 import config
-from churn_v2.data.splits import load_split
+from churn_v2.data.splits import TestSetGuard, load_split
 from churn_v2.evaluation.metrics import full_report
 from churn_v2.models.registry import ExperimentSpec
 from churn_v2.models.training import fit_final
@@ -122,7 +122,8 @@ def stage_stability(track: str):
     tr = split["train"]
     ref_score = b.predict_frame(tr)["probability_churn"].to_numpy()
     out = {}
-    comparisons = {"validation": split["validation"], "test": split["test"]}
+    guard = TestSetGuard(split["test"], out_dir(track) / "test_access_log.jsonl")
+    comparisons = {"validation": split["validation"], "test": guard.open("descriptive_stability")}
     if track == "kaggle":
         comparisons["external"] = pd.read_parquet(config.DATA_DIR / "kaggle" / "external_test.parquet")
     rows = []

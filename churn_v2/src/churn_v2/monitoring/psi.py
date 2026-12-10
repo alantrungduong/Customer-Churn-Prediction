@@ -42,9 +42,16 @@ class BinSpec:
 
 def fit_bins(ref: pd.Series, n_bins: int = 10, eps: float = 1e-4) -> BinSpec:
     s = pd.Series(ref)
-    if pd.api.types.is_numeric_dtype(s) and s.dropna().nunique() > n_bins:
-        q = np.unique(np.quantile(s.dropna(), np.linspace(0, 1, n_bins + 1))[1:-1])
-        edges = [-np.inf, *q.tolist(), np.inf]
+    if pd.api.types.is_numeric_dtype(s) and not pd.api.types.is_bool_dtype(s):
+        vals = s.dropna().astype(float)
+        if vals.nunique() > n_bins:
+            inner = np.unique(np.quantile(vals, np.linspace(0, 1, n_bins + 1))[1:-1])
+        else:
+            # low-cardinality numeric: one bin per observed value (midpoint edges), so
+            # int vs float representations of the same value fall into the same bin
+            u = np.sort(vals.unique())
+            inner = (u[:-1] + u[1:]) / 2.0
+        edges = [-np.inf, *inner.tolist(), np.inf]
         spec = BinSpec("numeric", edges=edges)
     else:
         levels = sorted(s.dropna().astype(str).unique().tolist())

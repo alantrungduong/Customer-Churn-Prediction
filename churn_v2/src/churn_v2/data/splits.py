@@ -136,7 +136,9 @@ class TestSetGuard:
     final report can show the test set was opened only for final evaluation.
     """
 
-    ALLOWED_PURPOSES = {"final_evaluation"}
+    # "descriptive_stability": post-hoc PSI/CSI of the frozen final bundle; it may not
+    # change any modelling decision and is logged like every other access.
+    ALLOWED_PURPOSES = {"final_evaluation", "descriptive_stability"}
 
     def __init__(self, frame: pd.DataFrame, log_path: Path | None = None):
         self._frame = frame

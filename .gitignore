@@ -221,3 +221,4 @@ churn_v2/mlruns/
 *.joblib
 # Small, reviewed result tables are committed
 !docs/v2/results/*.csv
+!docs/v2/results/**/*.csv

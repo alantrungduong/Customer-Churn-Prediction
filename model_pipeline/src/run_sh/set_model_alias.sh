@@ -10,7 +10,7 @@ usage() {
   echo "Options:"
   echo "  --model-name NAME        Model name (required)"
   echo "  --version VERSION       Model version to alias (required)"
-  echo "  --alias NAME            Alias to set (staging or production; 'champion' requires: register_model.py approve + promote)"
+  echo "  --alias NAME            Alias to set (staging or challenger; 'champion' requires: register_model.py approve + promote)"
   echo "  --config PATH           Path to config YAML"
   echo "  --python-script PATH    Path to register_model.py"
   echo "  -h, --help              Show this help message"
