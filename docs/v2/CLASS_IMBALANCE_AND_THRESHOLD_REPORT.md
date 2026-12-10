@@ -34,7 +34,7 @@
 (The full table with all strategies is in `simulated/stage_imbalance.csv`.)
 
 **Findings**
-1. **No strategy improves ranking quality.** ROC-AUC and PR-AUC are unchanged or worse. SMOTENC lowers LR AUC by 0.014 in the controlled setting.
+1. **No strategy materially improves ranking quality.** The largest gain is +0.0006 AUC (LightGBM + SMOTENC at 12.7% prevalence), well inside validation noise. ROC-AUC and PR-AUC are unchanged or worse. SMOTENC lowers LR AUC by 0.014 in the controlled setting.
 2. **Re-weighting and resampling distort probabilities.** At 12.7% prevalence, class weighting raises the mean predicted probability to 0.45 and doubles the Brier score (0.103 → 0.217). The model is no longer a usable risk estimate unless it is recalibrated.
 3. **The apparent benefit is a threshold effect.** The unweighted model with a lowered threshold (0.18) reaches the same best F1 (0.352) as every resampling strategy. "Low recall at 0.5" on imbalanced data is a threshold-choice problem, not a training-data problem.
 4. **Recommendation:** train on the natural distribution, calibrate, and choose the threshold from costs on validation. Use resampling only when a model cannot otherwise learn the minority class. That situation did not occur here.

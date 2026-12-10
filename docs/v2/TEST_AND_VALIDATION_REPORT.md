@@ -6,10 +6,10 @@
 
 | Suite | Command | Passed | Failed | Skipped | Time |
 |---|---|---|---|---|---|
-| churn_v2 unit + integration | `cd churn_v2 && pytest tests` | **41** | 0 | 0 | 37.9 s |
+| churn_v2 unit + integration | `cd churn_v2 && pytest tests` | **45** (41 unit + 4 integration) | 0 | 0 | 39.6 s |
 | serving_pipeline | `pytest serving_pipeline/tests` | **29** | 0 | 0 | 1.8 s |
 | model_pipeline unit + integration | `cd model_pipeline && PYTHONPATH=. pytest src/tests` | **30** | 0 | 0 | 13.1 s |
-| **Total** | | **100** | **0** | **0** | |
+| **Total** | | **104** | **0** | **0** | |
 
 Before V2, the model_pipeline integration suite stopped at collection with 2 errors (it imported a non-existent `XGBoostTrainer`), and the GitHub integration workflow failed. V1 had 6 unit tests in total, covering only the MLflow tracker wrapper.
 
@@ -26,6 +26,7 @@ Before V2, the model_pipeline integration suite stopped at collection with 2 err
 | Metrics | `test_metrics_calibration.py::test_gini_and_ks_definitions`, `test_threshold_metrics_confusion_counts`, `test_decile_table_gains_monotone`, `test_bootstrap_ci_contains_estimate_and_paired_diff_sign` |
 | Calibration | `test_calibrated_scores_have_low_ece_and_unit_slope`, `test_calibrator_repairs_distorted_probabilities[sigmoid/isotonic]` |
 | Threshold selection | `test_threshold_selection_objectives` (cost-optimal threshold ≈ 1/(1+9) for costs 1:9) |
+| Statistics helpers (added after audit F-07) | `test_statistics.py` (Holm/BH vs statsmodels, Wilson vs statsmodels, PSI closed form, low-cardinality numeric PSI regression) |
 | PSI / CSI | `test_psi_*` (5 tests incl. missing, out-of-range, unseen levels, fixed bins, saturated scores) |
 | Drift | `test_drift_report_status_and_no_concept_drift_claim` |
 | Promotion gate / registry / rollback | `test_gate_blocks_on_any_failed_check`, `test_registry_requires_approval_and_supports_rollback`; model_pipeline `test_register_model.py`; `test_retraining_dag.py` |

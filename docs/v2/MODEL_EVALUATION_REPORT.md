@@ -2,7 +2,7 @@
 
 - **Code:** `evaluation/metrics.py` (all metrics), `evaluation/bootstrap.py` (stratified bootstrap, 500 resamples), `evaluation/segments.py`, `pipelines/experiments.py::stage_final`.
 - **Results:** `docs/v2/results/<track>/final_results.json`, `final_deciles_*.csv`, `final_segments_*.csv`, `docs/v2/results/SEGMENT_EVALUATION.csv`.
-- **Protocol:** the locked test split was opened exactly once, via `TestSetGuard("final_evaluation")` (`test_access_count = 1` in both tracks). The Kaggle external file was also evaluated once. Nothing was changed afterwards.
+- **Protocol:** the locked test split was opened once for evaluation, via `TestSetGuard("final_evaluation")` (`test_access_count = 1` in both tracks). It was read once more, after all decisions were frozen, for a descriptive PSI comparison (`descriptive_stability`, logged in `test_access_log.jsonl`). The Kaggle external file was also evaluated once. Nothing was changed afterwards.
 
 ## 1. Final results
 
@@ -55,7 +55,7 @@ The model is statistically indistinguishable from the theoretical optimum: test 
 
 Lift is modest (top-decile lift 1.44), which is consistent with an AUC of 0.67.
 
-**Kaggle external:** about 90% of customers receive a score of 1.0, so the deciles cannot rank them (ties are ordered arbitrarily). The top four deciles have a lift below 1 (0.71–0.73). Score saturation destroys usable ranking under shift.
+**Kaggle external:** 73.1% of customers receive a score of exactly 1.0 (95.0% score ≥ 0.999), so the deciles cannot rank them (ties are ordered arbitrarily). The top four deciles have a lift below 1 (0.71–0.73). Score saturation destroys usable ranking under shift.
 
 ## 3. Segment-level evaluation
 

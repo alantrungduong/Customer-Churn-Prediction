@@ -8,10 +8,10 @@
 
 | Experiment group | Result files | Headline result |
 |---|---|---|
-| Baseline comparison (7 models incl. Dummy) | `<track>/stage_baseline.csv` | Simulated: all models within 0.016 AUC of the ceiling; LR best CV AUC 0.669. Kaggle: ensembles at AUC ≈ 1.0 (rule-labelled data) |
+| Baseline comparison (7 models incl. Dummy) | `<track>/stage_baseline.csv` | Simulated: all non-dummy models within 0.016 AUC of the ceiling; LR best CV AUC 0.669. Kaggle: ensembles at AUC ≈ 1.0 (rule-labelled data) |
 | Feature-engineering ablation | `<track>/stage_features.csv` | +0.0135 AUC for LR on Kaggle; no gain for trees or on simulated data → not adopted (pre-registered rule) |
 | Feature selection (6 selectors, inside CV) | same | L1 recovers exactly the 5 true signal features, stability 1.00, no AUC loss; MI unstable (Jaccard 0.54); no selector beats the full set |
-| Class imbalance (5 strategies + controlled 12.7% prevalence) | `<track>/stage_imbalance.csv` | No strategy improves AUC / PR-AUC; weighting doubles the Brier score at 12.7% prevalence; threshold moving gives the same best F1 |
+| Class imbalance (5 strategies + controlled 12.7% prevalence) | `<track>/stage_imbalance.csv` | No strategy materially improves AUC / PR-AUC (max +0.0006); weighting doubles the Brier score at 12.7% prevalence; threshold moving gives the same best F1 |
 | HPO (Optuna, fixed budgets) | `<track>/stage_hpo.csv`, `hpo_trials_*.csv` | Simulated boosting +0.005 to +0.009 CV AUC (toward low capacity); LR unchanged; Kaggle only the decision tree gains |
 | Model selection (paired bootstrap) | `<track>/selection.json` | Simulated: LR (tied with CatBoost/XGBoost/LightGBM; best log loss). Kaggle: XGBoost |
 | Calibration comparison | `<track>/stage_calibration.csv` | `none` kept for both selected models; isotonic over-fits (worse MAE vs truth); sigmoid fixes under-confident RF |
@@ -24,7 +24,7 @@
 | Drift stream (30 simulated days) | `simulated/monitoring_stream_daily.csv` | First alert on day 6; negative control never alerts; AUC stable while ECE rises 0.013 → 0.083 |
 | Stress tests (14 scenarios) | `<track>/stress_tests.csv` | Loud failure on missing inputs; calibration degrades under covariate/prevalence shift |
 | Temporal backtest (simulation-based) | `simulated/temporal_backtest.csv` | Rolling window keeps ECE 0.024 vs 0.063 frozen (last 5 days) |
-| Governance | `<track>/governance_run.json` | Gate → challenger → named approval → champion → rollback exercised; MLflow runs carry dataset/split hashes and the git commit |
+| Governance | `<track>/governance_run.json` | Gate (real data-validation result, score PSI, champion comparison when a champion exists) → challenger in a file-based `LocalModelRegistry` → approval → champion → rollback, exercised in one scripted demo run (`reviewer="repository-owner (demo)"`, not a real human review); MLflow (local file store) runs carry dataset/split hashes and the git commit |
 | SQL / PySpark parity | `sql/sql_pandas_parity.json`, `spark_pipeline_results.json` | SQL max diff 0.0; Spark max diff 8.9e-16; Spark 20–40× slower than pandas at this size |
 | Serving benchmark | `serving_benchmark_*.json` | In-process p50 23–26 ms; 1,000-record batch 0.09–0.12 s |
 
@@ -38,4 +38,5 @@
 
 - `test_access_log.jsonl` contains exactly one `final_evaluation` access per track.
 - No decision rule, split or budget was changed after `final` ran.
+- **Provenance (audit F-09):** the modelling stages and the bundles ran from commit `a0bba1b` plus uncommitted work-in-progress, so the bundles record `git dirty = True`. The diff from that state to the release under `churn_v2/src` is small: a PSI label fix, the governance adapter and audit fixes. None of it touches training, calibration, thresholding or scoring. The independent audit re-scored the saved simulated bundle and reproduced the reported test metrics exactly. Stability and governance were re-run from a clean committed tree (`eb11690` + docs commit). Exact dependency versions are in `churn_v2/requirements-lock.txt`.
 - One code fix was made after `final`: PSI bin-label uniqueness. It affected the governance stage only, not any model result, and a regression test was added.

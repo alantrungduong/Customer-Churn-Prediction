@@ -53,6 +53,10 @@ Every learnt statistic (imputation medians, scaler moments, one-hot vocabulary, 
 | threshold | validation | minimise expected cost (FN = 5 × FP); F1 / Youden / 0.5 reported |
 | final | test (once) + external (once) | report only; no change allowed afterwards |
 
+## 4b. Known optimism of validation metrics
+
+A single validation split serves early stopping, model selection, calibration-method choice and threshold choice. Validation metrics, and especially the validation AUC of boosting models and `f1@opt`, are therefore optimistically biased estimates. Only the locked test (and the external set) gives unbiased final estimates. An inner early-stopping split carved from train would remove part of this bias; it is listed as a possible improvement.
+
 ## 5. Metrics
 
 - **Primary:** ROC-AUC.

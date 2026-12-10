@@ -28,7 +28,7 @@
 | P16 | Governance / MRM (lineage, gate, approval, audit, rollback, docs) | unconditional champion | `governance/*`, MLflow lineage tags | gate blocks; rollback tested | `MODEL_APPROVAL_POLICY.md`, `governance_run.json`, `MODEL_CARD.md`, `MODEL_RISK_REGISTER.md`, `MODEL_VALIDATION_REPORT.md` | TESTED + executed (local) |
 | P17 | MLOps integration | — | bundle served via `CHURN_V2_BUNDLE_PATH`; DAG challenger flow | offline tests | `SYSTEM_ARCHITECTURE_V2.md` | TESTED (offline); runtime BLOCKED (Docker) |
 | P18 | Serving reliability and security fixes | audit defects | record-level errors, readiness, path-safety, schema | 29 tests | `SERVING_VALIDATION_AND_SECURITY_REPORT.md`, `results/serving_benchmark_*.json` | TESTED |
-| P19 | Automated tests + CI fixes | 6 unit, broken integration | 100 tests; CI workflows updated; publish gated | all pass locally | `TEST_AND_VALIDATION_REPORT.md` | TESTED (local); CI runs not executed |
+| P19 | Automated tests + CI fixes | 6 unit, broken integration | 104 tests; CI workflows updated; publish gated | all pass locally | `TEST_AND_VALIDATION_REPORT.md` | TESTED (local); CI runs not executed |
 | P20 | Final experimental campaign | — | 2 tracks × all stages | protocol adhered | `FINAL_EXPERIMENTAL_REPORT.md` | EXPERIMENTALLY_VERIFIED |
 | P21 | README + figures | V1 README | V2 section + 24 figures | no unverified metrics | `README.md`, `docs/v2/figures/` | IMPLEMENTED |
 | P22 | MISA JD gap analysis | — | — | — | `MISA_JD_FINAL_GAP_ANALYSIS.md` | IMPLEMENTED |

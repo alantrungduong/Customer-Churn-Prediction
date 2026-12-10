@@ -18,4 +18,4 @@
 | 17–19 MLOps, serving, CI | `441b074` | 29 serving + 30 model_pipeline tests | defects B1–B20 fixed | Docker / Airflow / GitHub runs not executed |
 | 20 Final campaign | `49ecece` | — | `FINAL_EXPERIMENTAL_REPORT.md` | — |
 | 21–23 Docs, gap analysis, CV | `49ecece` + final commit | — | — | — |
-| 24 Independent audit | final commit | full suites (100 passed) | `FINAL_INDEPENDENT_AUDIT.md` | — |
+| 24 Independent audit | final commit | full suites (104 passed after audit fixes) | `FINAL_INDEPENDENT_AUDIT.md` | — |

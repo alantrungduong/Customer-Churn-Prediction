@@ -39,7 +39,7 @@
 
 ## 4. Findings
 
-- On the simulated track, HPO consistently pushed the boosting models toward **low-capacity** settings: shallow trees, small learning rates, strong child-weight regularisation. This is exactly what a near-additive, noisy problem requires. After tuning, boosting closes the gap to LR, but it does not exceed it.
-- No model can exceed the Bayes ceiling (~0.668 CV on this data), so gains are small by construction. Tuning is worthwhile for trees, not for LR.
+- On the simulated track, HPO consistently pushed the boosting models toward **low-capacity** settings: shallow trees, small learning rates, strong child-weight regularisation. This is exactly what a near-additive, noisy problem requires. After tuning, boosting closes the gap to LR. Tuned CatBoost is nominally higher (CV 0.6688 vs 0.6686; validation 0.67666 vs 0.67652), but the difference is not statistically significant (paired bootstrap, `MODEL_COMPARISON_REPORT.md`).
+- No model can exceed the Bayes ceiling (Bayes AUC 0.6775 on validation and 0.6674 on test), so gains are small by construction. Tuning is worthwhile for trees, not for LR.
 - On Kaggle, HPO helps only the single decision tree (+0.013, by allowing deeper rule-matching splits). The ensembles are already at the ceiling.
 - Full trial histories are in `hpo_trials_<model>.csv` (parameters, value, CV SD, duration).

@@ -39,7 +39,14 @@ Measured with `serving_pipeline/benchmark_serving.py`:
 
 These numbers are **not** network latency and **not** multi-worker production throughput. The 1,000-record batch limit is a configured limit (`MAX_BATCH_SIZE`), separate from these measurements.
 
-## 4. Not verified
+## 4. Security gaps not addressed (disclosed, audit F-08)
+
+- No authentication or authorization on any endpoint.
+- No request-body size limit: `MAX_BATCH_SIZE` is checked only after the JSON body has been parsed, so very large bodies consume memory. A reverse-proxy limit is recommended.
+- Some error responses echo exception text, which can reveal internal details. Generic client messages with server-side logging are recommended.
+- The bundle is loaded with `joblib.load` (pickle) without an integrity pin. Only load bundles from a trusted, write-protected location, and consider a checksum check.
+
+## 5. Not verified
 
 - Docker image builds and docker-compose runtime (Docker daemon unavailable). The `additional_contexts` build feature requires BuildKit / compose ≥ 2.17.
 - GitHub Actions runs (YAML only reviewed and parsed).

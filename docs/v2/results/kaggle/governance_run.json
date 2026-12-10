@@ -1,5 +1,5 @@
 {
-  "tracking_uri": "local file store: churn_v2/mlruns",
+  "tracking_uri": "file:///D:/IUH/Y4_HK2_2025_2026/CNM/final/CNM_CHURN_RETURN/churn_v2/mlruns",
   "policy": {
     "min_roc_auc": 0.7,
     "max_ece": 0.05,
@@ -12,7 +12,7 @@
   "decisions": [
     {
       "model": "logistic_regression",
-      "run_id": "a46538219b7f48d8b403d6650ab8b84c",
+      "run_id": "d8fd447f9eae4c28b72701664f5d83cc",
       "state": "pending_human_approval",
       "registry_version": "1",
       "checks": [
@@ -44,7 +44,7 @@
     },
     {
       "model": "decision_tree",
-      "run_id": "6bc659a1896440d39a83d6fb7daf4861",
+      "run_id": "9e34ac0bb3a74153ae67e0434b57aa61",
       "state": "pending_human_approval",
       "registry_version": "2",
       "checks": [
@@ -76,7 +76,7 @@
     },
     {
       "model": "random_forest",
-      "run_id": "c34dab8f3d4c48e2b3ab1bceecb7471a",
+      "run_id": "ceddb644768a4871b7ec25ef89697497",
       "state": "pending_human_approval",
       "registry_version": "3",
       "checks": [
@@ -108,7 +108,7 @@
     },
     {
       "model": "xgboost",
-      "run_id": "5003b95fee9a4f78aae9617c96856d59",
+      "run_id": "22343738abb0403199c9e31ea62fd241",
       "state": "pending_human_approval",
       "registry_version": "4",
       "checks": [
@@ -140,7 +140,7 @@
     },
     {
       "model": "lightgbm",
-      "run_id": "71b794e0eb584e5688a9e8ff8afe0c36",
+      "run_id": "cb951d9f6fd34119b0a4a67597c1ed0d",
       "state": "pending_human_approval",
       "registry_version": "5",
       "checks": [
@@ -172,7 +172,7 @@
     },
     {
       "model": "catboost",
-      "run_id": "052cc21508584f29b6e3ad5f4ce523cf",
+      "run_id": "3793367ddf934183a6a1edd2d533f549",
       "state": "pending_human_approval",
       "registry_version": "6",
       "checks": [

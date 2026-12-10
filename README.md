@@ -11,7 +11,7 @@
 | **Data** | (1) Public Kaggle *customer-churn-data* (SHA-256 verified, not redistributed). (2) A project simulator with a **known true churn probability**. The two are evaluated separately. |
 | **Key data finding** | The Kaggle training file is labelled by deterministic rules (e.g. Monthly contract, support calls > 5, age > 50 ⇒ 100% churn), and the testing file follows different rules. In-distribution AUC ≈ 1.0 is therefore an artefact; the testing file is used as an **external distribution-shift test**. |
 | **Protocol** | 60/15/10/15 train / validation / calibration / locked test with hash manifests. CV, HPO and feature selection on train only; selection, early stopping, calibration choice and threshold on validation; test opened once through `TestSetGuard`. ([protocol](docs/v2/EXPERIMENTAL_PROTOCOL.md)) |
-| **Tests** | 100 automated tests pass (churn_v2 41, serving 29, legacy model pipeline 30). |
+| **Tests** | 104 automated tests pass (churn_v2 45, serving 29, legacy model pipeline 30). |
 
 ## Verified results
 
@@ -22,7 +22,7 @@
 | Statistical tests vs ground truth | Mann–Whitney / χ² with Holm correction: 10/10 correct signal/noise decisions | `docs/v2/STATISTICAL_ANALYSIS_REPORT.md` |
 | External shift (Kaggle model on the testing file) | AUC 1.000 internal → **0.658** external; ECE 0.0001 → **0.495**; mean predicted 0.969 vs observed 0.474 | `docs/v2/results/kaggle/final_results.json` |
 | Label-free shift detection | Score PSI **1.21** (major); support_calls CSI 0.38, payment_delay CSI 0.27 → alert, "retrain challenger, do not auto-promote" | `docs/v2/results/kaggle/stability_summary.json` |
-| Imbalance | Resampling/weighting never improved AUC or PR-AUC; at 12.7% prevalence it doubled the Brier score; threshold moving achieves the same best F1 | `docs/v2/results/simulated/stage_imbalance.csv` |
+| Imbalance | Resampling/weighting gave no material AUC/PR-AUC gain (largest +0.0006); at 12.7% prevalence it doubled the Brier score; threshold moving achieves the same best F1 | `docs/v2/results/simulated/stage_imbalance.csv` |
 | Drift stream (30 simulated days) | First alert on day 6; negative-control feature never alerts; AUC stable while ECE rises 0.013 → 0.083 | `docs/v2/results/simulated/monitoring_stream_daily.csv` |
 | Simulation-based backtest | Rolling-window retraining keeps ECE 0.024 vs 0.063 for a frozen model (last 5 days) | `docs/v2/results/simulated/temporal_validation.json` |
 | SQL / PySpark | SQL features = pandas (max diff 0.0); Spark Bronze→Gold = pandas (max diff 8.9e-16) | `docs/v2/results/sql/`, `results/spark_pipeline_results.json` |
@@ -54,7 +54,7 @@
 uv venv .venv --python 3.11 && uv pip install --python .venv/Scripts/python.exe -e "churn_v2[dev,spark,tracking]"
 CHURN_V2_ALLOW_DOWNLOAD=1 python -m churn_v2.pipelines.prepare_data      # downloads + verifies the Kaggle files
 python -m churn_v2.pipelines.run_eda
-bash churn_v2/run_track.sh simulated && bash churn_v2/run_track.sh kaggle
+for t in simulated kaggle; do python -m churn_v2.pipelines.experiments --track $t --stage all; python -m churn_v2.pipelines.post_model --track $t --stage all; python -m churn_v2.governance.mlflow_adapter --track $t; done
 cd churn_v2 && python -m pytest tests
 ```
 Full guide: [REPRODUCIBILITY_GUIDE](docs/v2/REPRODUCIBILITY_GUIDE.md).

@@ -16,4 +16,6 @@
 | L12 | Legacy dev credentials in `infra/k8s/*-secret.yaml` and defaults in scripts (`minio` / `minio123`) remain | Must not be used outside local development | Secret manager / sealed secrets |
 | L13 | Windows Application Control forced older pins (xgboost 2.1.4, duckdb 1.1.3) | Versions differ from the legacy requirements | Re-test with current versions on an unrestricted machine |
 | L14 | Engineered bin definitions differ between the legacy Gold DAG and churn_v2 (unused by models) | Future skew risk | Unify definitions before use |
+| L16 | Serving has no authentication, no request-body size limit, echoes some exception text, and loads pickled bundles without an integrity check | Not safe to expose publicly as-is | Auth, proxy body limits, generic errors, bundle checksum |
+| L17 | One validation split is used for early stopping, model selection, calibration choice and threshold choice | Validation metrics are optimistic; test metrics are unaffected | Inner early-stopping split / nested CV |
 | L15 | V2 implementation was AI-assisted; personal authorship is not established | CV claims must be framed accordingly | Owner reproduces and signs off items in `CONTRIBUTION_AND_AI_ASSISTANCE_LOG.md` |

@@ -1,5 +1,5 @@
 {
-  "tracking_uri": "local file store: churn_v2/mlruns",
+  "tracking_uri": "file:///D:/IUH/Y4_HK2_2025_2026/CNM/final/CNM_CHURN_RETURN/churn_v2/mlruns",
   "policy": {
     "min_roc_auc": 0.6,
     "max_ece": 0.05,
@@ -12,7 +12,7 @@
   "decisions": [
     {
       "model": "logistic_regression",
-      "run_id": "4078ebfaed004c6e9053f588e405206d",
+      "run_id": "9e18c9372f614529815926e6744f954b",
       "state": "pending_human_approval",
       "registry_version": "1",
       "checks": [
@@ -44,7 +44,7 @@
     },
     {
       "model": "decision_tree",
-      "run_id": "4068362465a14099924bc75dc276b767",
+      "run_id": "ace7107577294f43aa2ff333521432b8",
       "state": "pending_human_approval",
       "registry_version": "2",
       "checks": [
@@ -76,7 +76,7 @@
     },
     {
       "model": "random_forest",
-      "run_id": "4d773e1943ec4cca8747553d17c89188",
+      "run_id": "b2a56b8c050049308c0dab509405d2ff",
       "state": "pending_human_approval",
       "registry_version": "3",
       "checks": [
@@ -89,7 +89,7 @@
         {
           "check": "ece <= max",
           "passed": true,
-          "value": 0.013139988801049135,
+          "value": 0.013139988801049142,
           "limit": 0.05
         },
         {
@@ -108,7 +108,7 @@
     },
     {
       "model": "xgboost",
-      "run_id": "4e16ae7607bd4136915d96d6362048b9",
+      "run_id": "218cd944b3964d08b1dc94ea43f9776a",
       "state": "pending_human_approval",
       "registry_version": "4",
       "checks": [
@@ -140,7 +140,7 @@
     },
     {
       "model": "lightgbm",
-      "run_id": "60fd0ab10c9b4beaaa6384553d1522cf",
+      "run_id": "2b2fffd3bab5417aa528b18e81b69592",
       "state": "pending_human_approval",
       "registry_version": "5",
       "checks": [
@@ -172,7 +172,7 @@
     },
     {
       "model": "catboost",
-      "run_id": "aca7430784bf43abbbde67a2a0480ac3",
+      "run_id": "4e2c57ca57194dd4a59579d1faf675fb",
       "state": "pending_human_approval",
       "registry_version": "6",
       "checks": [

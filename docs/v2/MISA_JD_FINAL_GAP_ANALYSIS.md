@@ -26,7 +26,7 @@
 
 | Skill | Status | Evidence path | Honest note |
 |---|---|---|---|
-| Python | FULLY_VERIFIED | `churn_v2/src/churn_v2/` (package); `churn_v2/tests/` (37 unit + 4 integration tests pass) | Python 3.11 package with typed modules. V2 code is AI-assisted |
+| Python | FULLY_VERIFIED | `churn_v2/src/churn_v2/` (package); `churn_v2/tests/` (41 unit + 4 integration tests pass) | Python 3.11 package with typed modules. V2 code is AI-assisted |
 | pandas | FULLY_VERIFIED | `churn_v2/src/churn_v2/analysis/statistics.py`, `data/validation.py`, `features/engineering.py` | Used for validation, EDA and feature engineering on 440,832 + 64,374 + 250,000 rows |
 | scikit-learn | FULLY_VERIFIED | `models/registry.py::build_pipeline`, `features/preprocessing.py::build_preprocessor`, `features/selection.py` | Fold-safe `Pipeline` / `ColumnTransformer`, custom `CorrelationFilter`, `RFECV`, `SelectFromModel`, calibration |
 | XGBoost | FULLY_VERIFIED | `models/registry.py::make_estimator`, `models/training.py::fit_final`; `docs/v2/results/kaggle/stage_hpo.csv` | Tuned with Optuna, early stopping on validation. It is the Kaggle-track final model, but its in-distribution AUC ≈ 1.0 is a label artefact — cite the external AUC 0.6582 instead |

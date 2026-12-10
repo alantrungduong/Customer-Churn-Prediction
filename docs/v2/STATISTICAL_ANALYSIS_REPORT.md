@@ -10,7 +10,7 @@ Code: `churn_v2.analysis.statistics`. Notebook: `churn_v2/notebooks/02_statistic
 | Same, mean view | Welch's t-test, Cohen's d | Unequal variances between groups | Normality is not met, but n is large (CLT), so it is reported as secondary |
 | Are categorical features associated with churn? | χ² test of independence, **Cramér's V** | Standard for contingency tables | All expected counts ≥ 5 (minimum is in the thousands) |
 | Non-linear dependence | Mutual information (nats) on a 50k sample | Captures non-monotone relationships | The kNN estimator is biased upward for continuous features with small true MI (see §4) |
-| Multiple testing | Holm (FWER) and Benjamini–Hochberg (FDR) | 10 tests per dataset | — |
+| Multiple testing | Holm (FWER) and Benjamini–Hochberg (FDR) | Applied within two families per dataset: 7 numeric tests and 3 categorical tests (pooling all 10 does not change any decision) | — |
 | Rates | Wilson 95% CI | Correct coverage near 0/1 (many segments are at 100%) | — |
 
 **Significance vs practical significance.** With n = 264,499, p-values are essentially 0 for every Kaggle feature. Conclusions are therefore based on effect sizes: |rank-biserial| < 0.1 negligible, < 0.3 small, < 0.5 medium, else large; Cramér's V uses the same cut-offs.

@@ -12,7 +12,7 @@
   - blocking promotion gate, approval states, audit trail, rollback, MLflow lineage adapter
   - EDA / statistics module and executed notebooks; DuckDB SQL analytics (Trino-compatible); PySpark Bronze→Gold pipeline with parity checks
   - experiment campaign (`experiments.py`, `post_model.py`)
-  - 37 unit + 4 integration tests
+  - 41 unit + 4 integration tests
 - `docs/v2/`: protocol, dataset card, data dictionary, reports for every phase, model card, risk register, approval policy, limitations, CV evidence, interview guide, audit.
 - `serving_pipeline/`: `service_config.py`, `benchmark_serving.py`, `tests/` (29 tests).
 - `model_pipeline/src/tests/unit/test_register_model.py`, `test_retraining_dag.py`.

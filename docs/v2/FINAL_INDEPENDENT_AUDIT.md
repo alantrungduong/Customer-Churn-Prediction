@@ -171,3 +171,25 @@ $ cd model_pipeline && PYTHONPATH=. ../.venv/Scripts/python.exe -m pytest src/te
   - The simulated locked-test result and the Kaggle external-shift result were reproduced from the saved bundles.
 - **Recommended before release (MEDIUM):** fix the over-stated controls and claims in F-02, F-03 and F-10 (wording changes are enough). Disclose F-06 and F-08. Fix the PSI bug in F-05 and the tautological test in F-07. F-04 and F-09 can be documented as known limitations if not fixed.
 - **After F-01 is fixed and the MEDIUM wording corrections are made,** V2 is fit to publish as a methodology and portfolio project, within the limitations it already documents.
+
+
+---
+
+## Maintainer remediation (added after the audit; not part of the independent review)
+
+| Finding | Action | Evidence |
+|---|---|---|
+| F-01 HIGH | `.gitignore` now keeps `docs/v2/results/**/*.csv`; 78 result CSVs are tracked | `.gitignore:224`, `git ls-files docs/v2/results` |
+| F-02 | Post-hoc test read goes through `TestSetGuard("descriptive_stability")` and is logged; TDL-004 and the evaluation report reworded | `post_model.py`, `splits.py`, `results/*/test_access_log.jsonl` |
+| F-03 | Gate now receives the real `validate_frame` result and champion metrics when a champion exists; claims reworded as a scripted demo with a file-based registry | `mlflow_adapter.py`; `VERIFIED_CV_CLAIMS.md` C12; `FINAL_EXPERIMENTAL_REPORT.md` |
+| F-04 | Legacy `ModelRegistry.promote_model` raises unless the version has an `approved_by` tag | `model_pipeline/src/mlflow_utils/model_registry.py` |
+| F-05 | Numeric dtypes always get numeric bins (midpoint edges for low cardinality); regression test added | `psi.py`; `tests/unit/test_statistics.py` |
+| F-06 | Optimism of single-validation reuse disclosed | `EXPERIMENTAL_PROTOCOL.md` §4b; `KNOWN_LIMITATIONS.md` L17 |
+| F-07 | Tautological test replaced by row-count spies; statistics tests added | `test_features_and_leakage.py`; `test_statistics.py` |
+| F-08 | Security gaps disclosed (no auth, no body limit, exception echo, unpinned pickle) | `SERVING_VALIDATION_AND_SECURITY_REPORT.md` §4; `KNOWN_LIMITATIONS.md` L16 |
+| F-09 | Provenance disclosed; stability and governance re-run from a clean tree (identical numbers); lock file added | `FINAL_EXPERIMENTAL_REPORT.md`; `churn_v2/requirements-lock.txt` |
+| F-10 | CV verbs changed to "Directed / Led / Defined"; AI-assistance line printed on every CV version, including the LaTeX one | `CV_*.md`, `CV_LATEX_READY.tex` |
+| F-11, F-12, F-13, F-15, F-16 | Wording and figures corrected (two test families; CatBoost nominal lead; 73.1% / 95.0% saturation; +0.0006 SMOTENC; non-dummy models; 264,499-row base for 51.1%; README reproduce block; alias help text) | respective files |
+| F-14, F-17–F-21 | Not changed (CI pins, legacy dev credentials, bootstrap B, reference-score choice, Yates correction, capacity policy); already disclosed or informational | `KNOWN_LIMITATIONS.md` |
+
+After remediation, all three suites pass: churn_v2 45, serving 29, model_pipeline 30 (104 total).
