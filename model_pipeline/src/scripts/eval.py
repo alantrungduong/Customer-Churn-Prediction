@@ -45,10 +45,14 @@ def save_predictions_with_probabilities(
     logger.info(f"Generating predictions for {len(X_eval)} samples...")
     
     
-    y_pred = model.predict(X_eval) 
-    
+    y_pred = model.predict(X_eval)
+    # P(churn = 1); requires a model logged after the probability-semantics fix
+    # (params declared in the signature), otherwise MLflow ignores the param.
+    p_churn = model.predict(X_eval, params={"return_probs": True})
+
     output_df = eval_data.copy()
     output_df['prediction'] = y_pred
+    output_df['probability_churn'] = p_churn
     
     output_path_obj = Path(output_path)
     output_path_obj.parent.mkdir(parents=True, exist_ok=True)
@@ -66,7 +70,7 @@ def save_predictions_with_probabilities(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Evaluate trained XGBoost model")
+    parser = argparse.ArgumentParser(description="Evaluate a trained churn model")
 
     parser.add_argument(
         "--config",
@@ -230,8 +234,10 @@ def main():
             if validation_passed:
                 logger.info("Model passed all threshold validations")
             else:
+                # The process exits non-zero after the MLflow run is closed
+                # (see end of main) so callers such as the retraining DAG fail
+                # the task and never register a model that missed thresholds.
                 logger.error("Model failed threshold validation")
-                # sys.exit(1)
 
 
         if args.output_path_prediction:
@@ -276,5 +282,10 @@ def main():
     
         logger.info("=" * 60)
 
+    if args.validate_thresholds and not validation_passed:  # type:ignore
+        return 1
+    return 0
+
+
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

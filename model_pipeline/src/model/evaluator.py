@@ -98,8 +98,9 @@ class ModelEvaluator:
                 failed_metrics.append((metric_name, actual_value, threshold_value))
 
         if validated_count == 0:
-            logger.warning("No configured thresholds matched available metrics. Skipping validation.")
-            return True
+            # Fail closed: a gate that checked nothing must not pass.
+            logger.error("No configured thresholds matched available metrics. Validation FAILED.")
+            return False
 
         if failed_metrics:
             for metric_name, actual_value, threshold_value in failed_metrics:

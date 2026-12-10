@@ -1,16 +1,28 @@
 """
 FastAPI main application
 """
+import logging
+import os
+import sys
+import time
+from contextlib import asynccontextmanager
+
+from dotenv import load_dotenv
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from contextlib import asynccontextmanager
-from routers import predict, health, monitor
-import logging
-import time
 from prometheus_client import make_asgi_app
-from metrics import HTTP_REQUESTS, HTTP_LATENCY
-from dotenv import load_dotenv
+
+# The service root (load_model.py, pre_processing.py, ...) must be importable
+# before the routers are imported, whatever the working directory is.
+_SERVICE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _SERVICE_ROOT not in sys.path:
+    sys.path.insert(0, _SERVICE_ROOT)
+
 load_dotenv()
+
+from load_model import ModelNotReadyError, get_model_adapter  # noqa: E402
+from metrics import HTTP_LATENCY, HTTP_REQUESTS  # noqa: E402
+from routers import health, monitor, predict  # noqa: E402
 
 # Configure logging
 logging.basicConfig(
@@ -41,8 +53,15 @@ async def lifespan(app: FastAPI):
     """Lifespan event handler for startup and shutdown"""
     # Startup
     logger.info("Starting Customer Churn Prediction API...")
-    logger.info("Model loaded successfully")
-    logger.info("API ready to serve predictions")
+    if os.getenv("CURRENT_DATA_PATH"):
+        logger.warning("CURRENT_DATA_PATH is no longer used; set PRODUCTION_LOG_PATH instead")
+    # Try to load the model eagerly. A failure does not stop the process:
+    # /health/ready reports 503 with the reason and retries the load.
+    try:
+        adapter = get_model_adapter()
+        logger.info(f"Model loaded: source={adapter.source} version={adapter.version}")
+    except ModelNotReadyError as exc:
+        logger.error(f"Model not loaded at startup: {exc}")
     yield
     # Shutdown
     logger.info("Shutting down API...")
@@ -51,7 +70,7 @@ async def lifespan(app: FastAPI):
 # Create FastAPI app
 app = FastAPI(
     title="Customer Churn Prediction API",
-    description="ML API for predicting customer churn using RandomForest model",
+    description="ML API for predicting customer churn (churn_v2 ModelBundle, MLflow pyfunc fallback)",
     version="1.0.0",
     docs_url="/docs",
     redoc_url="/redoc",
@@ -86,5 +105,6 @@ async def root():
         "message": "Customer Churn Prediction API",
         "version": "1.0.0",
         "docs": "/docs",
-        "health": "/health"
+        "health": "/health",
+        "ready": "/health/ready",
     }

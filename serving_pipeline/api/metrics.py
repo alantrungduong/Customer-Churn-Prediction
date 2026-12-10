@@ -35,6 +35,13 @@ BATCH_SIZE = Histogram(
     buckets=(1, 5, 10, 25, 50, 100, 250, 500, 1000),
 )
 
+PREDICTION_ERRORS = Counter(
+    "churn_prediction_errors_total",
+    "Records that could not be scored (no prediction is substituted)",
+    # endpoint: single | batch | customer_id ; reason: validation | model_not_ready | scoring
+    ["endpoint", "reason"],
+)
+
 FEAST_LOOKUPS = Counter(
     "feast_feature_lookups_total",
     "Feast online feature store lookups",

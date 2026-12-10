@@ -1,0 +1,11 @@
+{
+  "leader_by_auc": "random_forest",
+  "statistically_tied_with_leader": [
+    "random_forest",
+    "lightgbm",
+    "catboost",
+    "xgboost"
+  ],
+  "chosen": "xgboost",
+  "rule": "max val AUC; among models not significantly worse (paired bootstrap 95% CI), min val log loss then fit time"
+}
