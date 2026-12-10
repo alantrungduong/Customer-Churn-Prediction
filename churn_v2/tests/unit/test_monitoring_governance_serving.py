@@ -39,6 +39,13 @@ def test_psi_categorical_with_unseen_level():
     assert res["psi"] > 0.25 and "__OTHER__" in set(res["bins"]["bin"])
 
 
+def test_psi_with_scores_concentrated_near_one():
+    # regression: near-identical quantile edges used to produce duplicate bin labels
+    ref = pd.Series(np.r_[np.full(5000, 0.99991), np.linspace(0.99990, 0.99999, 5000), rng.uniform(0, 1, 500)])
+    spec = fit_bins(ref)
+    assert np.isfinite(psi(spec, ref)["psi"])
+
+
 def test_reference_bins_are_fixed():
     ref = pd.Series(rng.normal(size=1000))
     spec = fit_bins(ref)

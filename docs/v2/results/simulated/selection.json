@@ -1,0 +1,11 @@
+{
+  "leader_by_auc": "catboost",
+  "statistically_tied_with_leader": [
+    "catboost",
+    "xgboost",
+    "logistic_regression",
+    "lightgbm"
+  ],
+  "chosen": "logistic_regression",
+  "rule": "max val AUC; among models not significantly worse (paired bootstrap 95% CI), min val log loss then fit time"
+}

@@ -1,0 +1,5 @@
+{
+  "model": "xgboost",
+  "chosen_method": "none",
+  "rule": "min validation log loss; keep 'none' unless improvement > 0.001"
+}

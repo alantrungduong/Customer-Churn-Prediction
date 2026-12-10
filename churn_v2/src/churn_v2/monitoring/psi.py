@@ -58,7 +58,8 @@ def fit_bins(ref: pd.Series, n_bins: int = 10, eps: float = 1e-4) -> BinSpec:
 def _counts(s: pd.Series, spec: BinSpec) -> pd.Series:
     s = pd.Series(s)
     if spec.kind == "numeric":
-        labels = [f"[{spec.edges[i]:.4g}, {spec.edges[i + 1]:.4g})" for i in range(len(spec.edges) - 1)]
+        # bin index prefix keeps labels unique even when edges round to the same text
+        labels = [f"b{i:02d}[{spec.edges[i]:.6g}, {spec.edges[i + 1]:.6g})" for i in range(len(spec.edges) - 1)]
         num = pd.to_numeric(s, errors="coerce")
         cut = pd.cut(num, spec.edges, labels=labels, right=False, include_lowest=True).astype(object)
         cut = cut.where(num.notna(), MISSING)

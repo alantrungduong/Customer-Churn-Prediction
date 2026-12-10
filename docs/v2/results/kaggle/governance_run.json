@@ -1,0 +1,229 @@
+{
+  "tracking_uri": "file:///D:/IUH/Y4_HK2_2025_2026/CNM/final/CNM_CHURN_RETURN/churn_v2/mlruns",
+  "policy": {
+    "min_roc_auc": 0.7,
+    "max_ece": 0.05,
+    "max_brier": null,
+    "max_score_psi_vs_reference": 0.25,
+    "require_data_validation_pass": true,
+    "min_auc_improvement_over_champion": 0.0,
+    "require_significant_improvement": false
+  },
+  "decisions": [
+    {
+      "model": "logistic_regression",
+      "run_id": "a46538219b7f48d8b403d6650ab8b84c",
+      "state": "pending_human_approval",
+      "registry_version": "1",
+      "checks": [
+        {
+          "check": "roc_auc >= min",
+          "passed": true,
+          "value": 0.9600960545928825,
+          "limit": 0.7
+        },
+        {
+          "check": "ece <= max",
+          "passed": true,
+          "value": 0.012837668716188914,
+          "limit": 0.05
+        },
+        {
+          "check": "data validation passed",
+          "passed": true,
+          "value": true,
+          "limit": true
+        },
+        {
+          "check": "score PSI <= max",
+          "passed": true,
+          "value": 0.00024713456507325504,
+          "limit": 0.25
+        }
+      ]
+    },
+    {
+      "model": "decision_tree",
+      "run_id": "6bc659a1896440d39a83d6fb7daf4861",
+      "state": "pending_human_approval",
+      "registry_version": "2",
+      "checks": [
+        {
+          "check": "roc_auc >= min",
+          "passed": true,
+          "value": 0.9997756866033164,
+          "limit": 0.7
+        },
+        {
+          "check": "ece <= max",
+          "passed": true,
+          "value": 0.0002607684641524983,
+          "limit": 0.05
+        },
+        {
+          "check": "data validation passed",
+          "passed": true,
+          "value": true,
+          "limit": true
+        },
+        {
+          "check": "score PSI <= max",
+          "passed": true,
+          "value": 1.510502670636204e-06,
+          "limit": 0.25
+        }
+      ]
+    },
+    {
+      "model": "random_forest",
+      "run_id": "c34dab8f3d4c48e2b3ab1bceecb7471a",
+      "state": "pending_human_approval",
+      "registry_version": "3",
+      "checks": [
+        {
+          "check": "roc_auc >= min",
+          "passed": true,
+          "value": 0.9999995966089062,
+          "limit": 0.7
+        },
+        {
+          "check": "ece <= max",
+          "passed": true,
+          "value": 0.0014673106490450997,
+          "limit": 0.05
+        },
+        {
+          "check": "data validation passed",
+          "passed": true,
+          "value": true,
+          "limit": true
+        },
+        {
+          "check": "score PSI <= max",
+          "passed": true,
+          "value": 0.00014554388107709435,
+          "limit": 0.25
+        }
+      ]
+    },
+    {
+      "model": "xgboost",
+      "run_id": "5003b95fee9a4f78aae9617c96856d59",
+      "state": "pending_human_approval",
+      "registry_version": "4",
+      "checks": [
+        {
+          "check": "roc_auc >= min",
+          "passed": true,
+          "value": 0.9999987702627166,
+          "limit": 0.7
+        },
+        {
+          "check": "ece <= max",
+          "passed": true,
+          "value": 0.00017865387142407472,
+          "limit": 0.05
+        },
+        {
+          "check": "data validation passed",
+          "passed": true,
+          "value": true,
+          "limit": true
+        },
+        {
+          "check": "score PSI <= max",
+          "passed": true,
+          "value": 0.00012679377401356788,
+          "limit": 0.25
+        }
+      ]
+    },
+    {
+      "model": "lightgbm",
+      "run_id": "71b794e0eb584e5688a9e8ff8afe0c36",
+      "state": "pending_human_approval",
+      "registry_version": "5",
+      "checks": [
+        {
+          "check": "roc_auc >= min",
+          "passed": true,
+          "value": 0.9999993571827838,
+          "limit": 0.7
+        },
+        {
+          "check": "ece <= max",
+          "passed": true,
+          "value": 0.0006322348550043341,
+          "limit": 0.05
+        },
+        {
+          "check": "data validation passed",
+          "passed": true,
+          "value": true,
+          "limit": true
+        },
+        {
+          "check": "score PSI <= max",
+          "passed": true,
+          "value": 9.23537040417282e-05,
+          "limit": 0.25
+        }
+      ]
+    },
+    {
+      "model": "catboost",
+      "run_id": "052cc21508584f29b6e3ad5f4ce523cf",
+      "state": "pending_human_approval",
+      "registry_version": "6",
+      "checks": [
+        {
+          "check": "roc_auc >= min",
+          "passed": true,
+          "value": 0.9999990599962736,
+          "limit": 0.7
+        },
+        {
+          "check": "ece <= max",
+          "passed": true,
+          "value": 0.000666817493846281,
+          "limit": 0.05
+        },
+        {
+          "check": "data validation passed",
+          "passed": true,
+          "value": true,
+          "limit": true
+        },
+        {
+          "check": "score PSI <= max",
+          "passed": true,
+          "value": 0.00017604016093389796,
+          "limit": 0.25
+        }
+      ]
+    }
+  ],
+  "approval_demo": {
+    "rolled_back_to": "4",
+    "final_champion": "4"
+  },
+  "audit_events": [
+    "gate_decision",
+    "registered",
+    "gate_decision",
+    "registered",
+    "gate_decision",
+    "registered",
+    "gate_decision",
+    "registered",
+    "gate_decision",
+    "registered",
+    "gate_decision",
+    "registered",
+    "approved",
+    "promoted",
+    "approved",
+    "promoted",
+    "rolled_back"
+  ]
+}

@@ -1,3 +1,84 @@
+# Customer Churn Prediction V2 — Leakage-Safe Data Science & End-to-End MLOps
+
+> **V2 (branch `feature/advanced-data-science-v2`)** adds a rigorously evaluated data-science layer (`churn_v2/`) on top of the original team MLOps system (documented further below as *V1*). All V2 numbers come from files in [`docs/v2/results/`](docs/v2/results/) produced by the committed code. V2 was implemented with AI assistance; see [`docs/v2/CONTRIBUTION_AND_AI_ASSISTANCE_LOG.md`](docs/v2/CONTRIBUTION_AND_AI_ASSISTANCE_LOG.md).
+
+## V2 at a glance
+
+| | |
+|---|---|
+| **Business problem** | Rank customers by churn risk for a retention campaign. Missed churners are assumed to cost 5× a wasted contact; this is an illustrative assumption and is documented. |
+| **ML problem** | Binary classification on **cross-sectional snapshots** (no prediction timestamp), so this is not future churn forecasting. |
+| **Data** | (1) Public Kaggle *customer-churn-data* (SHA-256 verified, not redistributed). (2) A project simulator with a **known true churn probability**. The two are evaluated separately. |
+| **Key data finding** | The Kaggle training file is labelled by deterministic rules (e.g. Monthly contract, support calls > 5, age > 50 ⇒ 100% churn), and the testing file follows different rules. In-distribution AUC ≈ 1.0 is therefore an artefact; the testing file is used as an **external distribution-shift test**. |
+| **Protocol** | 60/15/10/15 train / validation / calibration / locked test with hash manifests. CV, HPO and feature selection on train only; selection, early stopping, calibration choice and threshold on validation; test opened once through `TestSetGuard`. ([protocol](docs/v2/EXPERIMENTAL_PROTOCOL.md)) |
+| **Tests** | 100 automated tests pass (churn_v2 41, serving 29, legacy model pipeline 30). |
+
+## Verified results
+
+| Result | Value | Source |
+|---|---|---|
+| Simulated track, locked test (Logistic Regression) | ROC-AUC **0.6668** [0.658, 0.675] vs Bayes-optimal 0.6674; Brier 0.2254 vs 0.2251; ECE 0.009; mean \|p̂ − p_true\| **0.013** | `docs/v2/results/simulated/final_results.json` |
+| Feature selection vs ground truth | L1-logistic selects exactly the 5 true signal features in every fold (Jaccard 1.00) at no AUC cost; MI selection is unstable (0.54) | `docs/v2/results/simulated/stage_features.csv` |
+| Statistical tests vs ground truth | Mann–Whitney / χ² with Holm correction: 10/10 correct signal/noise decisions | `docs/v2/STATISTICAL_ANALYSIS_REPORT.md` |
+| External shift (Kaggle model on the testing file) | AUC 1.000 internal → **0.658** external; ECE 0.0001 → **0.495**; mean predicted 0.969 vs observed 0.474 | `docs/v2/results/kaggle/final_results.json` |
+| Label-free shift detection | Score PSI **1.21** (major); support_calls CSI 0.38, payment_delay CSI 0.27 → alert, "retrain challenger, do not auto-promote" | `docs/v2/results/kaggle/stability_summary.json` |
+| Imbalance | Resampling/weighting never improved AUC or PR-AUC; at 12.7% prevalence it doubled the Brier score; threshold moving achieves the same best F1 | `docs/v2/results/simulated/stage_imbalance.csv` |
+| Drift stream (30 simulated days) | First alert on day 6; negative-control feature never alerts; AUC stable while ECE rises 0.013 → 0.083 | `docs/v2/results/simulated/monitoring_stream_daily.csv` |
+| Simulation-based backtest | Rolling-window retraining keeps ECE 0.024 vs 0.063 for a frozen model (last 5 days) | `docs/v2/results/simulated/temporal_validation.json` |
+| SQL / PySpark | SQL features = pandas (max diff 0.0); Spark Bronze→Gold = pandas (max diff 8.9e-16) | `docs/v2/results/sql/`, `results/spark_pipeline_results.json` |
+| Serving (in-process, no network) | p50 23–26 ms per request; 1,000-record batch in 0.09–0.12 s; the 1,000-record limit is a configuration setting | `docs/v2/results/serving_benchmark_*.json` |
+
+![Model comparison](docs/v2/figures/model_comparison.png)
+![Calibration internal vs external](docs/v2/figures/calibration_internal_vs_external_kaggle.png)
+![Monitoring stream](docs/v2/figures/monitoring_stream_simulated.png)
+
+## Methodology map
+
+| Topic | Report |
+|---|---|
+| Dataset, quality, dictionary | [DATASET_CARD](docs/v2/DATASET_CARD.md) · [DATA_QUALITY_REPORT](docs/v2/DATA_QUALITY_REPORT.md) · [DATA_DICTIONARY](docs/v2/DATA_DICTIONARY.md) |
+| EDA & statistics | [EDA_REPORT](docs/v2/EDA_REPORT.md) · [STATISTICAL_ANALYSIS_REPORT](docs/v2/STATISTICAL_ANALYSIS_REPORT.md) · notebooks in `churn_v2/notebooks/` |
+| Features | [FEATURE_ENGINEERING_REPORT](docs/v2/FEATURE_ENGINEERING_REPORT.md) · [FEATURE_SELECTION_REPORT](docs/v2/FEATURE_SELECTION_REPORT.md) |
+| Modelling | [MODEL_TRAINING_REPORT](docs/v2/MODEL_TRAINING_REPORT.md) · [HYPERPARAMETER_OPTIMIZATION_REPORT](docs/v2/HYPERPARAMETER_OPTIMIZATION_REPORT.md) · [MODEL_COMPARISON_REPORT](docs/v2/MODEL_COMPARISON_REPORT.md) |
+| Evaluation, calibration, thresholds | [MODEL_EVALUATION_REPORT](docs/v2/MODEL_EVALUATION_REPORT.md) · [MODEL_CALIBRATION_REPORT](docs/v2/MODEL_CALIBRATION_REPORT.md) · [CLASS_IMBALANCE_AND_THRESHOLD_REPORT](docs/v2/CLASS_IMBALANCE_AND_THRESHOLD_REPORT.md) |
+| XAI & fairness | [EXPLAINABLE_AI_REPORT](docs/v2/EXPLAINABLE_AI_REPORT.md) · [MODEL_FAIRNESS_REPORT](docs/v2/MODEL_FAIRNESS_REPORT.md) |
+| Stability, drift, stress, temporal | [MODEL_STABILITY_REPORT](docs/v2/MODEL_STABILITY_REPORT.md) · [DRIFT_MONITORING_REPORT](docs/v2/DRIFT_MONITORING_REPORT.md) · [STRESS_TEST_REPORT](docs/v2/STRESS_TEST_REPORT.md) · [TEMPORAL_VALIDATION_AND_BACKTESTING_REPORT](docs/v2/TEMPORAL_VALIDATION_AND_BACKTESTING_REPORT.md) |
+| SQL, Spark, Feature Store | [SQL_ANALYTICS_REPORT](docs/v2/SQL_ANALYTICS_REPORT.md) · [PYSPARK_DATA_PROCESSING_REPORT](docs/v2/PYSPARK_DATA_PROCESSING_REPORT.md) · [FEATURE_STORE_VALIDATION_REPORT](docs/v2/FEATURE_STORE_VALIDATION_REPORT.md) |
+| Governance | [MODEL_CARD](docs/v2/MODEL_CARD.md) · [MODEL_VALIDATION_REPORT](docs/v2/MODEL_VALIDATION_REPORT.md) · [MODEL_APPROVAL_POLICY](docs/v2/MODEL_APPROVAL_POLICY.md) · [MODEL_RISK_REGISTER](docs/v2/MODEL_RISK_REGISTER.md) · [MODEL_LIMITATIONS](docs/v2/MODEL_LIMITATIONS.md) |
+| Architecture, serving, tests | [SYSTEM_ARCHITECTURE_V2](docs/v2/SYSTEM_ARCHITECTURE_V2.md) · [SERVING_VALIDATION_AND_SECURITY_REPORT](docs/v2/SERVING_VALIDATION_AND_SECURITY_REPORT.md) · [TEST_AND_VALIDATION_REPORT](docs/v2/TEST_AND_VALIDATION_REPORT.md) |
+| Summary & limits | [FINAL_EXPERIMENTAL_REPORT](docs/v2/FINAL_EXPERIMENTAL_REPORT.md) · [KNOWN_LIMITATIONS](docs/v2/KNOWN_LIMITATIONS.md) · [CHANGELOG_V2](docs/v2/CHANGELOG_V2.md) |
+
+## Reproduce
+
+```bash
+uv venv .venv --python 3.11 && uv pip install --python .venv/Scripts/python.exe -e "churn_v2[dev,spark,tracking]"
+CHURN_V2_ALLOW_DOWNLOAD=1 python -m churn_v2.pipelines.prepare_data      # downloads + verifies the Kaggle files
+python -m churn_v2.pipelines.run_eda
+bash churn_v2/run_track.sh simulated && bash churn_v2/run_track.sh kaggle
+cd churn_v2 && python -m pytest tests
+```
+Full guide: [REPRODUCIBILITY_GUIDE](docs/v2/REPRODUCIBILITY_GUIDE.md).
+
+## Serving API (V2 response)
+
+```bash
+curl -X POST localhost:8000/predict/ -H "Content-Type: application/json" -d '{"Age":30,"Gender":"Female","Tenure":39,"Usage_Frequency":14,"Support_Calls":5,"Payment_Delay":18,"Subscription_Type":"Standard","Contract_Length":"Annual","Total_Spend":932.0,"Last_Interaction":17}'
+# -> {"probability_churn": ..., "predicted_class": 0|1, "confidence": ..., "threshold": ..., "model_source": "...", "model_version": "..."}
+```
+Set `CHURN_V2_BUNDLE_PATH` to a `final_bundle.joblib`. Batch responses report per-record status, and failed records are never defaulted to "no churn".
+
+## Limitations (short)
+
+No real customer data; no real timestamps (temporal validation is simulation-based); the Docker/Kafka/Airflow/Trino/Feast stack and the GitHub Actions workflows were **not executed** for V2; SQL ran on DuckDB; fairness metrics are descriptive. See [KNOWN_LIMITATIONS](docs/v2/KNOWN_LIMITATIONS.md). This is **not** a credit-scoring project.
+
+## Attribution & licence
+
+Original MLOps system: upstream `aio2025-mlops-project01` (ThuanNaN) and the CNM team repository (see git history). Licensed under Apache-2.0 ([LICENSE](LICENSE)). The Kaggle dataset is not redistributed here; obtain it from Kaggle under its own terms.
+
+---
+
+# V1 documentation (original team system)
+
 # MLOps End-to-End: Customer Churn Prediction System
 
 [![Python](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/downloads/release/python-3110/)

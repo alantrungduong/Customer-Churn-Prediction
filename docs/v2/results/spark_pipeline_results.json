@@ -1,0 +1,227 @@
+{
+  "hardware": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+    "cpu_count": 12,
+    "spark_master": "local[4]",
+    "spark_version": "3.5.4"
+  },
+  "datasets": {
+    "kaggle_train": {
+      "dq": {
+        "raw_rows": 440833,
+        "valid_rows": 440832,
+        "quarantined_rows": 0,
+        "distinct_ids_valid": 440832,
+        "null_cells_valid": 0
+      },
+      "parity_with_pandas": {
+        "rows_pandas": 440832,
+        "rows_spark": 440832,
+        "same_ids": true,
+        "max_abs_diff_numeric": {
+          "age": 0.0,
+          "tenure_months": 0.0,
+          "usage_frequency": 0.0,
+          "support_calls": 0.0,
+          "payment_delay_days": 0.0,
+          "total_spend": 0.0,
+          "last_interaction_days": 0.0,
+          "tenure_age_ratio": 0.0,
+          "spend_per_usage": 0.0,
+          "support_calls_per_tenure": 0.0,
+          "avg_monthly_spend": 0.0,
+          "log_total_spend": 8.881784197001252e-16,
+          "calls_x_delay": 0.0,
+          "engagement_recency": 0.0
+        },
+        "categorical_mismatches": {
+          "gender": 0,
+          "subscription_type": 0,
+          "contract_length": 0,
+          "tenure_group": 0,
+          "spend_group": 0
+        },
+        "target_mismatches": 0
+      },
+      "segment_aggregates": [
+        {
+          "contract_length": "Monthly",
+          "subscription_type": "Standard",
+          "n": 28985,
+          "churners": 28985,
+          "churn_rate": 1.0
+        },
+        {
+          "contract_length": "Monthly",
+          "subscription_type": "Premium",
+          "n": 29069,
+          "churners": 29069,
+          "churn_rate": 1.0
+        },
+        {
+          "contract_length": "Monthly",
+          "subscription_type": "Basic",
+          "n": 29050,
+          "churners": 29050,
+          "churn_rate": 1.0
+        },
+        {
+          "contract_length": "Quarterly",
+          "subscription_type": "Basic",
+          "n": 56621,
+          "churners": 26945,
+          "churn_rate": 0.4759
+        },
+        {
+          "contract_length": "Annual",
+          "subscription_type": "Basic",
+          "n": 57355,
+          "churners": 27215,
+          "churn_rate": 0.4745
+        },
+        {
+          "contract_length": "Quarterly",
+          "subscription_type": "Standard",
+          "n": 60128,
+          "churners": 27357,
+          "churn_rate": 0.455
+        },
+        {
+          "contract_length": "Annual",
+          "subscription_type": "Standard",
+          "n": 60015,
+          "churners": 27274,
+          "churn_rate": 0.4545
+        },
+        {
+          "contract_length": "Annual",
+          "subscription_type": "Premium",
+          "n": 59828,
+          "churners": 27157,
+          "churn_rate": 0.4539
+        },
+        {
+          "contract_length": "Quarterly",
+          "subscription_type": "Premium",
+          "n": 59781,
+          "churners": 26947,
+          "churn_rate": 0.4508
+        }
+      ],
+      "runtime_seconds": {
+        "spark_end_to_end_incl_toPandas": 27.95,
+        "pandas_equivalent": 1.0
+      },
+      "gold_partitions": 8
+    },
+    "kaggle_test": {
+      "dq": {
+        "raw_rows": 64374,
+        "valid_rows": 64374,
+        "quarantined_rows": 0,
+        "distinct_ids_valid": 64374,
+        "null_cells_valid": 0
+      },
+      "parity_with_pandas": {
+        "rows_pandas": 64374,
+        "rows_spark": 64374,
+        "same_ids": true,
+        "max_abs_diff_numeric": {
+          "age": 0.0,
+          "tenure_months": 0.0,
+          "usage_frequency": 0.0,
+          "support_calls": 0.0,
+          "payment_delay_days": 0.0,
+          "total_spend": 0.0,
+          "last_interaction_days": 0.0,
+          "tenure_age_ratio": 0.0,
+          "spend_per_usage": 0.0,
+          "support_calls_per_tenure": 0.0,
+          "avg_monthly_spend": 0.0,
+          "log_total_spend": 8.881784197001252e-16,
+          "calls_x_delay": 0.0,
+          "engagement_recency": 0.0
+        },
+        "categorical_mismatches": {
+          "gender": 0,
+          "subscription_type": 0,
+          "contract_length": 0,
+          "tenure_group": 0,
+          "spend_group": 0
+        },
+        "target_mismatches": 0
+      },
+      "segment_aggregates": [
+        {
+          "contract_length": "Monthly",
+          "subscription_type": "Basic",
+          "n": 7373,
+          "churners": 3842,
+          "churn_rate": 0.5211
+        },
+        {
+          "contract_length": "Monthly",
+          "subscription_type": "Standard",
+          "n": 7348,
+          "churners": 3810,
+          "churn_rate": 0.5185
+        },
+        {
+          "contract_length": "Monthly",
+          "subscription_type": "Premium",
+          "n": 7409,
+          "churners": 3769,
+          "churn_rate": 0.5087
+        },
+        {
+          "contract_length": "Annual",
+          "subscription_type": "Basic",
+          "n": 7148,
+          "churners": 3369,
+          "churn_rate": 0.4713
+        },
+        {
+          "contract_length": "Annual",
+          "subscription_type": "Standard",
+          "n": 7187,
+          "churners": 3297,
+          "churn_rate": 0.4587
+        },
+        {
+          "contract_length": "Annual",
+          "subscription_type": "Premium",
+          "n": 7075,
+          "churners": 3229,
+          "churn_rate": 0.4564
+        },
+        {
+          "contract_length": "Quarterly",
+          "subscription_type": "Basic",
+          "n": 6930,
+          "churners": 3145,
+          "churn_rate": 0.4538
+        },
+        {
+          "contract_length": "Quarterly",
+          "subscription_type": "Standard",
+          "n": 6967,
+          "churners": 3070,
+          "churn_rate": 0.4406
+        },
+        {
+          "contract_length": "Quarterly",
+          "subscription_type": "Premium",
+          "n": 6937,
+          "churners": 2962,
+          "churn_rate": 0.427
+        }
+      ],
+      "runtime_seconds": {
+        "spark_end_to_end_incl_toPandas": 5.96,
+        "pandas_equivalent": 0.14
+      },
+      "gold_partitions": 8
+    }
+  }
+}
