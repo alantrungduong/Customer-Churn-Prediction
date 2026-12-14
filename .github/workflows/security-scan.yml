@@ -22,10 +22,10 @@ jobs:
     name: Filesystem & deps scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Trivy filesystem scan
-        uses: aquasecurity/trivy-action@v0.35.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -37,7 +37,7 @@ jobs:
 
       - name: Upload SARIF (filesystem)
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         continue-on-error: true
         with:
           sarif_file: trivy-fs.sarif
@@ -45,7 +45,7 @@ jobs:
 
       - name: Upload filesystem scan artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: trivy-fs-sarif
           path: trivy-fs.sarif
@@ -72,13 +72,13 @@ jobs:
             dockerfile: data-simulator/Dockerfile
             build_contexts: ""
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Build local image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ${{ matrix.image.context }}
           file: ${{ matrix.image.dockerfile }}
@@ -89,7 +89,7 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.image.name }}
 
       - name: Trivy image scan
-        uses: aquasecurity/trivy-action@v0.35.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: churn-${{ matrix.image.name }}:scan
           format: sarif
@@ -100,7 +100,7 @@ jobs:
 
       - name: Upload SARIF (image)
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         continue-on-error: true
         with:
           sarif_file: trivy-${{ matrix.image.name }}.sarif
@@ -108,7 +108,7 @@ jobs:
 
       - name: Upload image scan artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: trivy-image-${{ matrix.image.name }}-sarif
           path: trivy-${{ matrix.image.name }}.sarif
