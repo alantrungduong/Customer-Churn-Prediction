@@ -1,0 +1,127 @@
+{
+  "alerts_total": 85,
+  "alerts_by_severity": {
+    "critical": 3,
+    "high": 37,
+    "medium": 37,
+    "low": 8
+  },
+  "unique_cves_by_severity": {
+    "critical": 3,
+    "high": 24,
+    "medium": 33,
+    "low": 6
+  },
+  "unique_cves_total": 66,
+  "unique_package_versions": 12,
+  "alerts_by_category": {
+    "trivy-fs": 61,
+    "trivy-image-serving-api": 24
+  },
+  "alerts_by_location_class": {
+    "repo-manifest (fs scan)": 61,
+    "image: python site-packages": 21,
+    "image: OS package / other": 3
+  },
+  "alerts_by_rule_type": {
+    "LanguageSpecificPackageVulnerability": 85
+  },
+  "alerts_fix_available": 85,
+  "alerts_no_fix": 0,
+  "crit_high_by_package": [
+    {
+      "package": "apache-airflow",
+      "installed": "3.1.5",
+      "alerts": 11,
+      "unique_cves": 11,
+      "critical": 3,
+      "categories": [
+        "trivy-fs"
+      ],
+      "fixed": [
+        "3.3.1"
+      ]
+    },
+    {
+      "package": "pyasn1",
+      "installed": "0.6.1",
+      "alerts": 18,
+      "unique_cves": 9,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "0.6.5"
+      ]
+    },
+    {
+      "package": "sqlparse",
+      "installed": "0.5.5",
+      "alerts": 6,
+      "unique_cves": 3,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "0.6.0"
+      ]
+    },
+    {
+      "package": "fsspec",
+      "installed": "2025.12.0",
+      "alerts": 2,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "2026.6.0"
+      ]
+    },
+    {
+      "package": "jaraco.context",
+      "installed": "5.3.0",
+      "alerts": 1,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "6.1.0"
+      ]
+    },
+    {
+      "package": "setuptools",
+      "installed": "70.3.0",
+      "alerts": 1,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "78.1.1"
+      ]
+    },
+    {
+      "package": "wheel",
+      "installed": "0.45.1",
+      "alerts": 1,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "0.46.2"
+      ]
+    }
+  ]
+}

@@ -222,3 +222,6 @@ churn_v2/mlruns/
 # Small, reviewed result tables are committed
 !docs/v2/results/*.csv
 !docs/v2/results/**/*.csv
+
+# security audit evidence (CVE tables)
+!docs/v2/security/*.csv

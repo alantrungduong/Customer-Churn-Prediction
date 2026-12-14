@@ -1,0 +1,14 @@
+{
+  "feast_version": "0.69.0",
+  "online_store": "sqlite (local) - Redis NOT exercised",
+  "workload": "500 simulated Gold-shaped rows (controlled)",
+  "apply_returncode": 0,
+  "materialize_returncode": 0,
+  "online_rows": 50,
+  "online_null_numeric_cells": 0,
+  "online_offline_max_abs_diff_numeric": 3.417968741814548e-05,
+  "online_offline_categorical_mismatches": 0,
+  "pit_entity_after_feature_ts_nonnull": 10,
+  "pit_entity_before_feature_ts_nonnull": 0,
+  "note": "Float32 storage explains numeric diffs ~1e-5; PIT check: entities timestamped before the feature row receive no value (no future leakage)."
+}

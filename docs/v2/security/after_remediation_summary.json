@@ -1,0 +1,58 @@
+{
+  "alerts_total": 45,
+  "alerts_by_severity": {
+    "critical": 3,
+    "high": 9,
+    "medium": 29,
+    "low": 4
+  },
+  "unique_cves_by_severity": {
+    "critical": 3,
+    "high": 9,
+    "medium": 29,
+    "low": 4
+  },
+  "unique_cves_total": 45,
+  "unique_package_versions": 2,
+  "alerts_by_category": {
+    "trivy-fs": 42,
+    "trivy-image-serving-api": 3
+  },
+  "alerts_by_location_class": {
+    "repo-manifest (fs scan)": 42,
+    "image: OS package / other": 3
+  },
+  "alerts_by_rule_type": {
+    "LanguageSpecificPackageVulnerability": 45
+  },
+  "alerts_fix_available": 45,
+  "alerts_no_fix": 0,
+  "crit_high_by_package": [
+    {
+      "package": "apache-airflow",
+      "installed": "3.1.5",
+      "alerts": 11,
+      "unique_cves": 11,
+      "critical": 3,
+      "categories": [
+        "trivy-fs"
+      ],
+      "fixed": [
+        "3.3.1"
+      ]
+    },
+    {
+      "package": "setuptools",
+      "installed": "70.3.0",
+      "alerts": 1,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "78.1.1"
+      ]
+    }
+  ]
+}

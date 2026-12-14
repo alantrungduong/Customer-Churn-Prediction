@@ -9,7 +9,7 @@ s3fs>=2024.1.0
 
 # Feature store
 # feast 0.58.0 requires numpy>=2.0.0
-feast==0.58.0
+feast==0.69.0  # must match serving_pipeline (Redis online-store key format)
 redis==5.0.4
 
 # Data processing — all pinned to numpy 2.x compatible versions

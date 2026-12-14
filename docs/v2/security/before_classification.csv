@@ -1,0 +1,6 @@
+class,alerts,unique_cves,critical,high
+serving runtime transitive,590,295,30,298
+base image OS package,142,23,0,23
+infra manifest direct,80,78,14,25
+serving runtime direct,60,30,12,24
+build-time tooling (pip/setuptools/wheel),26,10,0,7

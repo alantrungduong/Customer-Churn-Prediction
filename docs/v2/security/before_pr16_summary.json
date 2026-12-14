@@ -1,0 +1,606 @@
+{
+  "alerts_total": 898,
+  "alerts_by_severity": {
+    "critical": 56,
+    "high": 377,
+    "medium": 323,
+    "low": 142
+  },
+  "unique_cves_by_severity": {
+    "critical": 26,
+    "high": 181,
+    "medium": 150,
+    "low": 52
+  },
+  "unique_cves_total": 409,
+  "unique_package_versions": 55,
+  "alerts_by_category": {
+    "trivy-fs": 413,
+    "trivy-image-serving-api": 377,
+    "trivy-image-data-simulator": 66,
+    "trivy-image-serving-ui": 42
+  },
+  "alerts_by_location_class": {
+    "repo-manifest (fs scan)": 413,
+    "image: python site-packages": 343,
+    "image: OS package / other": 142
+  },
+  "alerts_by_rule_type": {
+    "LanguageSpecificPackageVulnerability": 756,
+    "OsPackageVulnerability": 142
+  },
+  "alerts_fix_available": 898,
+  "alerts_no_fix": 0,
+  "crit_high_by_package": [
+    {
+      "package": "pillow",
+      "installed": "12.0.0",
+      "alerts": 84,
+      "unique_cves": 42,
+      "critical": 10,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "13.0.0"
+      ]
+    },
+    {
+      "package": "nltk",
+      "installed": "3.9.2",
+      "alerts": 74,
+      "unique_cves": 37,
+      "critical": 8,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "3.9.4"
+      ]
+    },
+    {
+      "package": "mlflow",
+      "installed": "3.8.1",
+      "alerts": 24,
+      "unique_cves": 12,
+      "critical": 8,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "3.9.0rc0"
+      ]
+    },
+    {
+      "package": "mlflow",
+      "installed": "3.5.0",
+      "alerts": 16,
+      "unique_cves": 16,
+      "critical": 6,
+      "categories": [
+        "trivy-fs"
+      ],
+      "fixed": [
+        "3.9.0rc0"
+      ]
+    },
+    {
+      "package": "feast",
+      "installed": "0.58.0",
+      "alerts": 6,
+      "unique_cves": 2,
+      "critical": 6,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "0.67.0"
+      ]
+    },
+    {
+      "package": "apache-airflow",
+      "installed": "3.1.5",
+      "alerts": 11,
+      "unique_cves": 11,
+      "critical": 3,
+      "categories": [
+        "trivy-fs"
+      ],
+      "fixed": [
+        "3.3.1"
+      ]
+    },
+    {
+      "package": "cryptography",
+      "installed": "46.0.3",
+      "alerts": 15,
+      "unique_cves": 5,
+      "critical": 3,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "50.0.0"
+      ]
+    },
+    {
+      "package": "GitPython",
+      "installed": "3.1.45",
+      "alerts": 58,
+      "unique_cves": 29,
+      "critical": 2,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "3.2.1"
+      ]
+    },
+    {
+      "package": "PyJWT",
+      "installed": "2.10.1",
+      "alerts": 12,
+      "unique_cves": 6,
+      "critical": 2,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "2.14.0"
+      ]
+    },
+    {
+      "package": "feast",
+      "installed": "0.39.1",
+      "alerts": 3,
+      "unique_cves": 3,
+      "critical": 2,
+      "categories": [
+        "trivy-fs"
+      ],
+      "fixed": [
+        "0.67.0"
+      ]
+    },
+    {
+      "package": "anyio",
+      "installed": "4.12.0",
+      "alerts": 2,
+      "unique_cves": 1,
+      "critical": 2,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "4.14.2"
+      ]
+    },
+    {
+      "package": "brotli",
+      "installed": "1.2.0",
+      "alerts": 2,
+      "unique_cves": 1,
+      "critical": 2,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "1.2.1"
+      ]
+    },
+    {
+      "package": "certifi",
+      "installed": "2025.11.12",
+      "alerts": 2,
+      "unique_cves": 1,
+      "critical": 2,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "2026.10.18"
+      ]
+    },
+    {
+      "package": "pyasn1",
+      "installed": "0.6.1",
+      "alerts": 18,
+      "unique_cves": 9,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "0.6.5"
+      ]
+    },
+    {
+      "package": "tornado",
+      "installed": "6.5.4",
+      "alerts": 14,
+      "unique_cves": 7,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "6.5.9"
+      ]
+    },
+    {
+      "package": "urllib3",
+      "installed": "2.6.2",
+      "alerts": 8,
+      "unique_cves": 4,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "2.8.0"
+      ]
+    },
+    {
+      "package": "gradio",
+      "installed": "6.2.0",
+      "alerts": 6,
+      "unique_cves": 3,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "6.7.0"
+      ]
+    },
+    {
+      "package": "python-multipart",
+      "installed": "0.0.21",
+      "alerts": 6,
+      "unique_cves": 3,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "0.0.30"
+      ]
+    },
+    {
+      "package": "sqlparse",
+      "installed": "0.5.5",
+      "alerts": 6,
+      "unique_cves": 3,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "0.6.0"
+      ]
+    },
+    {
+      "package": "ujson",
+      "installed": "5.11.0",
+      "alerts": 6,
+      "unique_cves": 3,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "5.12.1"
+      ]
+    },
+    {
+      "package": "Mako",
+      "installed": "1.3.10",
+      "alerts": 4,
+      "unique_cves": 2,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "1.3.12"
+      ]
+    },
+    {
+      "package": "graphql-core",
+      "installed": "3.2.7",
+      "alerts": 4,
+      "unique_cves": 2,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "3.2.12, 3.3.0rc1"
+      ]
+    },
+    {
+      "package": "kafka-python",
+      "installed": "2.0.2",
+      "alerts": 2,
+      "unique_cves": 2,
+      "critical": 0,
+      "categories": [
+        "trivy-fs"
+      ],
+      "fixed": [
+        "2.3.2"
+      ]
+    },
+    {
+      "package": "libssl3t64",
+      "installed": "3.5.9-1~deb13u1",
+      "alerts": 6,
+      "unique_cves": 2,
+      "critical": 0,
+      "categories": [
+        "trivy-image-data-simulator",
+        "trivy-image-serving-api",
+        "trivy-image-serving-ui"
+      ],
+      "fixed": [
+        "3.5.10-1~deb13u1"
+      ]
+    },
+    {
+      "package": "litestar",
+      "installed": "2.19.0",
+      "alerts": 4,
+      "unique_cves": 2,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "2.22.0"
+      ]
+    },
+    {
+      "package": "openssl",
+      "installed": "3.5.9-1~deb13u1",
+      "alerts": 6,
+      "unique_cves": 2,
+      "critical": 0,
+      "categories": [
+        "trivy-image-data-simulator",
+        "trivy-image-serving-api",
+        "trivy-image-serving-ui"
+      ],
+      "fixed": [
+        "3.5.10-1~deb13u1"
+      ]
+    },
+    {
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.9-1~deb13u1",
+      "alerts": 6,
+      "unique_cves": 2,
+      "critical": 0,
+      "categories": [
+        "trivy-image-data-simulator",
+        "trivy-image-serving-api",
+        "trivy-image-serving-ui"
+      ],
+      "fixed": [
+        "3.5.10-1~deb13u1"
+      ]
+    },
+    {
+      "package": "starlette",
+      "installed": "0.50.0",
+      "alerts": 4,
+      "unique_cves": 2,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "1.3.1"
+      ]
+    },
+    {
+      "package": "dynaconf",
+      "installed": "3.2.12",
+      "alerts": 2,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "3.2.13"
+      ]
+    },
+    {
+      "package": "fsspec",
+      "installed": "2025.12.0",
+      "alerts": 2,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "2026.6.0"
+      ]
+    },
+    {
+      "package": "jaraco.context",
+      "installed": "5.3.0",
+      "alerts": 1,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "6.1.0"
+      ]
+    },
+    {
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u5",
+      "alerts": 1,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-image-data-simulator"
+      ],
+      "fixed": [
+        "2.41-12+deb13u6"
+      ]
+    },
+    {
+      "package": "libc6",
+      "installed": "2.41-12+deb13u5",
+      "alerts": 1,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-image-data-simulator"
+      ],
+      "fixed": [
+        "2.41-12+deb13u6"
+      ]
+    },
+    {
+      "package": "libzstd1",
+      "installed": "1.5.7+dfsg-1",
+      "alerts": 3,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-image-data-simulator",
+        "trivy-image-serving-api",
+        "trivy-image-serving-ui"
+      ],
+      "fixed": [
+        "1.5.7+dfsg-1+deb13u1"
+      ]
+    },
+    {
+      "package": "multipart",
+      "installed": "1.3.0",
+      "alerts": 2,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "1.3.1, 1.2.2"
+      ]
+    },
+    {
+      "package": "orjson",
+      "installed": "3.11.5",
+      "alerts": 2,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "3.11.6"
+      ]
+    },
+    {
+      "package": "pip",
+      "installed": "24.0",
+      "alerts": 1,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-image-data-simulator"
+      ],
+      "fixed": [
+        "26.1.2"
+      ]
+    },
+    {
+      "package": "pip",
+      "installed": "25.3",
+      "alerts": 2,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "26.1.2"
+      ]
+    },
+    {
+      "package": "protobuf",
+      "installed": "6.33.2",
+      "alerts": 2,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "6.33.5, 5.29.6"
+      ]
+    },
+    {
+      "package": "pyarrow",
+      "installed": "21.0.0",
+      "alerts": 2,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "23.0.1"
+      ]
+    },
+    {
+      "package": "wheel",
+      "installed": "0.45.1",
+      "alerts": 3,
+      "unique_cves": 1,
+      "critical": 0,
+      "categories": [
+        "trivy-fs",
+        "trivy-image-serving-api"
+      ],
+      "fixed": [
+        "0.46.2"
+      ]
+    }
+  ]
+}

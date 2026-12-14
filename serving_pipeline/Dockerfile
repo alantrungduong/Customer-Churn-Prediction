@@ -12,20 +12,20 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y \
-    gcc \
-    g++ \
-    git \
-    && rm -rf /var/lib/apt/lists/*
+# OS security updates. Build tools (gcc/g++/git) were removed: every runtime
+# dependency ships manylinux wheels for Python 3.11, so they only added attack surface.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --upgrade "pip>=26.1.2" "setuptools>=84.1.0" "wheel>=0.46.2" \
+ && pip install --no-cache-dir -r requirements.txt
 
 # churn_v2 pins (scikit-learn<1.7, numpy<2.3, xgboost==2.1.4) must match the
 # versions the bundle was trained with; requirements.txt is aligned to them.
 COPY --from=churn_v2 pyproject.toml /opt/churn_v2/pyproject.toml
 COPY --from=churn_v2 src /opt/churn_v2/src
-RUN pip install --no-cache-dir /opt/churn_v2
+# -c keeps every package already pinned in requirements.txt at its fixed version
+RUN pip install --no-cache-dir -c requirements.txt /opt/churn_v2
 
 # Service modules (service root = /app)
 COPY service_config.py load_model.py pre_processing.py monitoring.py sample_retrieval.py ./
