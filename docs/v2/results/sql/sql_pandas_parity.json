@@ -1,0 +1,34 @@
+{
+  "kaggle_train_split": {
+    "n_rows": 264499,
+    "max_abs_diff": {
+      "tenure_age_ratio": 0.0,
+      "spend_per_usage": 0.0,
+      "support_calls_per_tenure": 0.0,
+      "avg_monthly_spend": 0.0,
+      "log_total_spend": 0.0,
+      "calls_x_delay": 0.0,
+      "engagement_recency": 0.0
+    },
+    "categorical_mismatches": {
+      "tenure_group": 0,
+      "spend_group": 0
+    }
+  },
+  "simulated_stream": {
+    "n_rows": 150000,
+    "max_abs_diff": {
+      "tenure_age_ratio": 0.0,
+      "spend_per_usage": 0.0,
+      "support_calls_per_tenure": 0.0,
+      "avg_monthly_spend": 0.0,
+      "log_total_spend": 0.0,
+      "calls_x_delay": 0.0,
+      "engagement_recency": 0.0
+    },
+    "categorical_mismatches": {
+      "tenure_group": 0,
+      "spend_group": 0
+    }
+  }
+}

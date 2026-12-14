@@ -1,0 +1,16 @@
+feature,mean_abs_shap
+num__support_calls,0.36120027541724814
+cat__contract_length_Monthly,0.22881688662084126
+num__payment_delay_days,0.22432932384607296
+num__usage_frequency,0.16170361408101191
+cat__contract_length_Annual,0.1415963003380851
+num__tenure_months,0.13607080426306967
+cat__gender_Male,0.018640689698439183
+cat__contract_length_Quarterly,0.015579247144447863
+num__age,0.014557923688578752
+cat__subscription_type_Basic,0.013491547807384494
+num__total_spend,0.013143223092653795
+cat__gender_Female,0.01300351379257073
+cat__subscription_type_Standard,0.009315819392757968
+num__last_interaction_days,0.007850789467118698
+cat__subscription_type_Premium,0.005492656601231064

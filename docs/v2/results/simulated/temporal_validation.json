@@ -1,0 +1,37 @@
+{
+  "status": "SIMULATION_BASED",
+  "mean_over_days": {
+    "roc_auc": {
+      "expanding": 0.6804144661968708,
+      "frozen_first_7_days": 0.6803321417442759,
+      "rolling_7_day": 0.6801415547430313
+    },
+    "brier": {
+      "expanding": 0.1970734689128737,
+      "frozen_first_7_days": 0.19829144187931363,
+      "rolling_7_day": 0.19667913495866035
+    },
+    "ece": {
+      "expanding": 0.027713176781719164,
+      "frozen_first_7_days": 0.04237337573835033,
+      "rolling_7_day": 0.021482601660529694
+    }
+  },
+  "mean_last_5_days": {
+    "roc_auc": {
+      "expanding": 0.6893606713871846,
+      "frozen_first_7_days": 0.6894403473023669,
+      "rolling_7_day": 0.6891862773598174
+    },
+    "brier": {
+      "expanding": 0.17670607520742082,
+      "frozen_first_7_days": 0.17945030055405536,
+      "rolling_7_day": 0.17581517323372917
+    },
+    "ece": {
+      "expanding": 0.034709251966411274,
+      "frozen_first_7_days": 0.06315215878633532,
+      "rolling_7_day": 0.02416969807351362
+    }
+  }
+}

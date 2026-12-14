@@ -1,0 +1,876 @@
+{
+  "track": "kaggle",
+  "bundle": "xgboost",
+  "bundle_sha256": "de88c09790ee7317f0a835a29c4b4b89cd155d878da0711c403dce2c16d28166",
+  "policy": {
+    "min_roc_auc": 0.7,
+    "min_ks": 0.2,
+    "max_ece": 0.05,
+    "calibration_slope_range": [
+      0.8,
+      1.25
+    ],
+    "max_abs_calibration_intercept": 0.2,
+    "max_score_psi_internal": 0.1,
+    "max_score_psi_target": 0.25,
+    "max_feature_csi_target": 0.25,
+    "min_segment_n": 200,
+    "max_segment_ece": 0.1,
+    "consistency_atol": 1e-12
+  },
+  "scopes": {
+    "in_distribution": {
+      "decision": {
+        "selection_eligible": true,
+        "deployment_eligibility": "PENDING_HUMAN_APPROVAL",
+        "gate_status": {
+          "A_data_quality": "PASS",
+          "B_discrimination": "PASS",
+          "C_calibration": "PASS",
+          "D_stability_robustness": "PASS",
+          "E_deployment_reliability": "PASS",
+          "F_human_approval": "FAIL"
+        }
+      },
+      "gates": {
+        "A_data_quality": {
+          "gate": "A_data_quality",
+          "status": "PASS",
+          "checks": [
+            {
+              "check": "splits are disjoint (no id in two splits)",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "schema/domain validation: train",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "schema/domain validation: validation",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "schema/domain validation: calibration",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "schema/domain validation: test",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "bundle feature schema == canonical schema",
+              "result": "PASS",
+              "value": [
+                "age",
+                "tenure_months",
+                "usage_frequency",
+                "support_calls",
+                "payment_delay_days",
+                "total_spend",
+                "last_interaction_days",
+                "gender",
+                "subscription_type",
+                "contract_length"
+              ],
+              "limit": null
+            },
+            {
+              "check": "bundle was trained on the verified split manifest",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "locked test opened exactly once for evaluation",
+              "result": "PASS",
+              "value": [
+                "final_evaluation",
+                "descriptive_stability"
+              ],
+              "limit": null
+            },
+            {
+              "check": "no disallowed test-set purposes",
+              "result": "PASS",
+              "value": [
+                "final_evaluation",
+                "descriptive_stability"
+              ],
+              "limit": null
+            }
+          ]
+        },
+        "B_discrimination": {
+          "gate": "B_discrimination",
+          "status": "PASS",
+          "checks": [
+            {
+              "check": "ROC-AUC >= policy minimum",
+              "result": "PASS",
+              "value": 0.9999987702627166,
+              "limit": 0.7
+            },
+            {
+              "check": "AUC 95% CI lower bound > 0.5 (beats random/Dummy baseline)",
+              "result": "PASS",
+              "value": 0.999997393725545,
+              "limit": 0.5
+            },
+            {
+              "check": "Gini > 0",
+              "result": "PASS",
+              "value": 0.9999975405254331,
+              "limit": 0.0
+            },
+            {
+              "check": "KS >= policy minimum",
+              "result": "PASS",
+              "value": 0.9998133333333333,
+              "limit": 0.2
+            },
+            {
+              "check": "PR-AUC > prevalence (beats no-skill baseline)",
+              "result": "PASS",
+              "value": 0.9999990715405191,
+              "limit": 0.5671163269009739
+            }
+          ]
+        },
+        "C_calibration": {
+          "gate": "C_calibration",
+          "status": "PASS",
+          "checks": [
+            {
+              "check": "ECE <= policy maximum",
+              "result": "PASS",
+              "value": 0.00017865387142407472,
+              "limit": 0.05
+            },
+            {
+              "check": "Brier < no-skill (prevalence) Brier",
+              "result": "PASS",
+              "value": 0.00011426332676760611,
+              "limit": 0.2454953986633216
+            },
+            {
+              "check": "calibration slope within range",
+              "result": "PASS",
+              "value": 1.1370060737033436,
+              "limit": [
+                0.8,
+                1.25
+              ]
+            },
+            {
+              "check": "|calibration intercept| <= max",
+              "result": "PASS",
+              "value": 0.045827039235297226,
+              "limit": 0.2
+            }
+          ]
+        },
+        "D_stability_robustness": {
+          "gate": "D_stability_robustness",
+          "status": "PASS",
+          "checks": [
+            {
+              "check": "score PSI validation vs train <= max (internal stability)",
+              "result": "PASS",
+              "value": 0.00012679377401356788,
+              "limit": 0.1
+            },
+            {
+              "check": "every segment (n >= min) has AUC > 0.5",
+              "result": "PASS",
+              "value": 0.9999909386832618,
+              "limit": 0.5
+            },
+            {
+              "check": "every segment (n >= min) has ECE <= max",
+              "result": "PASS",
+              "value": 0.0002783067722935725,
+              "limit": 0.1
+            },
+            {
+              "check": "missing input is rejected loudly in strict mode",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            }
+          ]
+        },
+        "E_deployment_reliability": {
+          "gate": "E_deployment_reliability",
+          "status": "PASS",
+          "checks": [
+            {
+              "check": "artifact SHA-256 matches the registered checksum",
+              "result": "PASS",
+              "value": "de88c09790ee7317f0a835a29c4b4b89cd155d878da0711c403dce2c16d28166",
+              "limit": "de88c09790ee7317f0a835a29c4b4b89cd155d878da0711c403dce2c16d28166"
+            },
+            {
+              "check": "offline/online (reload) predictions identical",
+              "result": "PASS",
+              "value": 0.0,
+              "limit": 1e-12
+            },
+            {
+              "check": "preprocessing+model serialized consistently (raw prob equals pipeline output)",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "calibrator serialized with declared method",
+              "result": "PASS",
+              "value": "none",
+              "limit": null
+            },
+            {
+              "check": "probabilities in [0, 1]",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "invalid input raises (no silent default)",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            }
+          ]
+        },
+        "F_human_approval": {
+          "gate": "F_human_approval",
+          "status": "FAIL",
+          "checks": [
+            {
+              "check": "explicit approval by a named human reviewer",
+              "result": "FAIL",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "audit trail records gate decision and approval",
+              "result": "PASS",
+              "value": [
+                "approved",
+                "champion_revoked",
+                "gate_decision",
+                "policy_v2_review",
+                "promoted",
+                "registered",
+                "rolled_back"
+              ],
+              "limit": null
+            },
+            {
+              "check": "rollback target available (or explicitly first champion)",
+              "result": "NOT_VERIFIED",
+              "value": null,
+              "limit": null
+            }
+          ]
+        }
+      }
+    },
+    "kaggle_external_population": {
+      "decision": {
+        "selection_eligible": true,
+        "deployment_eligibility": "BLOCKED",
+        "gate_status": {
+          "A_data_quality": "PASS",
+          "B_discrimination": "PASS",
+          "C_calibration": "PASS",
+          "D_stability_robustness": "FAIL",
+          "E_deployment_reliability": "PASS",
+          "F_human_approval": "FAIL"
+        }
+      },
+      "gates": {
+        "A_data_quality": {
+          "gate": "A_data_quality",
+          "status": "PASS",
+          "checks": [
+            {
+              "check": "splits are disjoint (no id in two splits)",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "schema/domain validation: train",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "schema/domain validation: validation",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "schema/domain validation: calibration",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "schema/domain validation: test",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "bundle feature schema == canonical schema",
+              "result": "PASS",
+              "value": [
+                "age",
+                "tenure_months",
+                "usage_frequency",
+                "support_calls",
+                "payment_delay_days",
+                "total_spend",
+                "last_interaction_days",
+                "gender",
+                "subscription_type",
+                "contract_length"
+              ],
+              "limit": null
+            },
+            {
+              "check": "bundle was trained on the verified split manifest",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "locked test opened exactly once for evaluation",
+              "result": "PASS",
+              "value": [
+                "final_evaluation",
+                "descriptive_stability"
+              ],
+              "limit": null
+            },
+            {
+              "check": "no disallowed test-set purposes",
+              "result": "PASS",
+              "value": [
+                "final_evaluation",
+                "descriptive_stability"
+              ],
+              "limit": null
+            }
+          ]
+        },
+        "B_discrimination": {
+          "gate": "B_discrimination",
+          "status": "PASS",
+          "checks": [
+            {
+              "check": "ROC-AUC >= policy minimum",
+              "result": "PASS",
+              "value": 0.9999987702627166,
+              "limit": 0.7
+            },
+            {
+              "check": "AUC 95% CI lower bound > 0.5 (beats random/Dummy baseline)",
+              "result": "PASS",
+              "value": 0.999997393725545,
+              "limit": 0.5
+            },
+            {
+              "check": "Gini > 0",
+              "result": "PASS",
+              "value": 0.9999975405254331,
+              "limit": 0.0
+            },
+            {
+              "check": "KS >= policy minimum",
+              "result": "PASS",
+              "value": 0.9998133333333333,
+              "limit": 0.2
+            },
+            {
+              "check": "PR-AUC > prevalence (beats no-skill baseline)",
+              "result": "PASS",
+              "value": 0.9999990715405191,
+              "limit": 0.5671163269009739
+            }
+          ]
+        },
+        "C_calibration": {
+          "gate": "C_calibration",
+          "status": "PASS",
+          "checks": [
+            {
+              "check": "ECE <= policy maximum",
+              "result": "PASS",
+              "value": 0.00017865387142407472,
+              "limit": 0.05
+            },
+            {
+              "check": "Brier < no-skill (prevalence) Brier",
+              "result": "PASS",
+              "value": 0.00011426332676760611,
+              "limit": 0.2454953986633216
+            },
+            {
+              "check": "calibration slope within range",
+              "result": "PASS",
+              "value": 1.1370060737033436,
+              "limit": [
+                0.8,
+                1.25
+              ]
+            },
+            {
+              "check": "|calibration intercept| <= max",
+              "result": "PASS",
+              "value": 0.045827039235297226,
+              "limit": 0.2
+            }
+          ]
+        },
+        "D_stability_robustness": {
+          "gate": "D_stability_robustness",
+          "status": "FAIL",
+          "checks": [
+            {
+              "check": "score PSI validation vs train <= max (internal stability)",
+              "result": "PASS",
+              "value": 0.00012679377401356788,
+              "limit": 0.1
+            },
+            {
+              "check": "every segment (n >= min) has AUC > 0.5",
+              "result": "PASS",
+              "value": 0.9999909386832618,
+              "limit": 0.5
+            },
+            {
+              "check": "every segment (n >= min) has ECE <= max",
+              "result": "PASS",
+              "value": 0.0002783067722935725,
+              "limit": 0.1
+            },
+            {
+              "check": "missing input is rejected loudly in strict mode",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "kaggle_external_population: score PSI <= max",
+              "result": "FAIL",
+              "value": 1.2106770530571496,
+              "limit": 0.25
+            },
+            {
+              "check": "kaggle_external_population: max feature CSI <= max",
+              "result": "FAIL",
+              "value": 0.3810919971442201,
+              "limit": 0.25
+            },
+            {
+              "check": "kaggle_external_population: ROC-AUC >= policy minimum (labels available)",
+              "result": "FAIL",
+              "value": 0.6581929638504849,
+              "limit": 0.7
+            },
+            {
+              "check": "kaggle_external_population: ECE <= policy maximum (labels available)",
+              "result": "FAIL",
+              "value": 0.4952455872457855,
+              "limit": 0.05
+            }
+          ]
+        },
+        "E_deployment_reliability": {
+          "gate": "E_deployment_reliability",
+          "status": "PASS",
+          "checks": [
+            {
+              "check": "artifact SHA-256 matches the registered checksum",
+              "result": "PASS",
+              "value": "de88c09790ee7317f0a835a29c4b4b89cd155d878da0711c403dce2c16d28166",
+              "limit": "de88c09790ee7317f0a835a29c4b4b89cd155d878da0711c403dce2c16d28166"
+            },
+            {
+              "check": "offline/online (reload) predictions identical",
+              "result": "PASS",
+              "value": 0.0,
+              "limit": 1e-12
+            },
+            {
+              "check": "preprocessing+model serialized consistently (raw prob equals pipeline output)",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "calibrator serialized with declared method",
+              "result": "PASS",
+              "value": "none",
+              "limit": null
+            },
+            {
+              "check": "probabilities in [0, 1]",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "invalid input raises (no silent default)",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            }
+          ]
+        },
+        "F_human_approval": {
+          "gate": "F_human_approval",
+          "status": "FAIL",
+          "checks": [
+            {
+              "check": "explicit approval by a named human reviewer",
+              "result": "FAIL",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "audit trail records gate decision and approval",
+              "result": "PASS",
+              "value": [
+                "approved",
+                "champion_revoked",
+                "gate_decision",
+                "policy_v2_review",
+                "promoted",
+                "registered",
+                "rolled_back"
+              ],
+              "limit": null
+            },
+            {
+              "check": "rollback target available (or explicitly first champion)",
+              "result": "NOT_VERIFIED",
+              "value": null,
+              "limit": null
+            }
+          ]
+        }
+      }
+    },
+    "unseen_population_without_sample": {
+      "decision": {
+        "selection_eligible": true,
+        "deployment_eligibility": "NOT_VERIFIED",
+        "gate_status": {
+          "A_data_quality": "PASS",
+          "B_discrimination": "PASS",
+          "C_calibration": "PASS",
+          "D_stability_robustness": "NOT_VERIFIED",
+          "E_deployment_reliability": "PASS",
+          "F_human_approval": "FAIL"
+        }
+      },
+      "gates": {
+        "A_data_quality": {
+          "gate": "A_data_quality",
+          "status": "PASS",
+          "checks": [
+            {
+              "check": "splits are disjoint (no id in two splits)",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "schema/domain validation: train",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "schema/domain validation: validation",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "schema/domain validation: calibration",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "schema/domain validation: test",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "bundle feature schema == canonical schema",
+              "result": "PASS",
+              "value": [
+                "age",
+                "tenure_months",
+                "usage_frequency",
+                "support_calls",
+                "payment_delay_days",
+                "total_spend",
+                "last_interaction_days",
+                "gender",
+                "subscription_type",
+                "contract_length"
+              ],
+              "limit": null
+            },
+            {
+              "check": "bundle was trained on the verified split manifest",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "locked test opened exactly once for evaluation",
+              "result": "PASS",
+              "value": [
+                "final_evaluation",
+                "descriptive_stability"
+              ],
+              "limit": null
+            },
+            {
+              "check": "no disallowed test-set purposes",
+              "result": "PASS",
+              "value": [
+                "final_evaluation",
+                "descriptive_stability"
+              ],
+              "limit": null
+            }
+          ]
+        },
+        "B_discrimination": {
+          "gate": "B_discrimination",
+          "status": "PASS",
+          "checks": [
+            {
+              "check": "ROC-AUC >= policy minimum",
+              "result": "PASS",
+              "value": 0.9999987702627166,
+              "limit": 0.7
+            },
+            {
+              "check": "AUC 95% CI lower bound > 0.5 (beats random/Dummy baseline)",
+              "result": "PASS",
+              "value": 0.999997393725545,
+              "limit": 0.5
+            },
+            {
+              "check": "Gini > 0",
+              "result": "PASS",
+              "value": 0.9999975405254331,
+              "limit": 0.0
+            },
+            {
+              "check": "KS >= policy minimum",
+              "result": "PASS",
+              "value": 0.9998133333333333,
+              "limit": 0.2
+            },
+            {
+              "check": "PR-AUC > prevalence (beats no-skill baseline)",
+              "result": "PASS",
+              "value": 0.9999990715405191,
+              "limit": 0.5671163269009739
+            }
+          ]
+        },
+        "C_calibration": {
+          "gate": "C_calibration",
+          "status": "PASS",
+          "checks": [
+            {
+              "check": "ECE <= policy maximum",
+              "result": "PASS",
+              "value": 0.00017865387142407472,
+              "limit": 0.05
+            },
+            {
+              "check": "Brier < no-skill (prevalence) Brier",
+              "result": "PASS",
+              "value": 0.00011426332676760611,
+              "limit": 0.2454953986633216
+            },
+            {
+              "check": "calibration slope within range",
+              "result": "PASS",
+              "value": 1.1370060737033436,
+              "limit": [
+                0.8,
+                1.25
+              ]
+            },
+            {
+              "check": "|calibration intercept| <= max",
+              "result": "PASS",
+              "value": 0.045827039235297226,
+              "limit": 0.2
+            }
+          ]
+        },
+        "D_stability_robustness": {
+          "gate": "D_stability_robustness",
+          "status": "NOT_VERIFIED",
+          "checks": [
+            {
+              "check": "score PSI validation vs train <= max (internal stability)",
+              "result": "PASS",
+              "value": 0.00012679377401356788,
+              "limit": 0.1
+            },
+            {
+              "check": "every segment (n >= min) has AUC > 0.5",
+              "result": "PASS",
+              "value": 0.9999909386832618,
+              "limit": 0.5
+            },
+            {
+              "check": "every segment (n >= min) has ECE <= max",
+              "result": "PASS",
+              "value": 0.0002783067722935725,
+              "limit": 0.1
+            },
+            {
+              "check": "missing input is rejected loudly in strict mode",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "unseen_population_without_sample: distribution evidence",
+              "result": "NOT_VERIFIED",
+              "value": "no sample of the target population supplied",
+              "limit": null
+            }
+          ]
+        },
+        "E_deployment_reliability": {
+          "gate": "E_deployment_reliability",
+          "status": "PASS",
+          "checks": [
+            {
+              "check": "artifact SHA-256 matches the registered checksum",
+              "result": "PASS",
+              "value": "de88c09790ee7317f0a835a29c4b4b89cd155d878da0711c403dce2c16d28166",
+              "limit": "de88c09790ee7317f0a835a29c4b4b89cd155d878da0711c403dce2c16d28166"
+            },
+            {
+              "check": "offline/online (reload) predictions identical",
+              "result": "PASS",
+              "value": 0.0,
+              "limit": 1e-12
+            },
+            {
+              "check": "preprocessing+model serialized consistently (raw prob equals pipeline output)",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "calibrator serialized with declared method",
+              "result": "PASS",
+              "value": "none",
+              "limit": null
+            },
+            {
+              "check": "probabilities in [0, 1]",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "invalid input raises (no silent default)",
+              "result": "PASS",
+              "value": null,
+              "limit": null
+            }
+          ]
+        },
+        "F_human_approval": {
+          "gate": "F_human_approval",
+          "status": "FAIL",
+          "checks": [
+            {
+              "check": "explicit approval by a named human reviewer",
+              "result": "FAIL",
+              "value": null,
+              "limit": null
+            },
+            {
+              "check": "audit trail records gate decision and approval",
+              "result": "PASS",
+              "value": [
+                "approved",
+                "champion_revoked",
+                "gate_decision",
+                "policy_v2_review",
+                "promoted",
+                "registered",
+                "rolled_back"
+              ],
+              "limit": null
+            },
+            {
+              "check": "rollback target available (or explicitly first champion)",
+              "result": "NOT_VERIFIED",
+              "value": null,
+              "limit": null
+            }
+          ]
+        }
+      }
+    }
+  },
+  "registry_action": {
+    "revoked_champion_version": "4",
+    "note": "revocation recorded in an earlier review run"
+  },
+  "registry_audit_events": [
+    "gate_decision",
+    "registered",
+    "gate_decision",
+    "registered",
+    "gate_decision",
+    "registered",
+    "gate_decision",
+    "registered",
+    "gate_decision",
+    "registered",
+    "gate_decision",
+    "registered",
+    "approved",
+    "promoted",
+    "approved",
+    "promoted",
+    "rolled_back",
+    "policy_v2_review",
+    "champion_revoked"
+  ]
+}

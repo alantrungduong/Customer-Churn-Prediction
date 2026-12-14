@@ -1,0 +1,7 @@
+contract_length,spend_band,n,churn_rate
+Annual,rest,79886,0.5103
+Annual,top_quartile,26583,0.3083
+Monthly,rest,39346,1.0
+Monthly,top_quartile,13116,1.0
+Quarterly,rest,79176,0.5101
+Quarterly,top_quartile,26392,0.31

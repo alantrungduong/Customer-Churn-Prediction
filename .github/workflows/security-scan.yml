@@ -61,12 +61,16 @@ jobs:
           - name: serving-api
             context: serving_pipeline
             dockerfile: serving_pipeline/Dockerfile
+            # churn_v2 package is supplied as a named build context (see Dockerfile)
+            build_contexts: churn_v2=churn_v2
           - name: serving-ui
             context: serving_pipeline
             dockerfile: serving_pipeline/Dockerfile.ui
+            build_contexts: ""
           - name: data-simulator
             context: data-simulator
             dockerfile: data-simulator/Dockerfile
+            build_contexts: ""
     steps:
       - uses: actions/checkout@v4
 
@@ -78,6 +82,7 @@ jobs:
         with:
           context: ${{ matrix.image.context }}
           file: ${{ matrix.image.dockerfile }}
+          build-contexts: ${{ matrix.image.build_contexts }}
           push: false
           load: true
           tags: churn-${{ matrix.image.name }}:scan

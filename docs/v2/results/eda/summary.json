@@ -1,0 +1,14 @@
+{
+  "kaggle_train_split": {
+    "n_rows": 264499,
+    "missing_cells": 0,
+    "prevalence": 0.5671061138227366
+  },
+  "simulated_train_split": {
+    "n_rows": 60000,
+    "missing_cells": 0,
+    "prevalence": 0.5614833333333333
+  },
+  "max_psi_train_vs_external": 0.3810919971442201,
+  "max_psi_train_vs_validation": 0.00017734551287695548
+}

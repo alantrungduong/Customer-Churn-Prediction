@@ -1,0 +1,134 @@
+{
+  "validation": {
+    "n_reference": 264499,
+    "n_current": 66124,
+    "n_features_major": 0,
+    "n_features_moderate": 0,
+    "score_psi": 0.00012679377401356788,
+    "score_psi_status": "stable",
+    "score_ks": {
+      "test": "ks_2samp",
+      "statistic": 0.0023781123287015538,
+      "p_value": 0.9251246985442613
+    },
+    "performance_current": {
+      "n": 66124,
+      "prevalence": 0.5671163269009739,
+      "mean_predicted": 0.5670544038535906,
+      "roc_auc": 0.9999987702627166,
+      "gini": 0.9999975405254331,
+      "ks": 0.9998133333333333,
+      "pr_auc": 0.9999990715405191,
+      "log_loss": 0.0008057886923953733,
+      "brier": 0.00011426332676760611,
+      "ece": 0.00017865387142407472,
+      "calibration_intercept": 0.045827039235297226,
+      "calibration_slope": 1.1370060737033436
+    },
+    "performance_reference": {
+      "n": 264499,
+      "prevalence": 0.5671061138227366,
+      "mean_predicted": 0.567097806823476,
+      "roc_auc": 1.0,
+      "gini": 1.0,
+      "ks": 1.0,
+      "pr_auc": 1.0,
+      "log_loss": 0.000270842326976141,
+      "brier": 1.6498356189392282e-05,
+      "ece": 0.00012618352840965848,
+      "calibration_intercept": 0.09929894488128449,
+      "calibration_slope": 1.5011904100562234
+    },
+    "auc_drop": 1.2297372834479958e-06,
+    "status": "ok",
+    "recommendation": "No action."
+  },
+  "test": {
+    "n_reference": 264499,
+    "n_current": 66126,
+    "n_features_major": 0,
+    "n_features_moderate": 0,
+    "score_psi": 1.9196471156884826e-05,
+    "score_psi_status": "stable",
+    "score_ks": {
+      "test": "ks_2samp",
+      "statistic": 0.0014548410217154473,
+      "p_value": 0.9998714808046537
+    },
+    "performance_current": {
+      "n": 66126,
+      "prevalence": 0.5670991743036022,
+      "mean_predicted": 0.5670929816653133,
+      "roc_auc": 0.9999996776822935,
+      "gini": 0.999999355364587,
+      "ks": 0.99992,
+      "pr_auc": 0.9999997553449569,
+      "log_loss": 0.00046700680347469217,
+      "brier": 5.094708016489664e-05,
+      "ece": 0.00012382032318036438,
+      "calibration_intercept": 0.041944822341478685,
+      "calibration_slope": 1.2819474745746224
+    },
+    "performance_reference": {
+      "n": 264499,
+      "prevalence": 0.5671061138227366,
+      "mean_predicted": 0.567097806823476,
+      "roc_auc": 1.0,
+      "gini": 1.0,
+      "ks": 1.0,
+      "pr_auc": 1.0,
+      "log_loss": 0.000270842326976141,
+      "brier": 1.6498356189392282e-05,
+      "ece": 0.00012618352840965848,
+      "calibration_intercept": 0.09929894488128449,
+      "calibration_slope": 1.5011904100562234
+    },
+    "auc_drop": 3.223177065247995e-07,
+    "status": "ok",
+    "recommendation": "No action."
+  },
+  "external": {
+    "n_reference": 264499,
+    "n_current": 64374,
+    "n_features_major": 2,
+    "n_features_moderate": 3,
+    "score_psi": 1.2106770530571496,
+    "score_psi_status": "major",
+    "score_ks": {
+      "test": "ks_2samp",
+      "statistic": 0.40201398862545534,
+      "p_value": 0.0
+    },
+    "performance_current": {
+      "n": 64374,
+      "prevalence": 0.47368502811694163,
+      "mean_predicted": 0.9689306153627272,
+      "roc_auc": 0.6581929638504849,
+      "gini": 0.31638592770096974,
+      "ks": 0.2945443490012727,
+      "pr_auc": 0.5708370534539561,
+      "log_loss": 12.801319968146858,
+      "brier": 0.4963602645457267,
+      "ece": 0.4952455872457855,
+      "calibration_intercept": -5.097599418887289,
+      "calibration_slope": 0.3806147085351157
+    },
+    "performance_reference": {
+      "n": 264499,
+      "prevalence": 0.5671061138227366,
+      "mean_predicted": 0.567097806823476,
+      "roc_auc": 1.0,
+      "gini": 1.0,
+      "ks": 1.0,
+      "pr_auc": 1.0,
+      "log_loss": 0.000270842326976141,
+      "brier": 1.6498356189392282e-05,
+      "ece": 0.00012618352840965848,
+      "calibration_intercept": 0.09929894488128449,
+      "calibration_slope": 1.5011904100562234
+    },
+    "auc_drop": 0.34180703614951513,
+    "status": "alert",
+    "recommendation": "Retrain a challenger and run the full validation/promotion gate. Do not auto-promote."
+  }
+}

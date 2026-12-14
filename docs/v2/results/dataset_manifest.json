@@ -1,0 +1,118 @@
+{
+  "created_by": "churn_v2.pipelines.prepare_data",
+  "datasets": {
+    "kaggle_train": {
+      "source": "kaggle:mohamed444ashraf/customer-churn-data/customer_churn_dataset-training-master.csv",
+      "raw_sha256": "a41be7b96fb85110521bf03d1530879e9ca94b9f5de19866757f6d184300fff7",
+      "rows_after_loading": 440832,
+      "dropped_rows": "1 fully-empty row (all columns NaN)",
+      "content_sha256": "2934e1b60ab8261f2cfcc77de84bf983fdcd2699a3131bb89aa42d097cb1935c",
+      "role": "development (train/validation/calibration/locked test)",
+      "split_manifest": {
+        "dataset": "kaggle_train",
+        "dataset_sha256": "a41be7b96fb85110521bf03d1530879e9ca94b9f5de19866757f6d184300fff7",
+        "seed": 20261210,
+        "fractions": {
+          "train": 0.6,
+          "validation": 0.15,
+          "calibration": 0.1,
+          "test": 0.15
+        },
+        "splits": {
+          "train": {
+            "n_rows": 264499,
+            "n_positive": 149999,
+            "prevalence": 0.5671061138227366,
+            "ids_sha256": "d13530883ec67935fec7c66bbc7667d72ed65df22dae26c17de3b3b795125fe7",
+            "content_sha256": "f33f3fe487a7e1dc49e31f11216d1a271ec69453875ff302c3d7374a7a9023b2"
+          },
+          "validation": {
+            "n_rows": 66124,
+            "n_positive": 37500,
+            "prevalence": 0.5671163269009739,
+            "ids_sha256": "a74604fc2ebb568f5f377967ee06446e189e541c1cb0317ec0d8db3230f1e5e8",
+            "content_sha256": "8ae12b0e34adac9b9ba54318c25258a56846f18abe5afb277c59c2795243d446"
+          },
+          "calibration": {
+            "n_rows": 44083,
+            "n_positive": 25000,
+            "prevalence": 0.5671120386543566,
+            "ids_sha256": "9b8b770a1d2e3a4571077a32f29f29cfef33049db80a2bb27c3183978cdf2412",
+            "content_sha256": "aa3965be6b2d6c46a1f78965e111ba27a0a89de4761f3ca4c306602663c6f1eb"
+          },
+          "test": {
+            "n_rows": 66126,
+            "n_positive": 37500,
+            "prevalence": 0.5670991743036022,
+            "ids_sha256": "f41b4bc9b5f17d680751a0cf53fcc67a800164cf242aa46547ae78a4fcbc3577",
+            "content_sha256": "e2d35e17ffb28f1e7a88c5e81295f7492911fec46021221317b97223e8ae0e7f"
+          }
+        }
+      }
+    },
+    "kaggle_test": {
+      "source": "kaggle:mohamed444ashraf/customer-churn-data/customer_churn_dataset-testing-master.csv",
+      "raw_sha256": "330af932f2dc1cae917f3bd0fb29395c4021319dd906189b7dc257d0ad58a617",
+      "rows": 64374,
+      "content_sha256": "3cafbf48590a87e4ebc615ca3d9d875972d00cb07def2eb102d0ff44e35bdb82",
+      "role": "external distribution-shift evaluation only (never used for selection)",
+      "note": "CustomerID values overlap numerically with the training file but refer to different customers"
+    },
+    "simulated_dev": {
+      "source": "churn_v2.data.sources.generate_simulated (mirrors data-simulator/simulate.py)",
+      "seed": 101,
+      "rows": 100000,
+      "content_sha256": "503f9b24bd028985e628b7177fa89edcf95277b5d1df683003915dc56855ca07",
+      "role": "ground-truth controlled experiments (p_true known)",
+      "split_manifest": {
+        "dataset": "simulated_dev",
+        "dataset_sha256": null,
+        "seed": 20261210,
+        "fractions": {
+          "train": 0.6,
+          "validation": 0.15,
+          "calibration": 0.1,
+          "test": 0.15
+        },
+        "splits": {
+          "train": {
+            "n_rows": 60000,
+            "n_positive": 33689,
+            "prevalence": 0.5614833333333333,
+            "ids_sha256": "8501e167c589817da1b17d0a39837b87698c0e278f8ddb8a6b4efd96a2a497b0",
+            "content_sha256": "1fcbc6d8410c6657eb511fcb8d3533ec704dc76ff4a8c9b892925b221c5d55ed"
+          },
+          "validation": {
+            "n_rows": 14999,
+            "n_positive": 8422,
+            "prevalence": 0.5615041002733515,
+            "ids_sha256": "5c4c06f20d9f319e10606dac80f04c1198c1148abeb7199411d3fa498e487d94",
+            "content_sha256": "46bed2be4232813cb6c472fa86307e488a62817bdbfe25f1a043bed733f978ec"
+          },
+          "calibration": {
+            "n_rows": 10000,
+            "n_positive": 5615,
+            "prevalence": 0.5615,
+            "ids_sha256": "728d31621ad11d680b95c8c7bddd4916e08c3b92e673e4c86fc829357563c4b2",
+            "content_sha256": "c42eda89c27317e2f1f1139b6d3bf8ec09e4df4c3f78f5c96b822974966e8648"
+          },
+          "test": {
+            "n_rows": 15001,
+            "n_positive": 8423,
+            "prevalence": 0.5614959002733151,
+            "ids_sha256": "a3d36900efcddcdec20124097a36e1a14a44ab069ee7cd065f9ee2410aadcaee",
+            "content_sha256": "9c9b39e4dcf16e10a164dfaff9e895ca2dc9d3f112efe7b3b8f5746906bf852e"
+          }
+        }
+      }
+    },
+    "simulated_monitoring_stream": {
+      "seed": 202,
+      "rows": 150000,
+      "days": 30,
+      "drift": "support_calls +3, payment_delay +6 and churn intercept +0.08, linear over 30 days",
+      "role": "simulation-based monitoring/backtesting only (not real history)",
+      "file_sha256": "bcbabcd484d645ec4700c851724edac73fa37dde55e4729a89b5e8793a9b4c78"
+    }
+  }
+}

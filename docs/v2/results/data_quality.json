@@ -1,0 +1,140 @@
+[
+  {
+    "dataset": "kaggle_train",
+    "n_rows": 440832,
+    "n_columns": 12,
+    "validation_passed": true,
+    "errors": [],
+    "warnings": [],
+    "missing_cells": 0,
+    "duplicate_ids": 0,
+    "duplicate_feature_rows": 0,
+    "prevalence": 0.5671071972996515,
+    "numeric_min": {
+      "age": 18.0,
+      "tenure_months": 1.0,
+      "usage_frequency": 1.0,
+      "support_calls": 0.0,
+      "payment_delay_days": 0.0,
+      "total_spend": 100.0,
+      "last_interaction_days": 1.0
+    },
+    "numeric_max": {
+      "age": 65.0,
+      "tenure_months": 60.0,
+      "usage_frequency": 30.0,
+      "support_calls": 10.0,
+      "payment_delay_days": 30.0,
+      "total_spend": 1000.0,
+      "last_interaction_days": 30.0
+    },
+    "category_levels": {
+      "gender": [
+        "Female",
+        "Male"
+      ],
+      "subscription_type": [
+        "Basic",
+        "Premium",
+        "Standard"
+      ],
+      "contract_length": [
+        "Annual",
+        "Monthly",
+        "Quarterly"
+      ]
+    }
+  },
+  {
+    "dataset": "kaggle_test",
+    "n_rows": 64374,
+    "n_columns": 12,
+    "validation_passed": true,
+    "errors": [],
+    "warnings": [],
+    "missing_cells": 0,
+    "duplicate_ids": 0,
+    "duplicate_feature_rows": 0,
+    "prevalence": 0.47368502811694163,
+    "numeric_min": {
+      "age": 18.0,
+      "tenure_months": 1.0,
+      "usage_frequency": 1.0,
+      "support_calls": 0.0,
+      "payment_delay_days": 0.0,
+      "total_spend": 100.0,
+      "last_interaction_days": 1.0
+    },
+    "numeric_max": {
+      "age": 65.0,
+      "tenure_months": 60.0,
+      "usage_frequency": 30.0,
+      "support_calls": 10.0,
+      "payment_delay_days": 30.0,
+      "total_spend": 1000.0,
+      "last_interaction_days": 30.0
+    },
+    "category_levels": {
+      "gender": [
+        "Female",
+        "Male"
+      ],
+      "subscription_type": [
+        "Basic",
+        "Premium",
+        "Standard"
+      ],
+      "contract_length": [
+        "Annual",
+        "Monthly",
+        "Quarterly"
+      ]
+    }
+  },
+  {
+    "dataset": "simulated_dev",
+    "n_rows": 100000,
+    "n_columns": 14,
+    "validation_passed": true,
+    "errors": [],
+    "warnings": [],
+    "missing_cells": 0,
+    "duplicate_ids": 0,
+    "duplicate_feature_rows": 0,
+    "prevalence": 0.56149,
+    "numeric_min": {
+      "age": 18.0,
+      "tenure_months": 1.0,
+      "usage_frequency": 1.0,
+      "support_calls": 0.0,
+      "payment_delay_days": 0.0,
+      "total_spend": 100.0,
+      "last_interaction_days": 1.0
+    },
+    "numeric_max": {
+      "age": 70.0,
+      "tenure_months": 60.0,
+      "usage_frequency": 30.0,
+      "support_calls": 10.0,
+      "payment_delay_days": 30.0,
+      "total_spend": 1200.0,
+      "last_interaction_days": 30.0
+    },
+    "category_levels": {
+      "gender": [
+        "Female",
+        "Male"
+      ],
+      "subscription_type": [
+        "Basic",
+        "Premium",
+        "Standard"
+      ],
+      "contract_length": [
+        "Annual",
+        "Monthly",
+        "Quarterly"
+      ]
+    }
+  }
+]

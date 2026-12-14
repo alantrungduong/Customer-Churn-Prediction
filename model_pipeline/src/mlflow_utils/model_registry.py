@@ -327,6 +327,11 @@ class ModelRegistry:
             name=model_name,
             version=version
         )
+        # Governance: a version may only become champion after a recorded human approval.
+        if to_alias == "champion" and not (candidate.tags or {}).get("approved_by"):
+            raise PermissionError(
+                f"{model_name} v{version} has no 'approved_by' tag; run register_model.py approve first"
+            )
         candidate_metric = self.retrieve_eval_metrics_based_on_run_id(
             run_id=candidate.run_id,  # type: ignore
             metric=metric_name,

@@ -1,0 +1,16 @@
+feature,importance
+cat__contract_length_Monthly,0.30309942
+num__total_spend,0.16369642
+num__support_calls,0.13940868
+num__payment_delay_days,0.13686457
+cat__gender_Female,0.09469112
+num__age,0.07536841
+num__last_interaction_days,0.038195282
+cat__gender_Male,0.025002757
+cat__subscription_type_Basic,0.008217303
+num__tenure_months,0.006259266
+num__usage_frequency,0.0046317084
+cat__subscription_type_Standard,0.002335949
+cat__subscription_type_Premium,0.0019845355
+cat__contract_length_Annual,0.00013927932
+cat__contract_length_Quarterly,0.00010527153
