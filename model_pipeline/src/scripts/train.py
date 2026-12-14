@@ -24,7 +24,7 @@ os.environ.setdefault("MLFLOW_S3_ENDPOINT_URL", "http://localhost:9000")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train XGBoost model")
+    parser = argparse.ArgumentParser(description="Train a churn classifier (model type from config)")
     parser.add_argument(
         "--config",
         type=str,
@@ -86,64 +86,65 @@ def main():
         )
     logger.info(f"Loaded {len(data)} samples with {len(data.columns)} features")
 
-    raw_data = data.copy()
-    # preprocessing label encoder
-    encoders = {}
     target_col = config["features"]["target_column"]
     feature_cols = config["features"]["training_features"]
 
-    cols_to_encode = data.select_dtypes(include=['object', 'category']).columns.tolist()
-    for col in cols_to_encode:
-        logger.info(f"Encoding column: {col}")
-        le = LabelEncoder()
-        data[col] = le.fit_transform(data[col].astype(str))
-        encoders[col] = le
-    
-    target_encoder = encoders.pop(target_col, None)
-    feature_encoders = encoders
+    # Feature preprocessing (one-hot encoding of categorical columns) is NOT
+    # done here any more: the trainer fits it on the training split only and
+    # stores it inside the logged sklearn Pipeline, so validation/test rows
+    # never influence the encoders and serving receives raw feature values.
+    #
+    # Only a non-numeric *target* is label-encoded. This uses the label
+    # vocabulary only (no feature statistics), so encoding before the split
+    # does not leak information; the encoder is stored with the model to
+    # decode predicted labels.
+    target_encoder = None
+    if not pd.api.types.is_numeric_dtype(data[target_col]):
+        target_encoder = LabelEncoder()
+        data[target_col] = target_encoder.fit_transform(data[target_col].astype(str))
+        logger.info(f"Label-encoded target classes: {list(target_encoder.classes_)}")
 
-    
     trainer = GenericBinaryClassifierTrainer(
         config=config["model"],
         experiment_tracker=tracker,
         model_type=config['model']['model_type']
     )
 
-    tags: dict= config["mlflow"]["tags"]
+    tags: dict = config["mlflow"]["tags"]
     with tracker.start_run(
         run_name=args.run_name,
         tags=tags,
     ) as run:
         logger.info(f"Started MLflow run: {run.info.run_id}")
-        target_col = config["features"]["target_column"]
-        feature_cols = config["features"]["training_features"]
-        
-        dtrain, dval, y_train, y_val = trainer.prepare_data(
+
+        # 64 / 16 / 20 by default: validation drives early stopping and model
+        # selection; test is used only for the final reported metrics.
+        X_train, X_val, X_test, y_train, y_val, y_test = trainer.prepare_data(
             data=data,
             target_col=target_col,
             feature_cols=feature_cols,
             test_size=config["model"]["train_test_split"],
+            val_size=config["model"].get("validation_split", 0.2),
             random_state=config["model"]["random_state"],
         )
-        target_encoder = encoders.get(target_col)
+        tracker.log_params({"n_train": len(X_train), "n_val": len(X_val), "n_test": len(X_test)})
 
         trainer.train(
-            X_train=dtrain,
+            X_train=X_train,
             y_train=y_train,
-            X_test=dval,
-            y_test=y_val,
+            X_val=X_val,
+            y_val=y_val,
             params=config["model"]["parameters"],
+            X_test=X_test,
+            y_test=y_test,
         )
-        
 
         trainer.save_model(
             model_name=config['model']['name'],
-            input_example=raw_data[feature_cols].head(5),
+            input_example=data[feature_cols].head(5),
             label_encoder=target_encoder,
-            feature_encoders=feature_encoders
         )
-        
-        
+
         logger.info("=" * 60)
         logger.info("TRAINING COMPLETE")
         logger.info(f"Run ID: {run.info.run_id}")

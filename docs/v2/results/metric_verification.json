@@ -1,0 +1,92 @@
+{
+  "n_test": 15001,
+  "auc": {
+    "model": {
+      "estimate": 0.6667906292717241,
+      "ci_low": 0.657980550077758,
+      "ci_high": 0.6754374469173234,
+      "std": 0.004415898730475582,
+      "n_boot": 1000
+    },
+    "bayes_reference_p_true": {
+      "estimate": 0.6674441176516241,
+      "ci_low": 0.6586433722010997,
+      "ci_high": 0.6760694251832646,
+      "std": 0.004428262751540394,
+      "n_boot": 1000
+    },
+    "paired_model_minus_bayes": {
+      "diff": -0.0006534883799000912,
+      "ci_low": -0.0014846802073418736,
+      "ci_high": 0.000177836329077327,
+      "p_value_approx": 0.146,
+      "significant": false
+    },
+    "share_of_bootstrap_samples_model_exceeds_bayes": 0.048,
+    "note": "Finite-sample reference, not an absolute bound: the AUC of p_true on 15,001 rows has its own sampling error.",
+    "bayes_population_estimate_1M_rows": 0.669997259651717
+  },
+  "ece": {
+    "quantile_5": {
+      "model": 0.005464578777803779,
+      "p_true_noise_floor": 0.005409380115399721
+    },
+    "quantile_10": {
+      "model": 0.009264482575369323,
+      "p_true_noise_floor": 0.007183113718344703
+    },
+    "quantile_15": {
+      "model": 0.01101305631622014,
+      "p_true_noise_floor": 0.008803302002088741
+    },
+    "quantile_20": {
+      "model": 0.01337607806194404,
+      "p_true_noise_floor": 0.011557636898280847
+    },
+    "uniform_5": {
+      "model": 0.007534658880861541,
+      "p_true_noise_floor": 0.004141242435689507
+    },
+    "uniform_10": {
+      "model": 0.009405530109534554,
+      "p_true_noise_floor": 0.0053467176262323125
+    },
+    "uniform_15": {
+      "model": 0.011261090898288303,
+      "p_true_noise_floor": 0.006524935374678714
+    },
+    "uniform_20": {
+      "model": 0.012670827361879229,
+      "p_true_noise_floor": 0.007686265360087101
+    },
+    "reported_definition": "quantile bins, 10 bins (churn_v2.evaluation.metrics.expected_calibration_error defaults)"
+  },
+  "probability_deviation": {
+    "mae_vs_p_true": {
+      "estimate": 0.01315574264420403,
+      "ci_low": 0.012985715730067755,
+      "ci_high": 0.013313958086409285,
+      "n_boot": 1000
+    },
+    "rmse_vs_p_true": 0.016554555793149503,
+    "max_abs_deviation": 0.07985226441674953
+  },
+  "bootstrap_stability_auc": {
+    "B500_strat": {
+      "ci_low": 0.6581886398551043,
+      "ci_high": 0.674650478245384
+    },
+    "B500_plain": {
+      "ci_low": 0.657931310040405,
+      "ci_high": 0.6764152469673752
+    },
+    "B2000_strat": {
+      "ci_low": 0.6584407556089003,
+      "ci_high": 0.6755119611971838
+    },
+    "B2000_plain": {
+      "ci_low": 0.6582995400852716,
+      "ci_high": 0.6754736067002771
+    }
+  }
+}

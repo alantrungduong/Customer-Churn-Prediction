@@ -1,0 +1,4 @@
+{
+  "status": "NOT_APPLICABLE",
+  "reason": "Kaggle files are cross-sectional snapshots without observation/outcome timestamps; temporal validation would require fabricated time."
+}

@@ -1,78 +1,64 @@
-import pytest
-import pandas as pd
+"""Fixtures for offline integration tests (no MLflow server, no MinIO).
+
+The dataset mimics the canonical churn schema (numeric + categorical
+features) with a real signal, so early stopping and ROC-AUC are meaningful.
+"""
+from contextlib import contextmanager
+from unittest.mock import MagicMock
+
 import numpy as np
+import pandas as pd
+import pytest
+
+from src.tests.integration.synthetic import FEATURES, TARGET, make_churn_data  # noqa: E402,F401
 
 
 @pytest.fixture
-def training_config():
+def churn_data():
+    return make_churn_data()
+
+
+@pytest.fixture
+def mock_tracker():
+    """ExperimentTracker stand-in that records logged metrics in memory."""
+    tracker = MagicMock()
+    tracker.metrics = {}
+
+    def log_metric(key, value, step=None):
+        tracker.metrics[key] = value
+
+    def log_metrics(metrics, step=None):
+        tracker.metrics.update(metrics)
+
+    tracker.log_metric.side_effect = log_metric
+    tracker.log_metrics.side_effect = log_metrics
+
+    @contextmanager
+    def start_run(run_name=None, tags=None, nested=True):
+        run = MagicMock()
+        run.info.run_id = "offline-run-id"
+        yield run
+
+    tracker.start_run.side_effect = start_run
+    return tracker
+
+
+@pytest.fixture
+def model_config():
     return {
-        "mlflow": {
-            "tracking_uri": "http://localhost:5000",
-            "experiment_name": "test_integration_experiment",
-        },
-        "model": {
-            "train_test_split": 0.2,
-            "xgboost": {
-                "n_estimators": 10,
-                "early_stopping_rounds": 5,
-                "max_depth": 3,
-                "learning_rate": 0.1,
-                "objective": "binary:logistic",
-                "eval_metric": "logloss",
-            },
-        },
-        "features": {
-            "target_column": "churn",
-            "training_features": ["age", "income", "tenure", "balance"],
-        },
-    }
-
-
-@pytest.fixture
-def sample_training_data():
-    np.random.seed(42)
-    n = 100
-    return pd.DataFrame(
-        {
-            "age": np.random.randint(18, 70, n).astype(float),
-            "income": np.random.uniform(20000, 100000, n),
-            "tenure": np.random.randint(0, 120, n).astype(float),
-            "balance": np.random.uniform(0, 50000, n),
-            "churn": np.random.randint(0, 2, n),
-        }
-    )
-
-
-@pytest.fixture
-def small_real_dataset():
-    np.random.seed(42)
-    n = 50
-    return pd.DataFrame(
-        {
-            "age": np.random.randint(18, 70, n).astype(float),
-            "tenure_months": np.random.randint(0, 120, n).astype(float),
-            "monthly_charges": np.random.uniform(20, 100, n),
-            "total_charges": np.random.uniform(0, 5000, n),
-            "churn": np.random.randint(0, 2, n),
-        }
-    )
-
-
-@pytest.fixture
-def app_configs():
-    return {
-        "baseline": {
+        "model_type": "xgboost",
+        "name": "xgboost_churn",
+        "type": "classifier",
+        "train_test_split": 0.2,
+        "validation_split": 0.2,
+        "random_state": 42,
+        "parameters": {
+            "n_estimators": 400,
             "max_depth": 3,
-            "learning_rate": 0.1,
-            "n_estimators": 10,
-            "early_stopping_rounds": 5,
-            "objective": "binary:logistic",
+            "learning_rate": 0.2,
             "eval_metric": "logloss",
-        },
-        "model_configs": {
-            "xgboost": {
-                "max_depth": 3,
-                "learning_rate": 0.1,
-            }
+            "early_stopping_rounds": 10,
+            "random_state": 42,
+            "n_jobs": 1,
         },
     }

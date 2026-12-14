@@ -3,10 +3,16 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      # churn_v2 package is copied from a named build context (needs BuildKit / compose >= 2.17)
+      additional_contexts:
+        churn_v2: ../churn_v2
     container_name: churn-prediction-api
     ports:
       - "8000:8000"
     environment:
+      # Preferred model source: a churn_v2 ModelBundle file. When empty, the API
+      # falls back to the MLflow model at MODEL_URI.
+      - CHURN_V2_BUNDLE_PATH=${CHURN_V2_BUNDLE_PATH:-}
       - MODEL_URI=${MODEL_URI:-models:/customer_churn_model@champion}
       - MLFLOW_TRACKING_URI=${MLFLOW_TRACKING_URI:-http://mlflow_server:5000}
       - MLFLOW_S3_ENDPOINT_URL=${MLFLOW_S3_ENDPOINT_URL:-http://minio:9000}
@@ -15,12 +21,20 @@ services:
       - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1}
       - FEAST_REDIS_CONNECTION_STRING=${FEAST_REDIS_CONNECTION_STRING:-redis:6379}
       - FEAST_REPO_PATH=/app/churn_feature_store/churn_features/feature_repo
+      # Relative paths resolve against /app (the service root). The drift
+      # endpoint reads the same PRODUCTION_LOG_PATH the predictors write.
+      - PRODUCTION_LOG_PATH=${PRODUCTION_LOG_PATH:-api/data/production.csv}
+      - REFERENCE_DATA_PATH=${REFERENCE_DATA_PATH:-api/data/reference_data.csv}
+      # Request-size limit for /predict/batch (configuration, not measured throughput)
+      - MAX_BATCH_SIZE=${MAX_BATCH_SIZE:-1000}
     volumes:
       - ./api/data:/app/api/data
       - ./api/reports:/app/api/reports
+      - ./api/models:/app/api/models:ro
       - ../data-pipeline/churn_feature_store/churn_features/feature_repo:/app/churn_feature_store/churn_features/feature_repo
     restart: unless-stopped
     healthcheck:
+      # liveness; orchestrators should use /health/ready for traffic routing
       test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/')"]
       interval: 30s
       timeout: 10s

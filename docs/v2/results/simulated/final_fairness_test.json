@@ -1,0 +1,68 @@
+[
+  {
+    "segment": "age",
+    "groups": 4,
+    "demographic_parity_difference": 0.0029988032710591694,
+    "equal_opportunity_difference": 0.0008695917967133093,
+    "equalized_odds_difference": 0.005223201641074926,
+    "auc_gap": 0.03091738659067178,
+    "ece_max": 0.025863866130318595,
+    "min_group_n": 2848,
+    "tpr_gap_ci_overlap": true
+  },
+  {
+    "segment": "gender",
+    "groups": 2,
+    "demographic_parity_difference": 0.000310026011184128,
+    "equal_opportunity_difference": 0.0004909810147992744,
+    "equalized_odds_difference": 0.0004909810147992744,
+    "auc_gap": 0.005041001806529444,
+    "ece_max": 0.015551234758688338,
+    "min_group_n": 7470,
+    "tpr_gap_ci_overlap": true
+  },
+  {
+    "segment": "contract",
+    "groups": 3,
+    "demographic_parity_difference": 0.026680526680526673,
+    "equal_opportunity_difference": 0.0078125,
+    "equalized_odds_difference": 0.0417185554171855,
+    "auc_gap": 0.020122721548801348,
+    "ece_max": 0.03237423337080825,
+    "min_group_n": 2886,
+    "tpr_gap_ci_overlap": false
+  },
+  {
+    "segment": "subscription",
+    "groups": 3,
+    "demographic_parity_difference": 0.0030235810362903015,
+    "equal_opportunity_difference": 0.0015556630506746716,
+    "equalized_odds_difference": 0.004887624694523418,
+    "auc_gap": 0.01899089662476383,
+    "ece_max": 0.01855344009325496,
+    "min_group_n": 3772,
+    "tpr_gap_ci_overlap": true
+  },
+  {
+    "segment": "tenure",
+    "groups": 4,
+    "demographic_parity_difference": 0.010289006696253766,
+    "equal_opportunity_difference": 0.0024929884699282923,
+    "equalized_odds_difference": 0.01903768474280887,
+    "auc_gap": 0.01855111516621455,
+    "ece_max": 0.028122528206942537,
+    "min_group_n": 2967,
+    "tpr_gap_ci_overlap": true
+  },
+  {
+    "segment": "spend",
+    "groups": 4,
+    "demographic_parity_difference": 0.0036289794695301136,
+    "equal_opportunity_difference": 0.0017605633802817433,
+    "equalized_odds_difference": 0.0060635854680318735,
+    "auc_gap": 0.01979061010397043,
+    "ece_max": 0.052262614796056595,
+    "min_group_n": 965,
+    "tpr_gap_ci_overlap": true
+  }
+]

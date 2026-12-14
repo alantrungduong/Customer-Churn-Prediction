@@ -1,0 +1,27 @@
+{
+  "bundle": "final_bundle.joblib",
+  "mode": "in-process TestClient (no network, single process)",
+  "machine": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+    "cpu_count": 12
+  },
+  "single": {
+    "n_requests": 500,
+    "p50_ms": 23.384950000036042,
+    "p95_ms": 30.770239999765174,
+    "p99_ms": 36.425951002856884,
+    "mean_ms": 24.371561400039354
+  },
+  "batch_1000": {
+    "n_runs": 5,
+    "median_s": 0.09044450000146753,
+    "max_s": 0.10502219999762019,
+    "records_per_s_median": 11056.50426486712
+  },
+  "batch_limit_check": {
+    "payload_records": 1001,
+    "status_code": 400,
+    "note": "MAX_BATCH_SIZE default 1000 is a configuration limit"
+  }
+}

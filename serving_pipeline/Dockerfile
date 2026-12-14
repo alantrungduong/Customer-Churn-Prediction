@@ -1,47 +1,47 @@
-# Use Python 3.10 slim image
+# syntax=docker/dockerfile:1
+#
+# Serving API image.
+#
+# The API depends on the churn_v2 package (ModelBundle classes are needed to
+# unpickle the model bundle; the drift report comes from churn_v2.monitoring).
+# churn_v2 lives outside this build context, so it is supplied as a *named*
+# build context called "churn_v2" (requires BuildKit):
+#   docker compose build api                     (see additional_contexts in docker-compose.yml)
+#   docker buildx build --build-context churn_v2=../churn_v2 -f Dockerfile .
 FROM python:3.11-slim
 
-# Set working directory
 WORKDIR /app
 
-# Install system dependencies
 RUN apt-get update && apt-get install -y \
     gcc \
     g++ \
     git \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy requirements file
 COPY requirements.txt .
-
-# Install Python dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the serving_pipeline_pipeline_pipeline module (parent directory for imports)
-COPY load_model.py .
-COPY pre_processing.py .
-COPY monitoring.py .
-COPY sample_retrieval.py .
+# churn_v2 pins (scikit-learn<1.7, numpy<2.3, xgboost==2.1.4) must match the
+# versions the bundle was trained with; requirements.txt is aligned to them.
+COPY --from=churn_v2 pyproject.toml /opt/churn_v2/pyproject.toml
+COPY --from=churn_v2 src /opt/churn_v2/src
+RUN pip install --no-cache-dir /opt/churn_v2
 
-# Copy the API application
+# Service modules (service root = /app)
+COPY service_config.py load_model.py pre_processing.py monitoring.py sample_retrieval.py ./
 COPY api/ ./api/
 
-# Create necessary directories
-RUN mkdir -p ./api/data ./api/reports
+# Default locations for the production log / reference data / model bundle
+RUN mkdir -p ./api/data ./api/reports ./api/models
 
-# Expose the port
 EXPOSE 8000
 
 WORKDIR /app/api
 
-# Set environment variables
 ENV PYTHONUNBUFFERED=1
-ENV MODEL_URI=${MODEL_URI}
-ENV MLFLOW_TRACKING_URI=${MLFLOW_TRACKING_URI}
 
-# Health check
+# Liveness only; use GET /health/ready for readiness (model loaded).
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD python -c "import requests; requests.get('http://localhost:8000/health')" || exit 1
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/')" || exit 1
 
-# Run the application
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

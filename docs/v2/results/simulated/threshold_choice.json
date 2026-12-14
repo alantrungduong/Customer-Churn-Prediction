@@ -1,0 +1,32 @@
+{
+  "fixed_0.5": {
+    "threshold": 0.5,
+    "objective": "fixed_0.5",
+    "value": NaN
+  },
+  "f1": {
+    "threshold": 0.36,
+    "objective": "f1",
+    "value": 0.7297877196986989
+  },
+  "youden": {
+    "threshold": 0.55,
+    "objective": "youden",
+    "value": 0.260753501250571
+  },
+  "cost": {
+    "threshold": 0.21,
+    "objective": "cost",
+    "value": -0.4354290286019068
+  },
+  "chosen": {
+    "threshold": 0.21,
+    "objective": "cost",
+    "value": -0.4354290286019068
+  },
+  "cost_model": {
+    "cost_fp": 1.0,
+    "cost_fn": 5.0
+  },
+  "note": "Operating threshold = expected-cost minimiser on validation under the documented cost assumption (FN = 5 x FP)."
+}
