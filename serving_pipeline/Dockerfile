@@ -8,7 +8,7 @@
 # build context called "churn_v2" (requires BuildKit):
 #   docker compose build api                     (see additional_contexts in docker-compose.yml)
 #   docker buildx build --build-context churn_v2=../churn_v2 -f Dockerfile .
-FROM python:3.11-slim
+FROM python:3.13-slim
 
 WORKDIR /app
 
